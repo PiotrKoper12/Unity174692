@@ -1,0 +1,2880 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 5
+    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &247475366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 247475369}
+  - component: {fileID: 247475368}
+  - component: {fileID: 247475367}
+  m_Layer: 0
+  m_Name: KontrolerGry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &247475367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247475366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6a51646b827a5e448cade6873484a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestoweJednostki
+  ileGracza: 4
+  ilePrzeciwnika: 3
+  kolorGracza: {r: 0.25, g: 0.55, b: 1, a: 1}
+  kolorPrzeciwnika: {r: 0.9, g: 0.25, b: 0.25, a: 1}
+--- !u!114 &247475368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247475366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f569f748e072c74884f92321acd5b33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrzeciaganieJednostek
+  kamera: {fileID: 0}
+  uniesienie: 0.8
+  planszaZablokowana: 0
+--- !u!4 &247475369
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247475366}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &330585543
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 330585546}
+  - component: {fileID: 330585545}
+  - component: {fileID: 330585544}
+  - component: {fileID: 330585547}
+  m_Layer: 0
+  m_Name: Kamera_Glowna
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!81 &330585544
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+--- !u!20 &330585545
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: -1
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &330585546
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &330585547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 1
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!1 &410087039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 410087041}
+  - component: {fileID: 410087040}
+  - component: {fileID: 410087042}
+  m_Layer: 0
+  m_Name: Swiatlo_Kierunkowe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &410087040
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410087039}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 1
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 1.2
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 10, y: 10}
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 5000
+  m_UseColorTemperature: 1
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &410087041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410087039}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5028296, y: -0.18552497, z: 0.11147465, w: 0.83684903}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &410087042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410087039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 1
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!1001 &798295460
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -9200696386071781295, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: -9149075272297540019, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: -9093764123621164310, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_8_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -9069245521063661473, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -9049637661809138898, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: -9028055189326759680, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -9001982789388369049, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Podstawa
+      objectReference: {fileID: 0}
+    - target: {fileID: -9001840482312385451, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc5_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8949519021828304858, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8921128151330771903, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8916206167036215441, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc8_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8914113659750552128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc7_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8871818607668466810, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc2_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8785826322816553913, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_2_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8760929877605188210, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8740605282674283850, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: -8728116963465699637, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8672619806574717484, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_6_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8639034319962587612, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc8_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8556914356303053027, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8524934441587572075, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc3_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8403765624660798098, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Podloga_StrefaBezowa_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8399169501024042449, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane
+      objectReference: {fileID: 0}
+    - target: {fileID: -8275665886907915186, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wentylacja_Kratka_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8259325702125993114, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8237369950334038434, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8119195027357527313, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8094238669091903509, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8088572887523505239, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -8087994228317222658, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8069382135123775627, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8059735700284656763, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc2_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7991898021935121015, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko7
+      objectReference: {fileID: 0}
+    - target: {fileID: -7977085535809418115, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -7972365684711817174, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_4_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7967609706362648197, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wejscie_Wnetrze
+      objectReference: {fileID: 0}
+    - target: {fileID: -7834414166604664957, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Slupek_5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7829707993450729709, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -7749845938005919738, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_1_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7749434102168870723, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -7653573514802078895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_0_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7609746926674432911, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7585443487033980663, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_0_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7548456630285500440, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7547291177161349977, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7525777286400961381, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7495742087111323585, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -7287725178344938800, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_0_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7275240758841060402, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc4_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7265027611071713315, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_6_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7261180131288401848, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: -7225444501650643752, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7196659428963641643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -7122191415086337937, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7108023033725935845, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7062592396312837793, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7027747096389475606, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Belka_Gora_L
+      objectReference: {fileID: 0}
+    - target: {fileID: -7020375408649995508, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_4
+      objectReference: {fileID: 0}
+    - target: {fileID: -6988603943170723181, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6980534446058485541, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6943861892480341156, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: -6929465698628600523, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: -6890229139860583557, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc0_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6796738518835613906, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -6790331289862560359, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_7
+      objectReference: {fileID: 0}
+    - target: {fileID: -6704843210246439204, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_8_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6689420751818581190, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: -6686099782872002602, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: -6651032547033385438, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_7_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6628483135866322017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc3_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6618753430015597209, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6575869448935849895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc5_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6526747766729833567, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc1_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6414542771557643374, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc2_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6376655906909635849, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -6370035841779396719, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6366499105867968306, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_L3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6360656001628701683, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_7_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6353482935345607472, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -6336864612299408467, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6299820245241018643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc6_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6243800949229598155, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_8_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6234643123434404782, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_5_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6219782733533135660, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik
+      objectReference: {fileID: 0}
+    - target: {fileID: -6210775143958635010, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -6154179199638433362, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko9
+      objectReference: {fileID: 0}
+    - target: {fileID: -6140891824061010548, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6123107861650577705, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko9
+      objectReference: {fileID: 0}
+    - target: {fileID: -6100048250017249342, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6052526069152709433, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6044154494300833582, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6030557209314156120, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6018679946341559498, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -6009821258576462964, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5879382456181169579, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -5859545901774216761, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko9
+      objectReference: {fileID: 0}
+    - target: {fileID: -5840515913211372250, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5764313102849378300, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: -5756927305793566300, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_6
+      objectReference: {fileID: 0}
+    - target: {fileID: -5751538903976991701, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc6_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5599075368204617476, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5597995284866925849, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: -5484664080228610451, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Skrzydlo0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5477478482337828570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5355856182764906877, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -5256244479913151985, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: -5228246742082280245, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Klamka1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5125423022788644998, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc6_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5112229570721268770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5109488315442971673, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Listwa_L
+      objectReference: {fileID: 0}
+    - target: {fileID: -5104988091874786486, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Rama
+      objectReference: {fileID: 0}
+    - target: {fileID: -5094484970592956217, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5077826550785680748, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5069898262958478296, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -5003395491946546914, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_1_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4952875776255216944, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_P1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4903543798476853380, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Nadproze_3.15
+      objectReference: {fileID: 0}
+    - target: {fileID: -4903437918885535504, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wejscie_Rama_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4876438404219695813, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4873104460741712627, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Klimatyzator
+      objectReference: {fileID: 0}
+    - target: {fileID: -4832554485095298214, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Tyl_P
+      objectReference: {fileID: 0}
+    - target: {fileID: -4808990276643245511, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Pien
+      objectReference: {fileID: 0}
+    - target: {fileID: -4782286624580323757, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Doniczka
+      objectReference: {fileID: 0}
+    - target: {fileID: -4703261965397685204, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_L0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4633395300770593155, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4611036718293174642, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc7_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4532336915225795872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4525859020796022959, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_4
+      objectReference: {fileID: 0}
+    - target: {fileID: -4516241328308172641, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -4516238254479610234, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc4_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4507424910200781225, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -4506810632586705912, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4494419479816282509, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc2_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4354092585428922370, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4343395179840815846, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_11
+      objectReference: {fileID: 0}
+    - target: {fileID: -4340173691421826099, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Szyba1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4262648938816602789, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4176783234051672801, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4142959182502545187, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc8_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4130533431941253852, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_1_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4116843572429347771, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_3_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4092511911374032277, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4021238632082346075, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4019321365760601981, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Podloga_StrefaBezowa_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3991397292750572829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc1_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3964326424406674070, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc6_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3911710007706320412, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Podloga_StrefaBezowa_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3864149016000995241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc8_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3854164176903351078, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: -3852189509680680122, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3820542817793816315, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Klamka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3816366147664760011, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc6_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3795293300134092497, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc2_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3760080854732069703, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3723711100468076437, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3697367139439500481, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_7_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3682859346908601249, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3673413072248226669, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_3_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3649698097612176223, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_5_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3644909088351602171, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_3_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3548780329955999277, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -3528964127547547553, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc7_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3511712528243897072, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -3483196140491041750, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3430409445955938476, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3382894532131771086, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3373646020522798638, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -3342694119533191421, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3311506332342624514, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3284627135883002964, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3274451548271075527, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: -3247176333231191775, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3240712347569969480, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc7_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3238014808485282676, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3225376859021400038, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_5_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3182041037747804212, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3174978467154050732, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_6_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3142561602792732182, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3138744225533705834, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3137811133622466865, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3105314850479523679, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3102143681574883392, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3066347030619213566, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3049018649716026694, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc5_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3036830734422763118, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Rama
+      objectReference: {fileID: 0}
+    - target: {fileID: -3031787431984959564, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc0_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3023139357910631443, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2932935984564700996, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2893999412342317144, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: far clip plane
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: -2893999412342317144, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: near clip plane
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2843481724150291302, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2801580245553550206, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc4_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2773568575646732345, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2764100216612781211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Szyba1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2635750911813160032, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_6_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2574381117136375861, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_5_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2561422924857650114, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2553784694076906019, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc6_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2492622956005120066, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc2_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2471872360319482202, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc5_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2412064204972527540, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: -2341029574026393888, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2288792445537339099, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2276770772782792131, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Skrzydlo0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2202321395443564843, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Szyba0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2091051939959328755, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -2067466894282478955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_3_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2065427096238088100, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2064372086192884134, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: -1955370624523736254, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1930758792506604135, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_7_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1898618218592671170, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1893759286193302939, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1886475330709750467, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1875409099032357364, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1866799113432291404, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1838899459940883979, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -1788280388038928215, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Podloga_Podstawa
+      objectReference: {fileID: 0}
+    - target: {fileID: -1765819313801085599, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Wnetrze
+      objectReference: {fileID: 0}
+    - target: {fileID: -1757084529588913946, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_5_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1739814566038651325, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_4_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1723879472857812971, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc3_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1705190209823482984, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1586361638213995484, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1566720786267683643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -1506807705493485631, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1462825959020174026, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_6_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1409650890952757488, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1402226583672779101, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1376627561045650892, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc0_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1355837545709359495, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -1353608473899335325, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1341400481848026535, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1270133603229272663, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: -1247165162940114990, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1229152853481603515, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1128644824305441858, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_2_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1111473044946122630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Belka_Gora_T
+      objectReference: {fileID: 0}
+    - target: {fileID: -1103153943052563895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1103059340698390258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Slupek_4
+      objectReference: {fileID: 0}
+    - target: {fileID: -1027789384225626805, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -986526241823757357, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -975714515284465198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: -947654706062173314, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -914152612837127354, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -884955825243691921, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: -871807168906606631, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_4_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: -858337830623231094, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wejscie_Rama_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -745067314546363366, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_4_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: -724373372720850106, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: -722095490276058122, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc0_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -688725607086558045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -662380614529743088, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: -650390846397979799, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_8
+      objectReference: {fileID: 0}
+    - target: {fileID: -648133245539309520, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: -641516788917538443, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_5_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: -570789840810508027, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc7_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -557000675520888625, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Szyba1
+      objectReference: {fileID: 0}
+    - target: {fileID: -370012996672266041, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_7_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -344886397975782653, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: -308697430310157853, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -251502414335508493, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -218436811357324872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: -199655887194624750, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_8_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -157251109024553637, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -152613786502131024, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc8_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -111708224620791280, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: -96538555869546705, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -82687699056083926, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: -76031910942679188, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_4_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: -55583131614313864, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0
+      objectReference: {fileID: 0}
+    - target: {fileID: -32180673821771586, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: -12668755943332316, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 38407289194423420, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc0_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 69736501444486636, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 75787114962958820, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc5_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 95496775377103765, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Prawa
+      objectReference: {fileID: 0}
+    - target: {fileID: 101381827838102472, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc3_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 170359469389124513, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc1_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 272567413442675448, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Szyba0
+      objectReference: {fileID: 0}
+    - target: {fileID: 322176839653746886, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_4_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 358503276309983614, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Gasnica
+      objectReference: {fileID: 0}
+    - target: {fileID: 375398811947261194, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Podloga_CiemnyPas
+      objectReference: {fileID: 0}
+    - target: {fileID: 400727038093552210, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wentylacja_Kratka_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 426275973996910094, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Lewa
+      objectReference: {fileID: 0}
+    - target: {fileID: 441173332039942330, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 454287785493084579, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 458200239267326304, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Klamka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 491060440981804670, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: 503101394513669189, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: 510688115838318060, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: 517568789485405713, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: 555553187980309477, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: 563676632071396259, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3
+      objectReference: {fileID: 0}
+    - target: {fileID: 581860876415365301, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 605077705311920648, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: 667394450564822585, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 695829740177985967, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc6_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 744111189416625844, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 812810063736047878, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 816594765790556548, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_5_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 830105983326392728, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 862116710496645283, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc4_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sala_WMiI
+      objectReference: {fileID: 0}
+    - target: {fileID: 929926795866303672, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 948455373846465665, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: 963816447948369307, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Baner_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 978982316828517332, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 1006687556794386727, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 1063601449580359382, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1069787950625070577, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1085400850231199977, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Podloga_StrefaBezowa_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1088787723076684480, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1106109951028107128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Doniczka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1173445415284315472, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_2_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189745611087641527, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1224622092048601567, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_4_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275270641547446064, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1282865011698192261, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 1370892962336445005, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc4_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1387301657469497850, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1387620724600920208, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1420859836619253108, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Klamka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1421794983972261865, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1439579317781924213, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 1449638082775223101, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 1462974112447087836, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1496635656826636414, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1548151115464730151, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc1_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1585041813412192287, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 1637285432297833919, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_2_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1659205708699410484, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1675336883955495836, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1738832298640375436, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1872624616841001921, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_7_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894146091362530155, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1931974797511531963, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_3_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932007057109297296, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc7_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1935881161285080247, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946387471645202988, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1967132482029791233, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_0_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1979424739837424363, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1981565553281045876, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Tyl_NadDrzwiami
+      objectReference: {fileID: 0}
+    - target: {fileID: 2019494022867370295, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041756536351405762, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc7_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055413593397198455, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Szyba
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078179781176843346, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_0_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2106818454920024691, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc8_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2191750151954457832, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plansza
+      objectReference: {fileID: 0}
+    - target: {fileID: 2199834199907790771, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc5_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224500641134711241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz
+      objectReference: {fileID: 0}
+    - target: {fileID: 2255826841588079075, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2302877687865120517, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324980712071342680, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc3_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2346536882487221934, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2350230468293948772, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Slupek_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2360075561286917747, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_0_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392096143780097728, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Skrzydlo1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2400865771142604938, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wentylacja_Kanal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2430883527307372611, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2589309315321361675, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_0_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2642479065391428068, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 2645831576158600095, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_6_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2679927221959091040, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2683799719908800020, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Nadproze_0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 2716897890712472211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kamera_Gry
+      objectReference: {fileID: 0}
+    - target: {fileID: 2716897890712472211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_TagString
+      value: MainCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 2718985575298042146, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 2724065417721200062, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728707411349736741, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 2769014150181865552, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2772785292114665630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798163007000406746, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2857167064933949960, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2878230544967000488, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2913635734212081258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_1_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2935221539862445048, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Skrzydlo1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2955970783504002849, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 2966576605382924607, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3068466928650942043, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079973186969933482, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3111473059779658639, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3123526754900617137, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130870814261788366, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc5_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3163549145964758787, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3208932769990379340, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wentylacja_Kratka_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3239728525644714812, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc5_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3244546115797336988, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3297532602581810184, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc0_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3473369968352385221, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_8_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3549059374178462536, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3723190191588165178, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 3790991482732108695, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3812407545107787241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822817408545818013, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wentylacja_Kratka_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3833660323279488465, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3854473393943543694, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plansza_Plyta
+      objectReference: {fileID: 0}
+    - target: {fileID: 3873568568915454618, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w6_k2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3902936479941347780, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc2_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3915677167242250038, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc3_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3929242598574778982, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc2_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943876835296654640, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc8_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4035617328424140655, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053966359162779831, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4083343427628105770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102744591111854937, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4147291965251044320, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 4228773578197485463, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4270440233446083277, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Rama
+      objectReference: {fileID: 0}
+    - target: {fileID: 4334984884216909432, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 4346321382692519186, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Podstawa
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410734467050480829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418236601535162290, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4579461295099665498, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Listwa_P
+      objectReference: {fileID: 0}
+    - target: {fileID: 4596982187837748198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_2_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4633028963939208598, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc6_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684400204906923101, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plansza_LiniaSrodkowa
+      objectReference: {fileID: 0}
+    - target: {fileID: 4687804835543212152, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_L2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712690529393304829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc1_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4856404258670558961, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Skrzydlo1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4882391911053202042, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 4967294252826555643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_P3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5021114045833967607, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5030917679344464770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048611816281951801, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane_Klamka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5088477154258411500, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5117022477800307477, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc4_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5122992879017786722, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w7_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5173231521940973021, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5190919406965497137, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 5245982175897828782, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5261465857122579494, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc0_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5286259888453166955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300078533963445298, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Tablica
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306735207283966830, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wejscie_Szyba
+      objectReference: {fileID: 0}
+    - target: {fileID: 5313142714750737783, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc3_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340360540139814712, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5449821920289979722, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476239551065053985, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5477327658548564055, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5654829215720444613, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_8_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5660344577417980961, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5692500189424733719, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc4_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5695707074554936057, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_1_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5702454168332363880, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc0_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5711397661138145288, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_8_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5725710771491727756, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 5754192482460853258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 5791008796236240775, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_8_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5801725696261982450, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 5808743697923920134, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5889712205326961525, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc4_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5919622352005253568, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wejscie_Tabliczka_A
+      objectReference: {fileID: 0}
+    - target: {fileID: 5983370144609778316, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018682391415702839, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Slupek_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6115526922229868968, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w4_k1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6120410129290447128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Slupek_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6128813886830015431, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Baner_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167465134822323023, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6202212983390201910, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6237354752002346004, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6241268954573244793, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L1_Zeberko7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6241682242700290925, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6260086502596272753, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6333068590151728570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_1_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351420715252500913, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6359914325792342576, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6368211180259859335, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6462131133291095267, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w5_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6467117815353750679, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc0_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6489611650321995699, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6493905324477175502, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc4_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6497154799658090890, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6531697643726215737, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6547238667976233835, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w2_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6557992077805264280, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane
+      objectReference: {fileID: 0}
+    - target: {fileID: 6613127540381117855, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_2_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6632549044323440533, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_4_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6646849993616264817, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6684089382609178123, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_2_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765011613062461833, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Skrzydlo0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6767687611649864123, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6832467367099322617, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_3_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6840555863347385047, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L
+      objectReference: {fileID: 0}
+    - target: {fileID: 6842235146626617916, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6877670446188740871, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Tablica_Korek
+      objectReference: {fileID: 0}
+    - target: {fileID: 6887308359792273504, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wejscie_Rama_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6913714273823691142, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6917659017803165351, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc3_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6926686928840322638, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959426327918993186, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 6974255242984183516, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc1_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7039240169337850233, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc1_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7043566650414136017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075614365131633258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Plakat_9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077832228675202894, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_L1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7093447893191591872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7137219992920068902, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_3_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7165196014936178927, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod
+      objectReference: {fileID: 0}
+    - target: {fileID: 7247578092059271191, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258142044508896499, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7307052865372576808, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7435893296313656871, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L3_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7438552513392735096, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Drewniane_Szyba0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466037737106877791, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7480707449893692935, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w1_k3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485384048760633549, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_3_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7520046105105634842, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_1_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7530250264840305213, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_0_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7533551339092860139, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kawiarnia_Slupek_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7571868166420712252, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7576286674675910412, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7673516676736571744, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7681260572421488535, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 7732040703468658144, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_1_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7774714731258818654, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_7_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7798334298887471231, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Baner_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7842655703470744520, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Doniczka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874535503713324191, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc5_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7923084383539725053, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc8_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7990771593551873157, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc1_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8122968013094412528, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w0_k6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134389540416072756, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L0_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169163681406055890, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Pien
+      objectReference: {fileID: 0}
+    - target: {fileID: 8180814747559758550, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Pien
+      objectReference: {fileID: 0}
+    - target: {fileID: 8182738377817466670, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc2_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204855839393470955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Wentylacja_Kratka_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206909902624938572, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kinkiet_P0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8222353749345561042, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Pole_w3_k4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8274629825165269108, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8327791825872716065, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Tyl_L
+      objectReference: {fileID: 0}
+    - target: {fileID: 8378101978800206991, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387319717797493318, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_L_Szklane
+      objectReference: {fileID: 0}
+    - target: {fileID: 8395057283463393931, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P2_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8469747485236117757, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Przod_Lisc7_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8470696949984931059, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_5_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8546610359722746860, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Belka_Gora_P
+      objectReference: {fileID: 0}
+    - target: {fileID: 8583918012946556379, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_Tyl_Lisc7_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601091507699781032, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_6_Krawedz0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628298880699335468, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P2_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8690963438974801298, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L2_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8691475562310800113, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8731060180802902653, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8748793907297816982, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_2_Krawedz3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8757998633720927703, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P0_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8774110809786792784, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Gracz_Miejsce_7_Krawedz1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8812290979979014808, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 8813828943672056198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Tyl_Srodek
+      objectReference: {fileID: 0}
+    - target: {fileID: 8854289519590589906, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Drzwi_P_Drewniane_Klamka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933379590842676630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8940298782389058580, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_P1_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9037051406860573379, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Lawka_Przeciwnik_Miejsce_6_Krawedz2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9048993054483652074, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc1_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9063928829056623570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P1_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9092906258496292130, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 9097539350179608203, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9101196655113099774, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_L1_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9106905459211423761, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f5af58ffcfeaa84795527ef37db3e2e, type: 2}
+    - target: {fileID: 9116642643433215893, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Sciana_Tyl_NadSzyba
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125531183238023171, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc8_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9131874116625950394, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Krzesla_P0_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174330989662359017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc3_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176766175129680903, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Roslina_L_Lisc6_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9198066268286723418, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Name
+      value: Kaloryfer_L0_Zeberko2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 798295464}
+    - targetCorrespondingSourceObject: {fileID: 2716897890712472211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 798295462}
+    - targetCorrespondingSourceObject: {fileID: 2716897890712472211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 798295469}
+  m_SourcePrefab: {fileID: 100100000, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+--- !u!1 &798295461 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2716897890712472211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+  m_PrefabInstance: {fileID: 798295460}
+  m_PrefabAsset: {fileID: 0}
+--- !u!81 &798295462
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798295461}
+  m_Enabled: 1
+--- !u!1 &798295463 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+  m_PrefabInstance: {fileID: 798295460}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &798295464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798295463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ded16c94a387c048bad9f9beec7e651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Plansza
+  modelPlanszy: {fileID: 0}
+  wierszeGracza: 4
+  wysokoscPola: 0.1
+  kolorNajechania: {r: 1, g: 1, b: 1, a: 1}
+  kolorDozwolone: {r: 0.05, g: 0.9, b: 0.15, a: 1}
+  kolorNiedozwolone: {r: 1, g: 0.08, b: 0.05, a: 1}
+  kolorWybrane: {r: 1, g: 0.75, b: 0, a: 1}
+  jasnoscPodswietlenia: 0.8
+  lawkaGracza: []
+  lawkaPrzeciwnika: []
+  wszystkiePola: []
+--- !u!114 &798295469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798295461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd1bfa86187a6af46b26de288d758644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlokadaKamery
+  proporcjeBazowe: 1.7777778
+  dopasujDoWaskiegoEkranu: 1
+--- !u!1 &832575517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 832575519}
+  - component: {fileID: 832575518}
+  m_Layer: 0
+  m_Name: Efekty_Globalne
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &832575518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832575517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+--- !u!4 &832575519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832575517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 330585546}
+  - {fileID: 410087041}
+  - {fileID: 832575519}
+  - {fileID: 798295460}
+  - {fileID: 247475369}

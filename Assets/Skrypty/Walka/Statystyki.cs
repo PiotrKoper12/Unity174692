@@ -1,5 +1,16 @@
 using UnityEngine;
 
+// Co robi atak specjalny (ult) poza zadaniem obrażeń
+public enum RodzajUmiejetnosci
+{
+    MocnyAtak,          // tylko mnożnik obrażeń (Adrian, Jackob - komputer)
+    TrzyCele,           // trafia kilku wrogów naraz (Piotr)
+    Odrzut,             // odpycha o pole, zderzenie z wrogiem ogłusza obu (Wera)
+    Leczenie,           // leczy się o część maks. zdrowia (Dominik)
+    OgluszenieITarcza,  // ogłusza cel i daje sobie tarczę (Dziekan)
+    Wirowanie           // kręci się na głowie: szybsze ataki w losowych wrogów, leczy sojuszników (Profesor P)
+}
+
 // Statystyki bohatera wzorowane na TFT. Jeden plik na bohatera:
 // Assets > Create > WMiI Fight Tactics > Statystyki bohatera
 [CreateAssetMenu(menuName = "WMiI Fight Tactics/Statystyki bohatera", fileName = "Statystyki")]
@@ -47,6 +58,23 @@ public class Statystyki : ScriptableObject
     public bool maAtakSpecjalny = false;
     [Tooltip("Mnożnik obrażeń ataku specjalnego")]
     public float mnoznikSpecjalnego = 3f;
+    public RodzajUmiejetnosci umiejetnosc = RodzajUmiejetnosci.MocnyAtak;
+    [Tooltip("TrzyCele: ilu wrogów trafia naraz")]
+    public int liczbaCelow = 3;
+    [Tooltip("Odrzut / OgluszenieITarcza: ile sekund trwa ogłuszenie")]
+    public float czasOgluszenia = 1.5f;
+    [Tooltip("Leczenie: ile maks. zdrowia leczy (0.1 = 10%)")]
+    public float leczenie = 0.1f;
+    [Tooltip("OgluszenieITarcza: tarcza jako część maks. zdrowia (0.2 = 20%)")]
+    public float tarcza = 0.2f;
+    [Tooltip("OgluszenieITarcza: ile sekund trzyma tarcza")]
+    public float czasTarczy = 4f;
+    [Tooltip("Wirowanie: ile sekund trwa")]
+    public float czasWirowania = 4f;
+    [Tooltip("Wirowanie: mnożnik szybkości ataku")]
+    public float przyspieszenieWirowania = 2.5f;
+    [Tooltip("Wirowanie: każdy sojusznik leczy się o taką część zadanych obrażeń (0.25 = 25%)")]
+    public float leczenieZObrazen = 0.25f;
 
     // obrażenia po pancerzu / odporności (wzór z TFT)
     public static float PoRedukcji(float obrazenia, float odpornosc)

@@ -10,6 +10,24 @@ public class LiczbaObrazen : MonoBehaviour
 
     public static void Pokaz(Vector3 pozycja, float obrazenia, bool krytyk, bool specjalny)
     {
+        Color kolor;
+        if (specjalny)
+            kolor = new Color(1f, 0.82f, 0.15f);
+        else if (krytyk)
+            kolor = new Color(1f, 0.55f, 0.15f);
+        else
+            kolor = Color.white;
+        Stworz(pozycja, Mathf.RoundToInt(obrazenia).ToString() + (krytyk ? "!" : ""), kolor, specjalny);
+    }
+
+    // zielone "+ile" przy leczeniu
+    public static void PokazLeczenie(Vector3 pozycja, float ile)
+    {
+        Stworz(pozycja, "+" + Mathf.RoundToInt(ile), new Color(0.3f, 1f, 0.35f), true);
+    }
+
+    static void Stworz(Vector3 pozycja, string napis, Color kolor, bool duzy)
+    {
         GameObject obiekt = new GameObject("Liczba_Obrazen");
         obiekt.transform.position = pozycja + new Vector3(Random.Range(-0.25f, 0.25f), 0, 0);
         LiczbaObrazen l = obiekt.AddComponent<LiczbaObrazen>();
@@ -18,21 +36,15 @@ public class LiczbaObrazen : MonoBehaviour
         Font czcionka = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         l.tekst.font = czcionka;
         obiekt.GetComponent<MeshRenderer>().sharedMaterial = czcionka.material;
-        l.tekst.text = Mathf.RoundToInt(obrazenia).ToString() + (krytyk ? "!" : "");
+        l.tekst.text = napis;
         l.tekst.anchor = TextAnchor.MiddleCenter;
         l.tekst.alignment = TextAlignment.Center;
         l.tekst.fontSize = 64;
-        l.tekst.characterSize = specjalny ? 0.06f : 0.04f;
+        l.tekst.characterSize = duzy ? 0.06f : 0.04f;
         l.tekst.fontStyle = FontStyle.Bold;
-
-        if (specjalny)
-            l.kolor = new Color(1f, 0.82f, 0.15f);
-        else if (krytyk)
-            l.kolor = new Color(1f, 0.55f, 0.15f);
-        else
-            l.kolor = Color.white;
-        l.tekst.color = l.kolor;
-        l.predkosc = new Vector3(0, specjalny ? 1.8f : 1.3f, 0);
+        l.kolor = kolor;
+        l.tekst.color = kolor;
+        l.predkosc = new Vector3(0, duzy ? 1.8f : 1.3f, 0);
     }
 
     void LateUpdate()

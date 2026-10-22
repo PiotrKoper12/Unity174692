@@ -11,9 +11,12 @@ public class Jednostka : MonoBehaviour
 
     public Pole Pole { get; private set; }
     public bool WRuchu { get { return wRuchu; } }
+    // przesuwana siłą (odrzut) - nie idzie, tylko sunie tyłem
+    public bool Odpychana { get { return wRuchu && odpychana; } }
 
     Vector3 cel;
     bool wRuchu;
+    bool odpychana;
     bool obracaSie;
     Quaternion docelowyObrot;
 
@@ -38,6 +41,7 @@ public class Jednostka : MonoBehaviour
 
         pole.UstawJednostke(this);
         cel = pole.PozycjaNaPolu;
+        odpychana = false;
         if (odRazu)
         {
             transform.position = cel;
@@ -48,6 +52,14 @@ public class Jednostka : MonoBehaviour
             wRuchu = true;
             ObrocW(cel);
         }
+    }
+
+    // odrzut: zajmuje nowe pole i szybko na nie sunie, bez obracania się
+    public void Odepchnij(Pole pole)
+    {
+        PostawNa(pole, false);
+        obracaSie = false;
+        odpychana = true;
     }
 
     // schodzi z planszy (np. po śmierci)
@@ -103,8 +115,12 @@ public class Jednostka : MonoBehaviour
 
         if (!wRuchu)
             return;
-        transform.position = Vector3.MoveTowards(transform.position, cel, predkosc * Time.deltaTime);
+        float v = odpychana ? Mathf.Max(predkosc, 9f) : predkosc;
+        transform.position = Vector3.MoveTowards(transform.position, cel, v * Time.deltaTime);
         if (Vector3.Distance(transform.position, cel) < 0.01f)
+        {
             wRuchu = false;
+            odpychana = false;
+        }
     }
 }

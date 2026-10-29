@@ -30,6 +30,7 @@ public static class BudowaBohaterow
         public float momentAtaku, momentUlta;
         public bool dystansowy;
         public bool ultWPetli; // ult kręci się w kółko aż gra go wyłączy (UltTrwa)
+        public System.Action<GameObject, Transform> dodatki; // rekwizyty itp. (prefab, model)
         public RodzajPocisku pocisk = RodzajPocisku.Kartka, pociskSpecjalny = RodzajPocisku.ZloteX;
         public System.Action<Statystyki> statystyki;
     }
@@ -48,7 +49,7 @@ public static class BudowaBohaterow
                 ult = K("Throw Object", 30, 100), momentUlta = 0.6f,
                 smierc = K("Standing React Death Backward"), zwyciestwo = K("Victory"),
                 dystansowy = true, pocisk = RodzajPocisku.Myszka, pociskSpecjalny = RodzajPocisku.Komputer,
-                statystyki = s => { s.koszt = 2; s.zdrowie = 600; s.pancerz = 20; s.obrazenia = 50; s.szybkoscAtaku = 0.7f; s.zasieg = 4;
+                statystyki = s => { s.koszt = 3; s.zdrowie = 600; s.pancerz = 20; s.obrazenia = 50; s.szybkoscAtaku = 0.7f; s.zasieg = 4;
                     s.umiejetnosc = RodzajUmiejetnosci.MocnyAtak; s.mnoznikSpecjalnego = 2.5f; }
             },
             new Bohater
@@ -57,8 +58,8 @@ public static class BudowaBohaterow
                 bezczynnosc = K("Happy Idle"), chod = K("Crouched Walking (1)"),
                 atak = K("Standing Melee Attack Horizontal", 10, 55), momentAtaku = 0.42f,
                 smierc = K("Standing Death Left 01"), zwyciestwo = K("Chicken Dance"),
-                dystansowy = true, pocisk = RodzajPocisku.Fala, pociskSpecjalny = RodzajPocisku.Fala,
-                statystyki = s => { s.koszt = 2; s.zdrowie = 620; s.pancerz = 20; s.obrazenia = 45; s.szybkoscAtaku = 0.75f; s.zasieg = 4;
+                // wręcz (Siatkarz = przód drużyny); ult: zamach w 3 wrogów obok
+                statystyki = s => { s.koszt = 1; s.zdrowie = 750; s.pancerz = 35; s.obrazenia = 50; s.szybkoscAtaku = 0.75f; s.zasieg = 1;
                     s.umiejetnosc = RodzajUmiejetnosci.TrzyCele; s.liczbaCelow = 3; s.mnoznikSpecjalnego = 1f; }
             },
             new Bohater
@@ -68,7 +69,7 @@ public static class BudowaBohaterow
                 atak = K("Mma Kick"), momentAtaku = 0.38f,
                 ult = K("Drop Kick", 10, 70), momentUlta = 0.57f,
                 smierc = K("Standing Death Left 02"), zwyciestwo = K("Golf Putt Victory"),
-                statystyki = s => { s.koszt = 2; s.zdrowie = 750; s.pancerz = 35; s.obrazenia = 55; s.szybkoscAtaku = 0.8f; s.zasieg = 1;
+                statystyki = s => { s.koszt = 1; s.zdrowie = 750; s.pancerz = 35; s.obrazenia = 55; s.szybkoscAtaku = 0.8f; s.zasieg = 1;
                     s.umiejetnosc = RodzajUmiejetnosci.Odrzut; s.mnoznikSpecjalnego = 1.5f; s.czasOgluszenia = 1.5f; }
             },
             new Bohater
@@ -77,8 +78,21 @@ public static class BudowaBohaterow
                 bezczynnosc = K("Idle"), chod = K("Brutal To Happy Walking"),
                 atak = K("Cross Punch", 10, 50), momentAtaku = 0.48f,
                 smierc = K("Sword And Shield Death"), zwyciestwo = K("Chicken Dance"),
-                statystyki = s => { s.koszt = 1; s.zdrowie = 800; s.pancerz = 30; s.obrazenia = 60; s.szybkoscAtaku = 0.7f; s.zasieg = 1;
-                    s.umiejetnosc = RodzajUmiejetnosci.Leczenie; s.leczenie = 0.1f; s.mnoznikSpecjalnego = 1f; }
+                statystyki = s => { s.koszt = 4; s.zdrowie = 800; s.pancerz = 30; s.obrazenia = 60; s.szybkoscAtaku = 0.7f; s.zasieg = 1;
+                    s.umiejetnosc = RodzajUmiejetnosci.Biesiada; s.leczenie = 0.1f; s.mnoznikSpecjalnego = 1f; s.liczbaFal = 2; s.obrazeniaFali = 0.6f; },
+                dodatki = DodajAkordeon
+            },
+            new Bohater
+            {
+                nazwa = "Kondziu", folder = "Kondziu", prefiks = "kondziu_mixamo@", model = "Idle",
+                bezczynnosc = K("Idle"), chod = K("Orc Walk"),
+                atak = K("Punching"), momentAtaku = 0.48f,
+                ult = K("Zombie Punching", 5, 60), momentUlta = 0.55f,
+                smierc = K("Standing Death Left 02"), zwyciestwo = K("Twist Dance"),
+                // wręcz; puszka Mocny Full w prawej dłoni, ult: rozbija ją o głowę wroga
+                statystyki = s => { s.koszt = 2; s.zdrowie = 700; s.pancerz = 30; s.obrazenia = 55; s.szybkoscAtaku = 0.75f; s.zasieg = 1;
+                    s.umiejetnosc = RodzajUmiejetnosci.RozbiciePiwa; s.mnoznikSpecjalnego = 2f; s.czasOgluszenia = 1f; },
+                dodatki = DodajPiwo
             },
             new Bohater
             {
@@ -87,7 +101,7 @@ public static class BudowaBohaterow
                 atak = K("Boxing"), momentAtaku = 0.19f,
                 ult = K("Mma Kick"), momentUlta = 0.38f,
                 smierc = K("Standing React Death Backward"), zwyciestwo = K("Hip Hop Dancing"),
-                statystyki = s => { s.koszt = 3; s.zdrowie = 900; s.pancerz = 45; s.obrazenia = 50; s.szybkoscAtaku = 0.65f; s.zasieg = 1;
+                statystyki = s => { s.koszt = 5; s.zdrowie = 900; s.pancerz = 45; s.obrazenia = 50; s.szybkoscAtaku = 0.65f; s.zasieg = 1;
                     s.umiejetnosc = RodzajUmiejetnosci.OgluszenieITarcza; s.mnoznikSpecjalnego = 1.2f;
                     s.czasOgluszenia = 1.5f; s.tarcza = 0.2f; s.czasTarczy = 4f; }
             },
@@ -99,7 +113,7 @@ public static class BudowaBohaterow
                 ult = K("Head Spinning"), momentUlta = 0.5f, ultWPetli = true,
                 smierc = K("Death From The Back"), zwyciestwo = K("Wave Hip Hop Dance"),
                 dystansowy = true, pocisk = RodzajPocisku.Frisbee, pociskSpecjalny = RodzajPocisku.Frisbee,
-                statystyki = s => { s.nazwa = "Profesor P"; s.koszt = 3; s.zdrowie = 600; s.pancerz = 20; s.obrazenia = 50; s.szybkoscAtaku = 0.75f; s.zasieg = 4;
+                statystyki = s => { s.nazwa = "Profesor P"; s.koszt = 5; s.zdrowie = 600; s.pancerz = 20; s.obrazenia = 50; s.szybkoscAtaku = 0.75f; s.zasieg = 4;
                     s.umiejetnosc = RodzajUmiejetnosci.Wirowanie; s.mnoznikSpecjalnego = 1f;
                     s.czasWirowania = 4f; s.przyspieszenieWirowania = 2.5f; s.leczenieZObrazen = 0.25f; }
             },
@@ -127,14 +141,106 @@ public static class BudowaBohaterow
                 log.AppendLine(b.nazwa + ": BŁĄD " + e.Message);
             }
         }
+        try
+        {
+            log.AppendLine(ZbudujCzeczka());
+        }
+        catch (System.Exception e)
+        {
+            log.AppendLine("Czeczek: BŁĄD " + e.Message);
+        }
         AssetDatabase.SaveAssets();
         return log.ToString();
     }
 
     public static string Zbuduj(string nazwa)
     {
+        if (nazwa == "Czeczek")
+            return ZbudujCzeczka();
         Bohater b = Lista().Find(x => x.nazwa == nazwa);
         return b == null ? "nie ma bohatera " + nazwa : Zbuduj(b);
+    }
+
+    // Czeczek jeździ na wózku - bez szkieletu i Mixamo, animuje go AnimacjaWozka
+    public static string ZbudujCzeczka()
+    {
+        string sciezkaModelu = Folder + "Czeczek/czeczek.fbx";
+        ModelImporter mi = (ModelImporter)AssetImporter.GetAtPath(sciezkaModelu);
+        if (mi == null)
+            return "Czeczek: brak " + sciezkaModelu;
+        mi.animationType = ModelImporterAnimationType.None;
+        mi.importAnimation = false;
+        mi.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+        mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
+        mi.SaveAndReimport();
+        bool podmiana = false;
+        foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(sciezkaModelu))
+        {
+            Material m = o as Material;
+            Material zamiennik = m != null ? MaterialKayKit(m.name) : null;
+            if (zamiennik != null)
+            {
+                mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), m.name), zamiennik);
+                podmiana = true;
+            }
+        }
+        if (podmiana)
+            mi.SaveAndReimport();
+
+        string sciezkaStat = FolderStatystyk + "Czeczek.asset";
+        Statystyki st = AssetDatabase.LoadAssetAtPath<Statystyki>(sciezkaStat);
+        if (st == null)
+        {
+            st = ScriptableObject.CreateInstance<Statystyki>();
+            st.nazwa = "Czeczek";
+            st.koszt = 2;
+            st.zdrowie = 850; st.pancerz = 40; st.odpornoscNaMagie = 30;
+            st.obrazenia = 60; st.szybkoscAtaku = 0.8f; st.zasieg = 1;
+            st.predkoscRuchu = 3f;
+            st.maAtakSpecjalny = true;
+            st.umiejetnosc = RodzajUmiejetnosci.Szarza;
+            st.mnoznikSpecjalnego = 2f;
+            st.zasiegSzarzy = 3;
+            AssetDatabase.CreateAsset(st, sciezkaStat);
+        }
+
+        GameObject korzen = new GameObject("Czeczek");
+        try
+        {
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(sciezkaModelu));
+            model.name = "Model";
+            model.transform.SetParent(korzen.transform, false);
+            // ta sama skala co reszta postaci KayKit (Dziekan, Dominik, Profesor P)
+            model.transform.localScale = Vector3.one * 0.8f;
+            float wysokosc = 0f;
+            foreach (Renderer r in model.GetComponentsInChildren<Renderer>())
+                wysokosc = Mathf.Max(wysokosc, r.bounds.max.y);
+
+            Jednostka j = korzen.AddComponent<Jednostka>();
+            j.druzyna = Strona.Gracz;
+            j.predkosc = 12f;
+            JednostkaBojowa jb = korzen.AddComponent<JednostkaBojowa>();
+            jb.statystyki = st;
+            jb.dystansowy = false;
+            jb.dlugoscAnimacjiAtaku = 0.7f;
+            jb.momentWyrzutu = 0.45f;
+            jb.wysokoscPaska = wysokosc + 0.25f;
+            jb.wysokoscCelowania = wysokosc * 0.5f;
+            AnimacjaWozka aw = korzen.AddComponent<AnimacjaWozka>();
+            aw.model = model.transform;
+
+            CapsuleCollider kol = korzen.AddComponent<CapsuleCollider>();
+            kol.center = new Vector3(0, wysokosc * 0.5f, 0);
+            kol.radius = 0.45f;
+            kol.height = wysokosc;
+
+            PrefabUtility.SaveAsPrefabAsset(korzen, FolderPrefabow + "Czeczek.prefab");
+            return "Czeczek: ok, wysokość " + wysokosc.ToString("0.00");
+        }
+        finally
+        {
+            Object.DestroyImmediate(korzen);
+        }
     }
 
     static string Sciezka(Bohater b, Klip k) { return Folder + b.folder + "/" + b.prefiks + k.plik + ".fbx"; }
@@ -413,6 +519,8 @@ public static class BudowaBohaterow
             kol.height = wysokosc;
 
             Directory.CreateDirectory(FolderPrefabow);
+            if (b.dodatki != null)
+                b.dodatki(korzen, model.transform);
             PrefabUtility.SaveAsPrefabAsset(korzen, FolderPrefabow + b.nazwa + ".prefab");
             return wysokosc;
         }
@@ -420,6 +528,62 @@ public static class BudowaBohaterow
         {
             Object.DestroyImmediate(korzen);
         }
+    }
+
+    // Dominik: akordeon trzymany w dłoniach (AkordeonDominika); materiał z teksturą KayKit
+    static void DodajAkordeon(GameObject korzen, Transform model)
+    {
+        string sciezka = Folder + "Dominik/Rekwizyt_Akordeon.fbx";
+        ModelImporter mi = (ModelImporter)AssetImporter.GetAtPath(sciezka);
+        if (mi == null)
+            return;
+        mi.animationType = ModelImporterAnimationType.None;
+        mi.importAnimation = false;
+        Material kaykit = MaterialKayKit("mage");
+        if (kaykit != null)
+        {
+            mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), "akk"), kaykit);
+            mi.SaveAndReimport();
+        }
+        AkordeonDominika a = korzen.AddComponent<AkordeonDominika>();
+        a.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
+        a.skala = model.localScale.x;
+    }
+
+    // Kondziu: puszka Mocny Full w prawej dłoni (RekwizytWDloni), tekstura z folderu Tekstury
+    static void DodajPiwo(GameObject korzen, Transform model)
+    {
+        string sciezka = Folder + "Kondziu/Rekwizyt_Piwo.fbx";
+        ModelImporter mi = (ModelImporter)AssetImporter.GetAtPath(sciezka);
+        if (mi == null)
+            return;
+        mi.animationType = ModelImporterAnimationType.None;
+        mi.importAnimation = false;
+        string sciezkaMat = Folder + "Tekstury/Piwo_MocnyFull.mat";
+        Material m = AssetDatabase.LoadAssetAtPath<Material>(sciezkaMat);
+        if (m == null)
+        {
+            m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "Tekstury/mocny_full.png"));
+            m.SetColor("_BaseColor", Color.white);
+            m.SetFloat("_Metallic", 0.4f);
+            m.SetFloat("_Smoothness", 0.55f);
+            AssetDatabase.CreateAsset(m, sciezkaMat);
+        }
+        foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(sciezka))
+        {
+            Material zFbx = o as Material;
+            if (zFbx != null)
+                mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), zFbx.name), m);
+        }
+        mi.SaveAndReimport();
+        RekwizytWDloni r = korzen.AddComponent<RekwizytWDloni>();
+        r.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
+        r.kosc = HumanBodyBones.RightHand;
+        // puszka była robiona przy postaciach KayKit (2,2 m) - przy Kondziu (1,7 m) trochę mniejsza
+        r.skala = 0.8f * model.localScale.x;
+        r.przesuniecie = new Vector3(0f, 0.07f, 0.02f);
+        r.obrot = new Vector3(0f, 0f, 90f);   // puszka w poprzek pięści
     }
 
     static Transform ZnajdzKosc(Transform t, string koncowka)

@@ -4,11 +4,14 @@ using UnityEngine;
 public enum RodzajUmiejetnosci
 {
     MocnyAtak,          // tylko mnożnik obrażeń (Adrian, Jackob - komputer)
-    TrzyCele,           // trafia kilku wrogów naraz (Piotr)
+    TrzyCele,           // trafia kilku wrogów naraz; wręcz tylko tych obok (Piotr)
     Odrzut,             // odpycha o pole, zderzenie z wrogiem ogłusza obu (Wera)
-    Leczenie,           // leczy się o część maks. zdrowia (Dominik)
+    Leczenie,           // leczy się o część maks. zdrowia
     OgluszenieITarcza,  // ogłusza cel i daje sobie tarczę (Dziekan)
-    Wirowanie           // kręci się na głowie: szybsze ataki w losowych wrogów, leczy sojuszników (Profesor P)
+    Wirowanie,          // kręci się na głowie: szybsze ataki w losowych wrogów, leczy sojuszników (Profesor P)
+    Szarza,             // szarżuje na najdalszego wroga w pobliżu, ogłusza mijanych (Czeczek)
+    Biesiada,           // gra na akordeonie: fale dźwięku ranią wrogów obok, na koniec leczy się (Dominik)
+    RozbiciePiwa        // rozbija puszkę o głowę wroga: mocny cios i ogłuszenie (Kondziu)
 }
 
 // Statystyki bohatera wzorowane na TFT. Jeden plik na bohatera:
@@ -75,6 +78,11 @@ public class Statystyki : ScriptableObject
     public float przyspieszenieWirowania = 2.5f;
     [Tooltip("Wirowanie: każdy sojusznik leczy się o taką część zadanych obrażeń (0.25 = 25%)")]
     public float leczenieZObrazen = 0.25f;
+    [Tooltip("Szarza: w jakim promieniu (w polach) szuka najdalszego wroga")]
+    public int zasiegSzarzy = 3;
+    [Tooltip("Biesiada: ile fal dźwięku i jaka część obrażeń ataku na falę")]
+    public int liczbaFal = 2;
+    public float obrazeniaFali = 0.6f;
 
     // obrażenia po pancerzu / odporności (wzór z TFT)
     public static float PoRedukcji(float obrazenia, float odpornosc)

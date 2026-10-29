@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4426209382949090518}
   - component: {fileID: 1699862219574596580}
   - component: {fileID: 7029576207588999794}
+  - component: {fileID: 5221362692828764093}
   m_Layer: 0
   m_Name: Dominik
   m_TagString: Untagged
@@ -99,6 +100,23 @@ CapsuleCollider:
   m_Height: 1.75
   m_Direction: 1
   m_Center: {x: 0, y: 0.875, z: 0}
+--- !u!114 &5221362692828764093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7141123964084565012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea4ff7afc466334ab1bacbba34de6ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkordeonDominika
+  model: {fileID: 919132149155446097, guid: 8faaf84f0a39fd848a4a4dfe5b419e99, type: 3}
+  skala: 0.7569884
+  odstepOdKlatki: 0.22
+  minMiech: 0.6
+  maxMiech: 2.4
 --- !u!1001 &6381096742754967366
 PrefabInstance:
   m_ObjectHideFlags: 0

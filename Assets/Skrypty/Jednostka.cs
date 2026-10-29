@@ -13,10 +13,14 @@ public class Jednostka : MonoBehaviour
     public bool WRuchu { get { return wRuchu; } }
     // przesuwana siłą (odrzut) - nie idzie, tylko sunie tyłem
     public bool Odpychana { get { return wRuchu && odpychana; } }
+    // szarża - szybki ruch przodem do celu
+    public bool Szarzuje { get { return wRuchu && szarzuje; } }
 
     Vector3 cel;
+    Vector3 przez;      // punkt, przez który jedzie najpierw (szarża przez wroga)
+    bool maPunktPrzez;
     bool wRuchu;
-    bool odpychana;
+    bool odpychana, szarzuje;
     bool obracaSie;
     Quaternion docelowyObrot;
 
@@ -42,6 +46,8 @@ public class Jednostka : MonoBehaviour
         pole.UstawJednostke(this);
         cel = pole.PozycjaNaPolu;
         odpychana = false;
+        szarzuje = false;
+        maPunktPrzez = false;
         if (odRazu)
         {
             transform.position = cel;
@@ -60,6 +66,20 @@ public class Jednostka : MonoBehaviour
         PostawNa(pole, false);
         obracaSie = false;
         odpychana = true;
+    }
+
+    // szarża na pole; jak podany punktPrzez - najpierw przejeżdża przez niego (np. przez wroga)
+    public void Szarzuj(Pole pole, Vector3? punktPrzez = null)
+    {
+        PostawNa(pole, false);
+        szarzuje = true;
+        if (punktPrzez.HasValue)
+        {
+            przez = punktPrzez.Value;
+            przez.y = transform.position.y;
+            maPunktPrzez = true;
+            ObrocW(przez);
+        }
     }
 
     // schodzi z planszy (np. po śmierci)
@@ -115,12 +135,23 @@ public class Jednostka : MonoBehaviour
 
         if (!wRuchu)
             return;
-        float v = odpychana ? Mathf.Max(predkosc, 9f) : predkosc;
+        float v = odpychana || szarzuje ? Mathf.Max(predkosc, 9f) : predkosc;
+        if (maPunktPrzez)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, przez, v * Time.deltaTime);
+            if (Vector3.Distance(transform.position, przez) < 0.01f)
+            {
+                maPunktPrzez = false;
+                ObrocW(cel);
+            }
+            return;
+        }
         transform.position = Vector3.MoveTowards(transform.position, cel, v * Time.deltaTime);
         if (Vector3.Distance(transform.position, cel) < 0.01f)
         {
             wRuchu = false;
             odpychana = false;
+            szarzuje = false;
         }
     }
 }

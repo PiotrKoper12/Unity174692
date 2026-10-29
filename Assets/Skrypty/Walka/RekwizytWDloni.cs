@@ -1,0 +1,91 @@
+using System.Collections;
+using UnityEngine;
+
+// Rekwizyt trzymany w dłoni (np. puszka Kondzia). Przypina model do kości dłoni po starcie.
+// Na zdarzenie "Rozbicie" znika (rozbity o głowę wroga) i po chwili pojawia się nowy.
+[RequireComponent(typeof(JednostkaBojowa))]
+public class RekwizytWDloni : MonoBehaviour
+{
+    public GameObject model;
+    public HumanBodyBones kosc = HumanBodyBones.RightHand;
+    [Tooltip("Położenie względem kości dłoni (w metrach świata)")]
+    public Vector3 przesuniecie = new Vector3(0f, 0.08f, 0.03f);
+    public Vector3 obrot = Vector3.zero;
+    [Tooltip("Skala rekwizytu (jak skala modelu postaci)")]
+    public float skala = 0.76f;
+    [Tooltip("Po ilu sekundach po rozbiciu pojawia się nowy")]
+    public float czasOdnowienia = 3f;
+
+    Transform rekwizyt;
+    Coroutine odnowienie;
+
+    void Awake()
+    {
+        Animator an = GetComponentInChildren<Animator>();
+        Transform dlon = an != null && an.isHuman ? an.GetBoneTransform(kosc) : null;
+        if (model == null || dlon == null)
+        {
+            enabled = false;
+            return;
+        }
+        rekwizyt = Instantiate(model, dlon).transform;
+        rekwizyt.name = "Rekwizyt_" + model.name;
+        // kość ma swoją skalę (model postaci jest przeskalowany) - liczymy w metrach świata
+        float skalaKosci = dlon.lossyScale.x;
+        rekwizyt.localPosition = przesuniecie / Mathf.Max(0.0001f, skalaKosci);
+        rekwizyt.localRotation = Quaternion.Euler(obrot);
+        rekwizyt.localScale = Vector3.one * skala / Mathf.Max(0.0001f, skalaKosci);
+        foreach (Collider c in rekwizyt.GetComponentsInChildren<Collider>())
+            Destroy(c);
+    }
+
+    void OnEnable() { GetComponent<JednostkaBojowa>().Animacja += NaZdarzenie; }
+    void OnDisable() { GetComponent<JednostkaBojowa>().Animacja -= NaZdarzenie; }
+
+    void NaZdarzenie(string nazwa, float czas)
+    {
+        if (rekwizyt == null)
+            return;
+        if (nazwa == "Rozbicie")
+        {
+            Pokaz(false);
+            if (odnowienie != null)
+                StopCoroutine(odnowienie);
+            odnowienie = StartCoroutine(Odnow());
+        }
+        else if (nazwa == "Reset")
+        {
+            if (odnowienie != null)
+                StopCoroutine(odnowienie);
+            rekwizyt.localScale = DocelowaSkala();
+            Pokaz(true);
+        }
+    }
+
+    Vector3 DocelowaSkala()
+    {
+        return Vector3.one * skala / Mathf.Max(0.0001f, rekwizyt.parent.lossyScale.x);
+    }
+
+    // nowa puszka "wyskakuje" do dłoni
+    IEnumerator Odnow()
+    {
+        yield return new WaitForSeconds(czasOdnowienia);
+        Vector3 cel = DocelowaSkala();
+        Pokaz(true);
+        for (float t = 0f; t < 1f; t += Time.deltaTime * 4f)
+        {
+            float u = 1f + Mathf.Sin(t * Mathf.PI) * 0.25f;
+            rekwizyt.localScale = cel * t * u;
+            yield return null;
+        }
+        rekwizyt.localScale = cel;
+        odnowienie = null;
+    }
+
+    void Pokaz(bool tak)
+    {
+        foreach (Renderer r in rekwizyt.GetComponentsInChildren<Renderer>(true))
+            r.enabled = tak;
+    }
+}

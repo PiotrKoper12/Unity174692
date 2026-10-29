@@ -65,12 +65,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JednostkaBojowa
   statystyki: {fileID: 11400000, guid: aac6431fd2313e644a76faa011562678, type: 2}
   celTreningowy: 0
-  dystansowy: 1
-  punktRzutu: {fileID: 3732627669419630943}
+  dystansowy: 0
+  punktRzutu: {fileID: 0}
   dlugoscAnimacjiAtaku: 1.5
   momentWyrzutu: 0.42
-  pocisk: 4
-  pociskSpecjalny: 4
+  pocisk: 0
+  pociskSpecjalny: 1
   osobnaAnimacjaUlta: 0
   dlugoscAnimacjiUlta: 2
   momentUlta: 0.5
@@ -171,10 +171,5 @@ PrefabInstance:
 --- !u!4 &3311237137392449916 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 113ae8b2f80c1b647b8e79a3d99bb520, type: 3}
-  m_PrefabInstance: {fileID: 3060576225415585431}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &3732627669419630943 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 113ae8b2f80c1b647b8e79a3d99bb520, type: 3}
   m_PrefabInstance: {fileID: 3060576225415585431}
   m_PrefabAsset: {fileID: 0}

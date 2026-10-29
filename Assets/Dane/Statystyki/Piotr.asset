@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Piotr
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: Piotr
-  koszt: 2
-  zdrowie: 620
-  pancerz: 20
+  koszt: 1
+  zdrowie: 750
+  pancerz: 35
   odpornoscNaMagie: 25
-  obrazenia: 45
+  obrazenia: 50
   szybkoscAtaku: 0.75
-  zasieg: 4
+  zasieg: 1
   szansaNaKrytyka: 0.25
   mnoznikKrytyka: 1.4
   mocUmiejetnosci: 100
@@ -35,3 +35,7 @@ MonoBehaviour:
   leczenie: 0.1
   tarcza: 0.2
   czasTarczy: 4
+  czasWirowania: 4
+  przyspieszenieWirowania: 2.5
+  leczenieZObrazen: 0.25
+  zasiegSzarzy: 3

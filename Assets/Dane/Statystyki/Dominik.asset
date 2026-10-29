@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Dominik
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: Dominik
-  koszt: 1
+  koszt: 4
   zdrowie: 800
   pancerz: 30
   odpornoscNaMagie: 25
@@ -29,9 +29,15 @@ MonoBehaviour:
   predkoscRuchu: 2.5
   maAtakSpecjalny: 1
   mnoznikSpecjalnego: 1
-  umiejetnosc: 3
+  umiejetnosc: 7
   liczbaCelow: 3
   czasOgluszenia: 1.5
   leczenie: 0.1
   tarcza: 0.2
   czasTarczy: 4
+  czasWirowania: 4
+  przyspieszenieWirowania: 2.5
+  leczenieZObrazen: 0.25
+  zasiegSzarzy: 3
+  liczbaFal: 2
+  obrazeniaFali: 0.6

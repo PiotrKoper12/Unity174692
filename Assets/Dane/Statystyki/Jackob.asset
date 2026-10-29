@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Jackob
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: Jackob
-  koszt: 2
+  koszt: 3
   zdrowie: 600
   pancerz: 20
   odpornoscNaMagie: 25
@@ -35,3 +35,7 @@ MonoBehaviour:
   leczenie: 0.1
   tarcza: 0.2
   czasTarczy: 4
+  czasWirowania: 4
+  przyspieszenieWirowania: 2.5
+  leczenieZObrazen: 0.25
+  zasiegSzarzy: 3

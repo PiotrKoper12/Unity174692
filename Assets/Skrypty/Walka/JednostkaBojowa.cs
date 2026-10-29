@@ -46,6 +46,10 @@ public class JednostkaBojowa : MonoBehaviour
     public float wysokoscPaska = 2.0f;
     public float wysokoscCelowania = 0.9f;
 
+    // dla postaci animowanych kodem (bez Animatora, np. Czeczek): nazwa zdarzenia i czas trwania
+    // "Atak", "Ult", "Zwyciestwo", "Reset"
+    public event System.Action<string, float> Animacja;
+
     public Jednostka Jednostka { get; private set; }
     public Strona Druzyna { get { return Jednostka.druzyna; } }
     public float Zdrowie { get; private set; }
@@ -55,6 +59,9 @@ public class JednostkaBojowa : MonoBehaviour
     public bool Zyje { get { return Zdrowie > 0f; } }
     public bool Ogluszony { get { return Time.time < ogluszenieDo; } }
     public bool Wiruje { get { return Time.time < wirowanieDo; } }
+    // podrzucenie (szarża Czeczka): wysokość modelu i przechył do tyłu (-90 = leży na plecach)
+    public float Podrzut { get; private set; }
+    public float ObrotPodrzutu { get; private set; }
     public Vector3 PunktCelowania { get { return transform.position + Vector3.up * wysokoscCelowania; } }
 
     // ile many (0-1) - pełna = następny atak specjalny
@@ -71,6 +78,11 @@ public class JednostkaBojowa : MonoBehaviour
     float ogluszenieDo, tarczaDo, wirowanieDo;
     bool ultTrwa;
     EfektOgluszenia gwiazdki;
+    Coroutine lot;
+    Transform modelDoPodrzutu;   // dziecko "Model" (bohaterowie) albo "Wyglad" (pionek); wózek Czeczka podrzuca sam (AnimacjaWozka)
+    Vector3 pozycjaModelu;
+    Quaternion obrotModelu;
+    bool wPowietrzu;
     Pole poleStartowe;
     Quaternion obrotStartowy;
 
@@ -78,6 +90,19 @@ public class JednostkaBojowa : MonoBehaviour
     {
         Jednostka = GetComponent<Jednostka>();
         animator = GetComponentInChildren<Animator>();
+        if (GetComponent<AnimacjaWozka>() == null)
+        {
+            modelDoPodrzutu = transform.Find("Model");
+            if (modelDoPodrzutu == null)
+                modelDoPodrzutu = transform.Find("Wyglad");
+            if (modelDoPodrzutu == null && transform.childCount > 0)
+                modelDoPodrzutu = transform.GetChild(0);
+            if (modelDoPodrzutu != null)
+            {
+                pozycjaModelu = modelDoPodrzutu.localPosition;
+                obrotModelu = modelDoPodrzutu.localRotation;
+            }
+        }
         ZresetujStatystyki();
     }
 
@@ -97,6 +122,9 @@ public class JednostkaBojowa : MonoBehaviour
         Tarcza = 0f;
         ogluszenieDo = 0f;
         wirowanieDo = 0f;
+        Podrzut = 0f;
+        ObrotPodrzutu = 0f;
+        lot = null;
         LiczbaAtakow = 0;
     }
 
@@ -117,6 +145,8 @@ public class JednostkaBojowa : MonoBehaviour
         ogluszenieDo = 0f;
         wirowanieDo = 0f;
         UstawUltTrwa(false);
+        if (wygrana && Zyje && Animacja != null)
+            Animacja("Zwyciestwo", 0f);
         if (animator == null)
             return;
         animator.SetFloat(ParamPredkosc, 0f);
@@ -137,6 +167,8 @@ public class JednostkaBojowa : MonoBehaviour
         foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
             r.enabled = true;
         transform.localScale = Vector3.one;
+        if (Animacja != null)
+            Animacja("Reset", 0f);
 
         if (poleStartowe != null)
         {
@@ -199,8 +231,13 @@ public class JednostkaBojowa : MonoBehaviour
             Jednostka.ObrocW(cel.transform.position);
             if (odliczanieAtaku <= 0f)
             {
-                if (statystyki.umiejetnosc == RodzajUmiejetnosci.Wirowanie && statystyki.maAtakSpecjalny && Mana >= statystyki.maksMana)
+                bool ult = statystyki.maAtakSpecjalny && Mana >= statystyki.maksMana;
+                if (ult && statystyki.umiejetnosc == RodzajUmiejetnosci.Wirowanie)
                     ZacznijWirowanie();
+                else if (ult && statystyki.umiejetnosc == RodzajUmiejetnosci.Szarza)
+                    biezacyAtak = StartCoroutine(Szarzuj(cel));
+                else if (ult && statystyki.umiejetnosc == RodzajUmiejetnosci.Biesiada)
+                    biezacyAtak = StartCoroutine(Biesiada());
                 else
                     biezacyAtak = StartCoroutine(Atakuj(cel));
             }
@@ -271,6 +308,8 @@ public class JednostkaBojowa : MonoBehaviour
             animator.SetFloat(ParamSzybkoscAtaku, predkoscAnimacji);
             animator.SetTrigger(animacjaUlta ? ParamUlt : ParamAtak);
         }
+        if (Animacja != null)
+            Animacja(animacjaUlta ? "Ult" : "Atak", dlugosc / predkoscAnimacji);
         yield return new WaitForSeconds(dlugosc * moment / predkoscAnimacji);
 
         if (Zyje && wrog != null && wrog.Zyje)
@@ -310,6 +349,151 @@ public class JednostkaBojowa : MonoBehaviour
             if (poTrafieniu != null)
                 poTrafieniu(wrog);
         }
+    }
+
+    // ---------- szarża (Czeczek) ----------
+
+    // szarżuje na najdalszego wroga w zasięgu: przejeżdża przez wszystkich wrogów po drodze
+    // (podrzuca ich i ogłusza), przejeżdża też przez cel, trafia go i staje za jego plecami.
+    // Jak za celem nie ma miejsca (krawędź, róg), staje na najbliższym wolnym polu.
+    IEnumerator Szarzuj(JednostkaBojowa obecny)
+    {
+        atakuje = true;
+        Mana = 0f;
+        float odstep = 1f / Mathf.Max(0.05f, statystyki.szybkoscAtaku);
+        Plansza plansza = Plansza.Instancja;
+
+        JednostkaBojowa wrog = obecny;
+        int najdalej = -1;
+        List<JednostkaBojowa> wrogowie = NajblizsiWrogowie(int.MaxValue, null);
+        foreach (JednostkaBojowa j in wrogowie)
+        {
+            int odl = plansza.Odleglosc(Jednostka.Pole, j.Jednostka.Pole);
+            if (odl <= statystyki.zasiegSzarzy && odl > najdalej)
+            {
+                najdalej = odl;
+                wrog = j;
+            }
+        }
+
+        Vector3 start = transform.position;
+        Vector3 przezCel = wrog.Jednostka.Pole.PozycjaNaPolu;
+        Vector3 kierunek = przezCel - start;
+        kierunek.y = 0f;
+        kierunek = kierunek.sqrMagnitude > 0.001f ? kierunek.normalized : transform.forward;
+
+        // pole za plecami celu, a jak zajęte / poza planszą - najbliższe wolne do tego miejsca
+        Pole moje = Jednostka.Pole;
+        Pole za = null;
+        float najlepszy = 0.6f;
+        foreach (Pole s in wrog.Jednostka.Pole.sasiedzi)
+        {
+            Vector3 d = s.PozycjaNaPolu - przezCel;
+            d.y = 0f;
+            float zgodnosc = Vector3.Dot(d.normalized, kierunek);
+            if (zgodnosc > najlepszy && (s.Wolne || s == moje))
+            {
+                najlepszy = zgodnosc;
+                za = s;
+            }
+        }
+        if (za == null)
+        {
+            Vector3 punktZa = przezCel + kierunek * plansza.OdstepPol;
+            float najblizej = float.MaxValue;
+            foreach (Pole s in plansza.PolaPlanszy())
+            {
+                if (!s.Wolne && s != moje)
+                    continue;
+                float d = Vector3.Distance(s.PozycjaNaPolu, punktZa);
+                if (d < najblizej)
+                {
+                    najblizej = d;
+                    za = s;
+                }
+            }
+        }
+        if (za == null)
+            za = moje;
+
+        if (Animacja != null)
+            Animacja("Ult", 0f);
+        Jednostka.Szarzuj(za, przezCel);
+
+        // kogo mija - podrzuca; cel dostaje jeszcze obrażenia
+        float promien = plansza.OdstepPol * 0.55f;
+        HashSet<JednostkaBojowa> trafieni = new HashSet<JednostkaBojowa>();
+        for (float t = 0f; t < 3f && Jednostka.WRuchu; t += Time.deltaTime)
+        {
+            foreach (JednostkaBojowa j in wrogowie)
+            {
+                if (!j.Zyje || trafieni.Contains(j))
+                    continue;
+                Vector3 d = j.transform.position - transform.position;
+                d.y = 0f;
+                if (d.magnitude > promien)
+                    continue;
+                trafieni.Add(j);
+                if (j == wrog)
+                {
+                    LiczbaAtakow++;
+                    bool krytyk = Random.value < statystyki.szansaNaKrytyka;
+                    float obr = statystyki.obrazenia * statystyki.mnoznikSpecjalnego * (krytyk ? statystyki.mnoznikKrytyka : 1f);
+                    j.OtrzymajObrazenia(obr, this, krytyk, true);
+                }
+                j.Podrzuc(statystyki.czasOgluszenia);
+            }
+            yield return null;
+        }
+
+        if (wrog.Zyje)
+        {
+            Jednostka.ObrocW(wrog.transform.position);
+            cel = wrog;
+        }
+        yield return new WaitForSeconds(0.3f);
+        odliczanieAtaku = odstep;
+        atakuje = false;
+        biezacyAtak = null;
+    }
+
+    // ---------- biesiada (Dominik) ----------
+
+    // staje i gra na akordeonie: kilka fal dźwięku rani wszystkich wrogów obok, na koniec leczy się
+    IEnumerator Biesiada()
+    {
+        atakuje = true;
+        Mana = 0f;
+        float odstep = 1f / Mathf.Max(0.05f, statystyki.szybkoscAtaku);
+        float odFali = 0.55f;
+        float czas = 0.45f + statystyki.liczbaFal * odFali + 0.2f;
+        if (Animacja != null)
+            Animacja("Ult", czas);
+        if (animator != null)
+            animator.CrossFade("Bezczynnosc", 0.15f, 0);
+        yield return new WaitForSeconds(0.45f);
+
+        Color kolor = new Color(1f, 0.85f, 0.3f);
+        float promien = Plansza.Instancja.OdstepPol * 1.3f;
+        for (int f = 0; f < statystyki.liczbaFal && Zyje; f++)
+        {
+            FalaDzwieku.Wypusc(transform.position, promien, kolor);
+            foreach (JednostkaBojowa w in NajblizsiWrogowie(int.MaxValue, null))
+            {
+                if (Plansza.Instancja.Odleglosc(Jednostka.Pole, w.Jednostka.Pole) > 1)
+                    break;
+                bool krytyk = Random.value < statystyki.szansaNaKrytyka;
+                float obr = statystyki.obrazenia * statystyki.obrazeniaFali * statystyki.mnoznikSpecjalnego * (krytyk ? statystyki.mnoznikKrytyka : 1f);
+                w.OtrzymajObrazenia(obr, this, krytyk, true);
+            }
+            LiczbaAtakow++;
+            yield return new WaitForSeconds(odFali);
+        }
+        Ulecz(statystyki.zdrowie * statystyki.leczenie);
+        yield return new WaitForSeconds(0.2f);
+        odliczanieAtaku = odstep;
+        atakuje = false;
+        biezacyAtak = null;
     }
 
     // ---------- wirowanie (Profesor P) ----------
@@ -375,9 +559,14 @@ public class JednostkaBojowa : MonoBehaviour
         switch (statystyki.umiejetnosc)
         {
             case RodzajUmiejetnosci.TrzyCele:
+                // z dystansu: najbliżsi wrogowie gdziekolwiek; wręcz: tylko ci, których sięga (zamach w kilku)
                 Traf(wrog, obr, krytyk, true, null);
                 foreach (JednostkaBojowa inny in NajblizsiWrogowie(statystyki.liczbaCelow - 1, wrog))
+                {
+                    if (!dystansowy && Plansza.Instancja.Odleglosc(Jednostka.Pole, inny.Jednostka.Pole) > statystyki.zasieg)
+                        break;
                     Traf(inny, obr, krytyk, true, null);
+                }
                 break;
 
             case RodzajUmiejetnosci.Odrzut:
@@ -387,6 +576,14 @@ public class JednostkaBojowa : MonoBehaviour
             case RodzajUmiejetnosci.Leczenie:
                 Traf(wrog, obr, krytyk, true, null);
                 Ulecz(statystyki.zdrowie * statystyki.leczenie);
+                break;
+
+            case RodzajUmiejetnosci.RozbiciePiwa:
+                // puszka rozbita o głowę: rozprysk, ogłuszenie, a w dłoni po chwili pojawia się nowa
+                if (Animacja != null)
+                    Animacja("Rozbicie", 0f);
+                EfektPlynu.Rozbij(wrog.PunktCelowania + Vector3.up * wrog.wysokoscCelowania * 0.65f);
+                Traf(wrog, obr, krytyk, true, w => w.Oglusz(statystyki.czasOgluszenia));
                 break;
 
             case RodzajUmiejetnosci.OgluszenieITarcza:
@@ -455,6 +652,66 @@ public class JednostkaBojowa : MonoBehaviour
             animator.CrossFade("Bezczynnosc", 0.1f, 0);
     }
 
+    // podrzuca w górę: postać leci, przewraca się na plecy, leży przez ogłuszenie i wstaje
+    public void Podrzuc(float sekundyOgluszenia)
+    {
+        if (!Zyje)
+            return;
+        Oglusz(sekundyOgluszenia);
+        if (lot != null)
+            StopCoroutine(lot);
+        lot = StartCoroutine(Lot(sekundyOgluszenia));
+    }
+
+    IEnumerator Lot(float ogluszenie)
+    {
+        const float czasLotu = 0.6f, wysokosc = 1.2f, wstawanie = 0.35f, naZiemi = 0.22f;
+        float lezenie = Mathf.Max(0.2f, ogluszenie - czasLotu - wstawanie);
+
+        // lot w górę i w dół, w trakcie przechyla się do tyłu
+        for (float t = 0f; t < czasLotu; t += Time.deltaTime)
+        {
+            float u = t / czasLotu;
+            Podrzut = 4f * wysokosc * u * (1f - u) + naZiemi * u;
+            ObrotPodrzutu = -90f * Mathf.SmoothStep(0f, 1f, u);
+            yield return null;
+        }
+        // upadek - leży na plecach
+        Podrzut = naZiemi;
+        ObrotPodrzutu = -90f;
+        yield return new WaitForSeconds(lezenie);
+        // wstaje
+        for (float t = 0f; t < wstawanie; t += Time.deltaTime)
+        {
+            float u = Mathf.SmoothStep(0f, 1f, t / wstawanie);
+            Podrzut = naZiemi * (1f - u);
+            ObrotPodrzutu = -90f * (1f - u);
+            yield return null;
+        }
+        Podrzut = 0f;
+        ObrotPodrzutu = 0f;
+        lot = null;
+    }
+
+    void LateUpdate()
+    {
+        if (modelDoPodrzutu == null)
+            return;
+        if (Podrzut > 0f || lot != null)
+        {
+            // obrót wokół stóp: -90 = na plecach
+            modelDoPodrzutu.localPosition = pozycjaModelu + new Vector3(0f, Podrzut, 0f);
+            modelDoPodrzutu.localRotation = Quaternion.Euler(ObrotPodrzutu, 0f, 0f) * obrotModelu;
+            wPowietrzu = true;
+        }
+        else if (wPowietrzu)
+        {
+            modelDoPodrzutu.localPosition = pozycjaModelu;
+            modelDoPodrzutu.localRotation = obrotModelu;
+            wPowietrzu = false;
+        }
+    }
+
     // przerwany atak nie zadaje obrażeń
     public void PrzerwijAtak()
     {
@@ -470,7 +727,8 @@ public class JednostkaBojowa : MonoBehaviour
             return;
         float przed = Zdrowie;
         Zdrowie = Mathf.Min(statystyki.zdrowie, Zdrowie + ile);
-        LiczbaObrazen.PokazLeczenie(PunktCelowania + Vector3.up * 0.8f, Zdrowie - przed);
+        if (Zdrowie - przed >= 1f)
+            LiczbaObrazen.PokazLeczenie(PunktCelowania + Vector3.up * 0.8f, Zdrowie - przed);
     }
 
     public void DodajTarcze(float ile, float sekundy)
@@ -510,6 +768,9 @@ public class JednostkaBojowa : MonoBehaviour
         atakuje = false;
         biezacyAtak = null;
         Tarcza = 0f;
+        Podrzut = 0f;
+        ObrotPodrzutu = 0f;
+        lot = null;
         UsunGwiazdki();
         Jednostka.ZejdzZPola();
         if (animator != null)

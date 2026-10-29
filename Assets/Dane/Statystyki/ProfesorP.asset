@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ProfesorP
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: Profesor P
-  koszt: 3
+  koszt: 5
   zdrowie: 600
   pancerz: 20
   odpornoscNaMagie: 25
@@ -38,3 +38,4 @@ MonoBehaviour:
   czasWirowania: 4
   przyspieszenieWirowania: 2.5
   leczenieZObrazen: 0.25
+  zasiegSzarzy: 3

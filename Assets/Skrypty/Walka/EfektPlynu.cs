@@ -6,7 +6,7 @@ public class EfektPlynu : MonoBehaviour
 {
     static Material matKropel, matOdlamkow;
 
-    public static void Rozbij(Vector3 pozycja)
+    public static void Rozbij(Vector3 pozycja, bool szklo = false)
     {
         GameObject g = new GameObject("Rozprysk_Piwa");
         g.transform.position = pozycja;
@@ -16,13 +16,18 @@ public class EfektPlynu : MonoBehaviour
         ParticleSystem krople = Uklad(g.transform, "Krople", MaterialKropel());
         var m = krople.main;
         m.startLifetime = new ParticleSystem.MinMaxCurve(0.5f, 0.9f);
-        m.startSpeed = new ParticleSystem.MinMaxCurve(1.8f, 4.2f);
-        m.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f);
-        m.startColor = new ParticleSystem.MinMaxGradient(new Color(0.55f, 0.85f, 1f, 0.9f), new Color(1f, 1f, 1f, 0.95f));
+        m.startSpeed = new ParticleSystem.MinMaxCurve(2f, 4.8f);
+        m.startSize = new ParticleSystem.MinMaxCurve(0.07f, 0.15f);
+        m.startColor = new ParticleSystem.MinMaxGradient(new Color(0.25f, 0.6f, 1f, 0.95f), new Color(0.8f, 0.95f, 1f, 1f));
         m.gravityModifier = 1.6f;
-        m.maxParticles = 80;
+        m.maxParticles = 120;
         var em = krople.emission;
-        em.SetBursts(new[] { new ParticleSystem.Burst(0f, 55) });
+        em.SetBursts(new[] { new ParticleSystem.Burst(0f, 90) });
+        // krople rozciągnięte wzdłuż lotu - wyglądają jak strugi wody
+        var rk = krople.GetComponent<ParticleSystemRenderer>();
+        rk.renderMode = ParticleSystemRenderMode.Stretch;
+        rk.velocityScale = 0.04f;
+        rk.lengthScale = 1.2f;
         var ks = krople.shape;
         ks.shapeType = ParticleSystemShapeType.Hemisphere;
         ks.radius = 0.12f;
@@ -32,17 +37,42 @@ public class EfektPlynu : MonoBehaviour
         rozmiar.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.3f));
         krople.Play();
 
-        // odłamki puszki: kilka żółtych kawałków, koziołkują
+        // mgiełka w miejscu uderzenia: kilka dużych, miękkich kłębów, szybko bledną
+        ParticleSystem mgla = Uklad(g.transform, "Mgielka", MaterialKropel());
+        var mm = mgla.main;
+        mm.startLifetime = new ParticleSystem.MinMaxCurve(0.3f, 0.5f);
+        mm.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 1.2f);
+        mm.startSize = new ParticleSystem.MinMaxCurve(0.35f, 0.6f);
+        mm.startColor = new Color(0.6f, 0.85f, 1f, 0.6f);
+        var emg = mgla.emission;
+        emg.SetBursts(new[] { new ParticleSystem.Burst(0f, 8) });
+        var smg = mgla.shape;
+        smg.shapeType = ParticleSystemShapeType.Sphere;
+        smg.radius = 0.1f;
+        var kmg = mgla.colorOverLifetime;
+        kmg.enabled = true;
+        Gradient zanik = new Gradient();
+        zanik.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                      new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0f, 1f) });
+        kmg.color = zanik;
+        var rmg = mgla.sizeOverLifetime;
+        rmg.enabled = true;
+        rmg.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.6f, 1f, 1.4f));
+        mgla.Play();
+
+        // odłamki: żółte kawałki puszki albo przezroczyste szkło butelki, koziołkują
         ParticleSystem odlamki = Uklad(g.transform, "Odlamki", MaterialOdlamkow());
         var mo = odlamki.main;
         mo.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1f);
         mo.startSpeed = new ParticleSystem.MinMaxCurve(1.5f, 3f);
         mo.startSize = new ParticleSystem.MinMaxCurve(0.04f, 0.08f);
-        mo.startColor = new ParticleSystem.MinMaxGradient(new Color(0.95f, 0.8f, 0.1f), new Color(0.75f, 0.75f, 0.75f));
+        mo.startColor = szklo
+            ? new ParticleSystem.MinMaxGradient(new Color(0.85f, 0.95f, 1f, 0.75f), new Color(1f, 1f, 1f, 0.95f))
+            : new ParticleSystem.MinMaxGradient(new Color(0.95f, 0.8f, 0.1f), new Color(0.75f, 0.75f, 0.75f));
         mo.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         mo.gravityModifier = 2f;
         var eo = odlamki.emission;
-        eo.SetBursts(new[] { new ParticleSystem.Burst(0f, 10) });
+        eo.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)(szklo ? 16 : 10)) });
         var so = odlamki.shape;
         so.shapeType = ParticleSystemShapeType.Sphere;
         so.radius = 0.08f;

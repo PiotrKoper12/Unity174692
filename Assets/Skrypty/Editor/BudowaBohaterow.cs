@@ -96,6 +96,30 @@ public static class BudowaBohaterow
             },
             new Bohater
             {
+                nazwa = "Karol", folder = "Karol", prefiks = "karol_mixamo@", model = "Drunk Walk",
+                bezczynnosc = K("Drunk Idle"), chod = K("Drunk Walk"),
+                atak = K("Hook", 0, 36), momentAtaku = 0.42f,       // lewy sierpowy
+                ult = K("Right Hook"), momentUlta = 0.3f,           // prawa z flaszką
+                smierc = K("Standing Death Right 02"), zwyciestwo = K("Thriller Part 3"),
+                // wręcz (tank); flaszka Ojczystej w prawej dłoni, ult: rozbija ją o wroga, obrywają wszyscy obok, tarcza
+                statystyki = s => { s.koszt = 3; s.zdrowie = 850; s.pancerz = 40; s.obrazenia = 55; s.szybkoscAtaku = 0.7f; s.zasieg = 1;
+                    s.umiejetnosc = RodzajUmiejetnosci.Wejscie; s.mnoznikSpecjalnego = 1.5f; s.tarcza = 0.2f; s.czasTarczy = 4f; },
+                dodatki = DodajFlache
+            },
+            new Bohater
+            {
+                nazwa = "Dioda", folder = "Profesor Dioda", prefiks = "profesor_dioda_mixamo@", model = "Ninja Idle",
+                bezczynnosc = K("Ninja Idle"), chod = K("Sneak Walk"),
+                atak = K("Zombie Punching"), momentAtaku = 0.65f,
+                // wyskok w miejscu (bez przesunięcia do przodu, które na końcu przeskakiwało z powrotem)
+                ult = new Klip("Jump Attack") { od = 0, doKlatki = 80, wMiejscu = true }, momentUlta = 0.66f,
+                smierc = K("Death From The Front"), zwyciestwo = K("Belly Dance"),
+                // wręcz (Siatkarz); ult: zbicie z wyskoku - wróg wylatuje w górę i leży ogłuszony
+                statystyki = s => { s.nazwa = "Profesor Dioda"; s.koszt = 2; s.zdrowie = 700; s.pancerz = 35; s.obrazenia = 50; s.szybkoscAtaku = 0.75f; s.zasieg = 1;
+                    s.umiejetnosc = RodzajUmiejetnosci.Zbicie; s.mnoznikSpecjalnego = 1.8f; s.czasOgluszenia = 1.5f; }
+            },
+            new Bohater
+            {
                 nazwa = "Dziekan", folder = "Dziekan", prefiks = "dziekan_mixamo@", model = "Boxing",
                 bezczynnosc = K("Idle"), chod = K("Walking"),
                 atak = K("Boxing"), momentAtaku = 0.19f,
@@ -553,21 +577,45 @@ public static class BudowaBohaterow
     // Kondziu: puszka Mocny Full w prawej dłoni (RekwizytWDloni), tekstura z folderu Tekstury
     static void DodajPiwo(GameObject korzen, Transform model)
     {
-        string sciezka = Folder + "Kondziu/Rekwizyt_Piwo.fbx";
+        RekwizytWDloni r = DodajRekwizyt(korzen, Folder + "Kondziu/Rekwizyt_Piwo.fbx",
+            Folder + "Tekstury/Piwo_MocnyFull.mat", Folder + "Tekstury/mocny_full.png", 0.4f, 0.55f);
+        if (r == null)
+            return;
+        // puszka była robiona przy postaciach KayKit (2,2 m) - przy Kondziu (1,7 m) trochę mniejsza
+        r.skala = 0.8f * model.localScale.x;
+        r.przesuniecie = new Vector3(0f, 0.07f, 0.02f);
+        r.obrot = new Vector3(0f, 0f, 90f);   // puszka w poprzek pięści
+    }
+
+    // Karol: flaszka Ojczystej w prawej dłoni
+    static void DodajFlache(GameObject korzen, Transform model)
+    {
+        RekwizytWDloni r = DodajRekwizyt(korzen, Folder + "Karol/flacha.fbx",
+            Folder + "Karol/Flacha_Ojczysta.mat", Folder + "Karol/ojczysta_texture.png", 0f, 0.8f);
+        if (r == null)
+            return;
+        // w FBX ma 44 cm - w dłoni ok. 33 cm
+        r.skala = 0.75f * model.localScale.x;
+        r.przesuniecie = new Vector3(0f, 0.07f, 0.02f);
+        r.obrot = new Vector3(0f, 0f, 90f);
+    }
+
+    // rekwizyt z FBX (bez animacji) z własnym materiałem z tekstury, przypięty do prawej dłoni
+    static RekwizytWDloni DodajRekwizyt(GameObject korzen, string sciezka, string sciezkaMat, string tekstura, float metal, float gladkosc)
+    {
         ModelImporter mi = (ModelImporter)AssetImporter.GetAtPath(sciezka);
         if (mi == null)
-            return;
+            return null;
         mi.animationType = ModelImporterAnimationType.None;
         mi.importAnimation = false;
-        string sciezkaMat = Folder + "Tekstury/Piwo_MocnyFull.mat";
         Material m = AssetDatabase.LoadAssetAtPath<Material>(sciezkaMat);
         if (m == null)
         {
             m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "Tekstury/mocny_full.png"));
+            m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(tekstura));
             m.SetColor("_BaseColor", Color.white);
-            m.SetFloat("_Metallic", 0.4f);
-            m.SetFloat("_Smoothness", 0.55f);
+            m.SetFloat("_Metallic", metal);
+            m.SetFloat("_Smoothness", gladkosc);
             AssetDatabase.CreateAsset(m, sciezkaMat);
         }
         foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(sciezka))
@@ -580,10 +628,7 @@ public static class BudowaBohaterow
         RekwizytWDloni r = korzen.AddComponent<RekwizytWDloni>();
         r.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
         r.kosc = HumanBodyBones.RightHand;
-        // puszka była robiona przy postaciach KayKit (2,2 m) - przy Kondziu (1,7 m) trochę mniejsza
-        r.skala = 0.8f * model.localScale.x;
-        r.przesuniecie = new Vector3(0f, 0.07f, 0.02f);
-        r.obrot = new Vector3(0f, 0f, 90f);   // puszka w poprzek pięści
+        return r;
     }
 
     static Transform ZnajdzKosc(Transform t, string koncowka)

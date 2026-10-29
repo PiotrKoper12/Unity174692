@@ -28,13 +28,24 @@ public class RekwizytWDloni : MonoBehaviour
             enabled = false;
             return;
         }
-        rekwizyt = Instantiate(model, dlon).transform;
-        rekwizyt.name = "Rekwizyt_" + model.name;
+        rekwizyt = new GameObject("Rekwizyt_" + model.name).transform;
+        rekwizyt.SetParent(dlon, false);
         // kość ma swoją skalę (model postaci jest przeskalowany) - liczymy w metrach świata
         float skalaKosci = dlon.lossyScale.x;
         rekwizyt.localPosition = przesuniecie / Mathf.Max(0.0001f, skalaKosci);
         rekwizyt.localRotation = Quaternion.Euler(obrot);
         rekwizyt.localScale = Vector3.one * skala / Mathf.Max(0.0001f, skalaKosci);
+
+        // środek bryły w punkcie chwytu (punkt zaczepienia w FBX bywa daleko od siatki)
+        Transform m = Instantiate(model, rekwizyt).transform;
+        Renderer[] rendery = m.GetComponentsInChildren<Renderer>();
+        if (rendery.Length > 0)
+        {
+            Bounds b = rendery[0].bounds;
+            foreach (Renderer r in rendery)
+                b.Encapsulate(r.bounds);
+            m.localPosition -= rekwizyt.InverseTransformPoint(b.center);
+        }
         foreach (Collider c in rekwizyt.GetComponentsInChildren<Collider>())
             Destroy(c);
     }

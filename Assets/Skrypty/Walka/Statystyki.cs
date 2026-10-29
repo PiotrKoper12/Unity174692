@@ -11,7 +11,9 @@ public enum RodzajUmiejetnosci
     Wirowanie,          // kręci się na głowie: szybsze ataki w losowych wrogów, leczy sojuszników (Profesor P)
     Szarza,             // szarżuje na najdalszego wroga w pobliżu, ogłusza mijanych (Czeczek)
     Biesiada,           // gra na akordeonie: fale dźwięku ranią wrogów obok, na koniec leczy się (Dominik)
-    RozbiciePiwa        // rozbija puszkę o głowę wroga: mocny cios i ogłuszenie (Kondziu)
+    RozbiciePiwa,       // rozbija puszkę o głowę wroga: mocny cios i ogłuszenie (Kondziu)
+    Wejscie,            // rozbija flaszkę o wroga: uderza wszystkich wrogów obok i dostaje tarczę (Karol)
+    Zbicie              // siatkarskie zbicie z wyskoku: mocny cios, wróg wylatuje w górę i jest ogłuszony (Dioda)
 }
 
 // Statystyki bohatera wzorowane na TFT. Jeden plik na bohatera:

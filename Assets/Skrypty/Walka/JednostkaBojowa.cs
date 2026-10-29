@@ -586,6 +586,25 @@ public class JednostkaBojowa : MonoBehaviour
                 Traf(wrog, obr, krytyk, true, w => w.Oglusz(statystyki.czasOgluszenia));
                 break;
 
+            case RodzajUmiejetnosci.Wejscie:
+                // flaszka rozbita o cel (rozprysk, szkło), oberwie każdy wróg w zasięgu ręki, potem tarcza
+                if (Animacja != null)
+                    Animacja("Rozbicie", 0f);
+                EfektPlynu.Rozbij(wrog.PunktCelowania + Vector3.up * wrog.wysokoscCelowania * 0.65f, true);
+                Traf(wrog, obr, krytyk, true, null);
+                foreach (JednostkaBojowa inny in NajblizsiWrogowie(int.MaxValue, wrog))
+                {
+                    if (Plansza.Instancja.Odleglosc(Jednostka.Pole, inny.Jednostka.Pole) > statystyki.zasieg)
+                        break;
+                    Traf(inny, obr, krytyk, true, null);
+                }
+                DodajTarcze(statystyki.zdrowie * statystyki.tarcza, statystyki.czasTarczy);
+                break;
+
+            case RodzajUmiejetnosci.Zbicie:
+                Traf(wrog, obr, krytyk, true, w => w.Podrzuc(statystyki.czasOgluszenia));
+                break;
+
             case RodzajUmiejetnosci.OgluszenieITarcza:
                 Traf(wrog, obr, krytyk, true, w => w.Oglusz(statystyki.czasOgluszenia));
                 DodajTarcze(statystyki.zdrowie * statystyki.tarcza, statystyki.czasTarczy);

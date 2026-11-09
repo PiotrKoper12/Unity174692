@@ -13,7 +13,8 @@ public enum RodzajUmiejetnosci
     Biesiada,           // gra na akordeonie: fale dźwięku ranią wrogów obok, na koniec leczy się (Dominik)
     RozbiciePiwa,       // rozbija puszkę o głowę wroga: mocny cios i ogłuszenie (Kondziu)
     Wejscie,            // rozbija flaszkę o wroga: uderza wszystkich wrogów obok i dostaje tarczę (Karol)
-    Zbicie              // siatkarskie zbicie z wyskoku: mocny cios, wróg wylatuje w górę i jest ogłuszony (Dioda)
+    Zbicie,             // siatkarskie zbicie z wyskoku: mocny cios, wróg wylatuje w górę i jest ogłuszony (Dioda)
+    Buch                // buch z sziszy: chmura dymu w wrogów przed sobą - wolniej atakują i nie zbierają many (Władek)
 }
 
 // Statystyki bohatera wzorowane na TFT. Jeden plik na bohatera:
@@ -85,6 +86,10 @@ public class Statystyki : ScriptableObject
     [Tooltip("Biesiada: ile fal dźwięku i jaka część obrażeń ataku na falę")]
     public int liczbaFal = 2;
     public float obrazeniaFali = 0.6f;
+    [Tooltip("Buch: zasięg chmury w polach, ile sekund trwa i mnożnik szybkości ataku zadymionych")]
+    public int zasiegDymu = 2;
+    public float czasDymu = 2f;
+    public float spowolnienieDymu = 0.5f;
 
     // obrażenia po pancerzu / odporności (wzór z TFT)
     public static float PoRedukcji(float obrazenia, float odpornosc)

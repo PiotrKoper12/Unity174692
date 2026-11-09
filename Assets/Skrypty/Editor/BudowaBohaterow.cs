@@ -120,6 +120,17 @@ public static class BudowaBohaterow
             },
             new Bohater
             {
+                nazwa = "Wladek", folder = "Wladek", prefiks = "wladek_mixamo@", model = "Walking",
+                bezczynnosc = K("Idle"), chod = K("Walking"),
+                atak = K("Punch Combo", 6, 44), momentAtaku = 0.54f,   // seria ciosów, trafienie przy mocnym prawym
+                smierc = K("Two Handed Sword Death"), zwyciestwo = K("Tut Hip Hop Dance"),
+                // wręcz; szisza lewituje za plecami, ult bez animacji: buch i chmura dymu w wrogów
+                statystyki = s => { s.nazwa = "Władek"; s.koszt = 1; s.zdrowie = 650; s.pancerz = 30; s.obrazenia = 50; s.szybkoscAtaku = 0.75f; s.zasieg = 1;
+                    s.umiejetnosc = RodzajUmiejetnosci.Buch; s.mnoznikSpecjalnego = 0.8f; s.zasiegDymu = 2; s.czasDymu = 2f; s.spowolnienieDymu = 0.5f; },
+                dodatki = DodajSzisze
+            },
+            new Bohater
+            {
                 nazwa = "Dziekan", folder = "Dziekan", prefiks = "dziekan_mixamo@", model = "Boxing",
                 bezczynnosc = K("Idle"), chod = K("Walking"),
                 atak = K("Boxing"), momentAtaku = 0.19f,
@@ -572,6 +583,31 @@ public static class BudowaBohaterow
         AkordeonDominika a = korzen.AddComponent<AkordeonDominika>();
         a.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
         a.skala = model.localScale.x;
+    }
+
+    // Władek: szisza lewitująca za plecami (SziszaWladka); materiał z teksturą KayKit
+    static void DodajSzisze(GameObject korzen, Transform model)
+    {
+        string sciezka = Folder + "Wladek/Rekwizyt_Szisza.fbx";
+        ModelImporter mi = (ModelImporter)AssetImporter.GetAtPath(sciezka);
+        if (mi == null)
+            return;
+        mi.animationType = ModelImporterAnimationType.None;
+        mi.importAnimation = false;
+        Material kaykit = MaterialKayKit("mage");
+        if (kaykit != null)
+        {
+            foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(sciezka))
+            {
+                Material zFbx = o as Material;
+                if (zFbx != null)
+                    mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), zFbx.name), kaykit);
+            }
+        }
+        mi.SaveAndReimport();
+        SziszaWladka s = korzen.AddComponent<SziszaWladka>();
+        s.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
+        s.skala = 0.55f * model.localScale.x / 0.76f;
     }
 
     // Kondziu: puszka Mocny Full w prawej dłoni (RekwizytWDloni), tekstura z folderu Tekstury

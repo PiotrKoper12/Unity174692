@@ -59,6 +59,9 @@ public class JednostkaBojowa : MonoBehaviour
     public bool Zyje { get { return Zdrowie > 0f; } }
     public bool Ogluszony { get { return Time.time < ogluszenieDo; } }
     public bool Wiruje { get { return Time.time < wirowanieDo; } }
+    // zadymiony (ult Władka): wolniej atakuje i nie zbiera many
+    public bool Zadymiony { get { return Time.time < zadymienieDo; } }
+    public float SzybkoscAtaku { get { return statystyki.szybkoscAtaku * (Zadymiony ? spowolnienieAtaku : 1f); } }
     // podrzucenie (szarża Czeczka): wysokość modelu i przechył do tyłu (-90 = leży na plecach)
     public float Podrzut { get; private set; }
     public float ObrotPodrzutu { get; private set; }
@@ -75,7 +78,8 @@ public class JednostkaBojowa : MonoBehaviour
     float odliczanieAtaku;
     bool atakuje;
     Coroutine biezacyAtak;
-    float ogluszenieDo, tarczaDo, wirowanieDo;
+    float ogluszenieDo, tarczaDo, wirowanieDo, zadymienieDo;
+    float spowolnienieAtaku = 1f;
     bool ultTrwa;
     EfektOgluszenia gwiazdki;
     Coroutine lot;
@@ -122,6 +126,7 @@ public class JednostkaBojowa : MonoBehaviour
         Tarcza = 0f;
         ogluszenieDo = 0f;
         wirowanieDo = 0f;
+        zadymienieDo = 0f;
         Podrzut = 0f;
         ObrotPodrzutu = 0f;
         lot = null;
@@ -144,6 +149,7 @@ public class JednostkaBojowa : MonoBehaviour
         atakuje = false;
         ogluszenieDo = 0f;
         wirowanieDo = 0f;
+        zadymienieDo = 0f;
         UstawUltTrwa(false);
         if (wygrana && Zyje && Animacja != null)
             Animacja("Zwyciestwo", 0f);
@@ -238,6 +244,8 @@ public class JednostkaBojowa : MonoBehaviour
                     biezacyAtak = StartCoroutine(Szarzuj(cel));
                 else if (ult && statystyki.umiejetnosc == RodzajUmiejetnosci.Biesiada)
                     biezacyAtak = StartCoroutine(Biesiada());
+                else if (ult && statystyki.umiejetnosc == RodzajUmiejetnosci.Buch)
+                    biezacyAtak = StartCoroutine(Buch(cel));
                 else
                     biezacyAtak = StartCoroutine(Atakuj(cel));
             }
@@ -289,7 +297,7 @@ public class JednostkaBojowa : MonoBehaviour
     IEnumerator Atakuj(JednostkaBojowa wrog)
     {
         atakuje = true;
-        float odstep = 1f / Mathf.Max(0.05f, statystyki.szybkoscAtaku);
+        float odstep = 1f / Mathf.Max(0.05f, SzybkoscAtaku);
         odliczanieAtaku = odstep;
 
         // pełna mana -> ten atak jest specjalny (ult)
@@ -318,7 +326,7 @@ public class JednostkaBojowa : MonoBehaviour
             // ult zeruje manę, zwykły atak ją ładuje
             if (specjalny)
                 Mana = 0f;
-            else
+            else if (!Zadymiony)
                 Mana = Mathf.Min(statystyki.maksMana, Mana + statystyki.manaZaAtak);
             bool krytyk = Random.value < statystyki.szansaNaKrytyka;
             float obr = statystyki.obrazenia;
@@ -360,7 +368,7 @@ public class JednostkaBojowa : MonoBehaviour
     {
         atakuje = true;
         Mana = 0f;
-        float odstep = 1f / Mathf.Max(0.05f, statystyki.szybkoscAtaku);
+        float odstep = 1f / Mathf.Max(0.05f, SzybkoscAtaku);
         Plansza plansza = Plansza.Instancja;
 
         JednostkaBojowa wrog = obecny;
@@ -464,7 +472,7 @@ public class JednostkaBojowa : MonoBehaviour
     {
         atakuje = true;
         Mana = 0f;
-        float odstep = 1f / Mathf.Max(0.05f, statystyki.szybkoscAtaku);
+        float odstep = 1f / Mathf.Max(0.05f, SzybkoscAtaku);
         float odFali = 0.55f;
         float czas = 0.45f + statystyki.liczbaFal * odFali + 0.2f;
         if (Animacja != null)
@@ -496,6 +504,51 @@ public class JednostkaBojowa : MonoBehaviour
         biezacyAtak = null;
     }
 
+    // ---------- buch z sziszy (Władek) ----------
+
+    // szisza podlatuje do twarzy, bierze bucha i wydmuchuje chmurę w wrogów przed sobą:
+    // dostają trochę obrażeń, wolniej atakują i przez chwilę nie zbierają many
+    IEnumerator Buch(JednostkaBojowa wrog)
+    {
+        atakuje = true;
+        Mana = 0f;
+        float odstep = 1f / Mathf.Max(0.05f, SzybkoscAtaku);
+        const float wdech = 0.9f, wydech = 0.5f;
+        if (Animacja != null)
+            Animacja("Ult", wdech + wydech);
+        if (animator != null)
+            animator.CrossFade("Bezczynnosc", 0.15f, 0);
+        yield return new WaitForSeconds(wdech);
+
+        if (Zyje)
+        {
+            Vector3 kierunek = wrog != null ? wrog.transform.position - transform.position : transform.forward;
+            kierunek.y = 0f;
+            kierunek = kierunek.sqrMagnitude > 0.001f ? kierunek.normalized : transform.forward;
+            Vector3 usta = PunktCelowania + Vector3.up * wysokoscCelowania * 0.55f + kierunek * 0.25f;
+            float zasieg = Plansza.Instancja.OdstepPol * (statystyki.zasiegDymu + 0.3f);
+            EfektDymu.Wydech(usta, kierunek, zasieg);
+            foreach (JednostkaBojowa w in NajblizsiWrogowie(int.MaxValue, null))
+            {
+                if (Plansza.Instancja.Odleglosc(Jednostka.Pole, w.Jednostka.Pole) > statystyki.zasiegDymu)
+                    break;
+                Vector3 d = w.transform.position - transform.position;
+                d.y = 0f;
+                if (w != wrog && Vector3.Dot(d.normalized, kierunek) < 0.35f)
+                    continue; // stożek przed sobą
+                LiczbaAtakow++;
+                bool krytyk = Random.value < statystyki.szansaNaKrytyka;
+                float obr = statystyki.obrazenia * statystyki.mnoznikSpecjalnego * (krytyk ? statystyki.mnoznikKrytyka : 1f);
+                w.OtrzymajObrazenia(obr, this, krytyk, true);
+                w.Zadym(statystyki.czasDymu, statystyki.spowolnienieDymu);
+            }
+        }
+        yield return new WaitForSeconds(wydech);
+        odliczanieAtaku = odstep;
+        atakuje = false;
+        biezacyAtak = null;
+    }
+
     // ---------- wirowanie (Profesor P) ----------
 
     // kręci się na głowie przez kilka sekund: animacja ulta w pętli, ataki leci Wiruj()
@@ -517,7 +570,7 @@ public class JednostkaBojowa : MonoBehaviour
     {
         if (odliczanieAtaku > 0f)
             return;
-        odliczanieAtaku = 1f / Mathf.Max(0.05f, statystyki.szybkoscAtaku * statystyki.przyspieszenieWirowania);
+        odliczanieAtaku = 1f / Mathf.Max(0.05f, SzybkoscAtaku * statystyki.przyspieszenieWirowania);
 
         List<JednostkaBojowa> wrogowie = NajblizsiWrogowie(int.MaxValue, null);
         if (wrogowie.Count == 0)
@@ -660,6 +713,17 @@ public class JednostkaBojowa : MonoBehaviour
     }
 
     // ---------- efekty ----------
+
+    // dym w twarz: szybkość ataku × mnoznik i brak many przez kilka sekund
+    public void Zadym(float sekundy, float mnoznik)
+    {
+        if (!Zyje || sekundy <= 0f)
+            return;
+        if (!Zadymiony)
+            EfektDymu.Oblok(this, sekundy);
+        zadymienieDo = Mathf.Max(zadymienieDo, Time.time + sekundy);
+        spowolnienieAtaku = mnoznik;
+    }
 
     public void Oglusz(float sekundy)
     {

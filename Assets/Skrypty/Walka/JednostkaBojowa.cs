@@ -654,6 +654,17 @@ public class JednostkaBojowa : MonoBehaviour
                 DodajTarcze(statystyki.zdrowie * statystyki.tarcza, statystyki.czasTarczy);
                 break;
 
+            case RodzajUmiejetnosci.Bumerang:
+                {
+                    // rzuca kijem w najdalszego wroga na planszy, kij wraca (ZlapanoBumerang)
+                    List<JednostkaBojowa> wrogowie = NajblizsiWrogowie(int.MaxValue, null);
+                    JednostkaBojowa najdalszy = wrogowie.Count > 0 ? wrogowie[wrogowie.Count - 1] : wrog;
+                    if (Animacja != null)
+                        Animacja("Rzut", 0f);
+                    BumerangKamili.Rzuc(this, najdalszy, GetComponent<RekwizytWDloni>(), obr, krytyk);
+                }
+                break;
+
             case RodzajUmiejetnosci.Zbicie:
                 Traf(wrog, obr, krytyk, true, w => w.Podrzuc(statystyki.czasOgluszenia));
                 break;
@@ -713,6 +724,13 @@ public class JednostkaBojowa : MonoBehaviour
     }
 
     // ---------- efekty ----------
+
+    // bumerang Kamili wrócił do ręki
+    public void ZlapanoBumerang()
+    {
+        if (Animacja != null)
+            Animacja("Powrot", 0f);
+    }
 
     // dym w twarz: szybkość ataku × mnoznik i brak many przez kilka sekund
     public void Zadym(float sekundy, float mnoznik)

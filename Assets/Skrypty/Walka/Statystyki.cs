@@ -14,7 +14,8 @@ public enum RodzajUmiejetnosci
     RozbiciePiwa,       // rozbija puszkę o głowę wroga: mocny cios i ogłuszenie (Kondziu)
     Wejscie,            // rozbija flaszkę o wroga: uderza wszystkich wrogów obok i dostaje tarczę (Karol)
     Zbicie,             // siatkarskie zbicie z wyskoku: mocny cios, wróg wylatuje w górę i jest ogłuszony (Dioda)
-    Buch                // buch z sziszy: chmura dymu w wrogów przed sobą - wolniej atakują i nie zbierają many (Władek)
+    Buch,               // buch z sziszy: chmura dymu w wrogów przed sobą - wolniej atakują i nie zbierają many (Władek)
+    Bumerang            // rzuca kijem jak bumerangiem w najdalszego wroga, trafia wszystkich po drodze tam i z powrotem (Kamila)
 }
 
 // Statystyki bohatera wzorowane na TFT. Jeden plik na bohatera:

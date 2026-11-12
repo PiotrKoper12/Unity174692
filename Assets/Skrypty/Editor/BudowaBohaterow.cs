@@ -131,6 +131,18 @@ public static class BudowaBohaterow
             },
             new Bohater
             {
+                nazwa = "Kamila", folder = "Kamila", prefiks = "kamila_mixamo@", model = "Two Handed Sword Death",
+                bezczynnosc = K("Sad Idle"), chod = K("Dwarf Walk"),
+                atak = K("Punching"), momentAtaku = 0.45f,
+                ult = K("Goalie Throw", 15, 80), momentUlta = 0.55f,   // zamach i wyrzut kija
+                smierc = K("Two Handed Sword Death"), zwyciestwo = K("Slide Hip Hop Dance"),
+                // wręcz; kij w prawej dłoni, ult: rzuca nim jak bumerangiem w najdalszego wroga
+                statystyki = s => { s.koszt = 2; s.zdrowie = 700; s.pancerz = 35; s.obrazenia = 50; s.szybkoscAtaku = 0.75f; s.zasieg = 1;
+                    s.umiejetnosc = RodzajUmiejetnosci.Bumerang; s.mnoznikSpecjalnego = 2f; },
+                dodatki = DodajKij
+            },
+            new Bohater
+            {
                 nazwa = "Dziekan", folder = "Dziekan", prefiks = "dziekan_mixamo@", model = "Boxing",
                 bezczynnosc = K("Idle"), chod = K("Walking"),
                 atak = K("Boxing"), momentAtaku = 0.19f,
@@ -608,6 +620,35 @@ public static class BudowaBohaterow
         SziszaWladka s = korzen.AddComponent<SziszaWladka>();
         s.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
         s.skala = 0.55f * model.localScale.x / 0.76f;
+    }
+
+    // Kamila: kij w prawej dłoni (RekwizytWDloni) - na ulcie leci jak bumerang; materiał z teksturą KayKit
+    static void DodajKij(GameObject korzen, Transform model)
+    {
+        string sciezka = Folder + "Kamila/Rekwizyt_Kij.fbx";
+        ModelImporter mi = (ModelImporter)AssetImporter.GetAtPath(sciezka);
+        if (mi == null)
+            return;
+        mi.animationType = ModelImporterAnimationType.None;
+        mi.importAnimation = false;
+        Material kaykit = MaterialKayKit("mage");
+        if (kaykit != null)
+        {
+            foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(sciezka))
+            {
+                Material zFbx = o as Material;
+                if (zFbx != null)
+                    mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), zFbx.name), kaykit);
+            }
+        }
+        mi.SaveAndReimport();
+        RekwizytWDloni r = korzen.AddComponent<RekwizytWDloni>();
+        r.model = AssetDatabase.LoadAssetAtPath<GameObject>(sciezka);
+        r.kosc = HumanBodyBones.RightHand;
+        // kij ma 77 cm jak przy postaciach KayKit - skala modelu postaci
+        r.skala = model.localScale.x;
+        r.przesuniecie = new Vector3(0f, 0.07f, 0.02f);
+        r.obrot = new Vector3(0f, 0f, 90f);   // w poprzek pięści, jak pałka
     }
 
     // Kondziu: puszka Mocny Full w prawej dłoni (RekwizytWDloni), tekstura z folderu Tekstury

@@ -64,6 +64,20 @@ public class RekwizytWDloni : MonoBehaviour
                 StopCoroutine(odnowienie);
             odnowienie = StartCoroutine(Odnow());
         }
+        else if (nazwa == "Rzut")
+        {
+            // poleciał jak bumerang - wraca zdarzeniem "Powrot"
+            if (odnowienie != null)
+                StopCoroutine(odnowienie);
+            Pokaz(false);
+        }
+        else if (nazwa == "Powrot")
+        {
+            if (odnowienie != null)
+                StopCoroutine(odnowienie);
+            rekwizyt.localScale = DocelowaSkala();
+            Pokaz(true);
+        }
         else if (nazwa == "Reset")
         {
             if (odnowienie != null)
@@ -71,6 +85,21 @@ public class RekwizytWDloni : MonoBehaviour
             rekwizyt.localScale = DocelowaSkala();
             Pokaz(true);
         }
+    }
+
+    // rekwizyt w dłoni (np. skąd wylatuje bumerang)
+    public Transform Rekwizyt { get { return rekwizyt; } }
+
+    // osobna kopia w świecie, taka jak w dłoni (np. lecący bumerang)
+    public GameObject Kopia()
+    {
+        if (rekwizyt == null || rekwizyt.childCount == 0)
+            return null;
+        GameObject k = Instantiate(rekwizyt.gameObject, rekwizyt.position, rekwizyt.rotation);
+        k.transform.localScale = rekwizyt.lossyScale;
+        foreach (Renderer r in k.GetComponentsInChildren<Renderer>(true))
+            r.enabled = true;
+        return k;
     }
 
     Vector3 DocelowaSkala()

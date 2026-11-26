@@ -13,10 +13,16 @@ public class RekwizytWDloni : MonoBehaviour
     public Vector3 obrot = Vector3.zero;
     [Tooltip("Skala rekwizytu (jak skala modelu postaci)")]
     public float skala = 0.76f;
+    [Tooltip("Trzymany jak lufa: co klatkę wycelowany w przód postaci (w wroga), wystaje z dłoni do przodu")]
+    public bool jakLufa;
+    [Tooltip("Własny punkt chwytu (w układzie modelu, bez skali) zamiast środka bryły - np. rączka ekierki")]
+    public bool chwytWlasny;
+    public Vector3 chwyt;
     [Tooltip("Po ilu sekundach po rozbiciu pojawia się nowy")]
     public float czasOdnowienia = 3f;
 
     Transform rekwizyt;
+    float dlugoscModelu = 1f;   // długość modelu w jego osi Y (bez skali)
     Coroutine odnowienie;
 
     void Awake()
@@ -44,10 +50,28 @@ public class RekwizytWDloni : MonoBehaviour
             Bounds b = rendery[0].bounds;
             foreach (Renderer r in rendery)
                 b.Encapsulate(r.bounds);
-            m.localPosition -= rekwizyt.InverseTransformPoint(b.center);
+            if (chwytWlasny)
+                m.localPosition = -(m.localRotation * Vector3.Scale(m.localScale, chwyt));
+            else
+                m.localPosition -= rekwizyt.InverseTransformPoint(b.center);
+            MeshFilter mf = m.GetComponentInChildren<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null)
+                dlugoscModelu = mf.sharedMesh.bounds.size.y * mf.transform.localScale.y;
         }
         foreach (Collider c in rekwizyt.GetComponentsInChildren<Collider>())
             Destroy(c);
+    }
+
+    // lufa: oś długa modelu (Y) wzdłuż kierunku patrzenia postaci, tył przy dłoni
+    void LateUpdate()
+    {
+        if (!jakLufa || rekwizyt == null || rekwizyt.parent == null)
+            return;
+        Vector3 kier = transform.forward;
+        rekwizyt.rotation = Quaternion.LookRotation(kier) * Quaternion.Euler(90f, 0f, 0f);
+        float pol = 0.5f * dlugoscModelu * rekwizyt.lossyScale.y;
+        // rękojeść (z tyłu kija) w dłoni, lufa do przodu
+        rekwizyt.position = rekwizyt.parent.position + kier * pol * 0.92f;
     }
 
     void OnEnable() { GetComponent<JednostkaBojowa>().Animacja += NaZdarzenie; }
@@ -85,6 +109,31 @@ public class RekwizytWDloni : MonoBehaviour
             rekwizyt.localScale = DocelowaSkala();
             Pokaz(true);
         }
+    }
+
+    // rekwizyt rośnie (kij Wojtka po pierwszym ulcie); "Reset" przywraca normalny rozmiar
+    public void Powieksz(float razy, float czas)
+    {
+        if (rekwizyt == null)
+            return;
+        if (odnowienie != null)
+            StopCoroutine(odnowienie);
+        odnowienie = StartCoroutine(Rosnij(razy, czas));
+    }
+
+    IEnumerator Rosnij(float razy, float czas)
+    {
+        Vector3 od = rekwizyt.localScale, cel = DocelowaSkala() * razy;
+        for (float t = 0f; t < czas; t += Time.deltaTime)
+        {
+            // z lekkim przestrzeleniem - "pyk" i jest wielki
+            float u = t / czas;
+            float sprezyna = 1f + Mathf.Sin(u * Mathf.PI) * 0.15f;
+            rekwizyt.localScale = Vector3.Lerp(od, cel, u) * sprezyna;
+            yield return null;
+        }
+        rekwizyt.localScale = cel;
+        odnowienie = null;
     }
 
     // rekwizyt w dłoni (np. skąd wylatuje bumerang)

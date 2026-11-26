@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum RodzajPocisku { Kartka, ZloteX, Myszka, Komputer, Fala, Frisbee }
+public enum RodzajPocisku { Kartka, ZloteX, Myszka, Komputer, Fala, Frisbee, Pendrive, Pieczatka, Plusik, Kula, Strzala, KulaArmatnia }
 
-// Pocisk jednostki dystansowej: kartka, złote X, myszka, komputer, fala cięcia, frisbee.
+// Pocisk jednostki dystansowej: kartka, złote X, myszka, komputer, fala cięcia, frisbee, pendrive, pieczątka.
 // Leci łukiem do celu i zadaje obrażenia jak doleci. Wygląd robiony w kodzie.
+// Plusik (ult Pani z Dziekanatu) leci do sojusznika i zamiast ranić - leczy o 'obrazenia'.
 public class Pocisk : MonoBehaviour
 {
     static Dictionary<string, Material> materialy = new Dictionary<string, Material>();
@@ -44,9 +45,19 @@ public class Pocisk : MonoBehaviour
             case RodzajPocisku.Komputer: predkosc = 9f; luk = 0.22f; break; // ciężki, leci wolniej i wyżej
             case RodzajPocisku.Fala: predkosc = 16f; luk = 0f; break;
             case RodzajPocisku.Frisbee: predkosc = 12f; luk = 0.05f; break;
+            case RodzajPocisku.Plusik: predkosc = 7f; luk = 0.35f; break;
+            case RodzajPocisku.Kula: predkosc = 30f; luk = 0f; break; // pistolet - szybko i prosto
+            case RodzajPocisku.Strzala: predkosc = 18f; luk = 0.08f; break;
+            case RodzajPocisku.KulaArmatnia: predkosc = 15f; luk = 0.1f; break; // wolno, wysokim łukiem - widać, że leci do swoich
         }
         p.czasLotu = Mathf.Max(0.15f, odl / predkosc);
         p.wysokoscLuku = odl * luk;
+        if (rodzaj == RodzajPocisku.Plusik)
+        {
+            // wszystkie plusiki z jednego ulta dolatują w tej samej chwili, też ten do niej samej
+            p.czasLotu = 0.8f;
+            p.wysokoscLuku = Mathf.Max(1.2f, odl * luk);
+        }
         obiekt.transform.position = skad;
         p.ZbudujWyglad();
         return p;
@@ -114,6 +125,67 @@ public class Pocisk : MonoBehaviour
                 if (specjalny)
                     Blask(dysk, 3f);
                 break;
+
+            case RodzajPocisku.Pendrive:
+                // pendrive: granatowa obudowa, metalowy wtyk USB i zielona dioda
+                Czesc("Obudowa", PrimitiveType.Cube, Vector3.zero, new Vector3(0.07f, 0.025f, 0.15f), Quaternion.identity, Mat(new Color(0.1f, 0.16f, 0.4f)));
+                Czesc("Wtyk", PrimitiveType.Cube, new Vector3(0f, 0f, 0.1f), new Vector3(0.05f, 0.017f, 0.055f), Quaternion.identity, Mat(new Color(0.8f, 0.8f, 0.82f), null, 0.8f));
+                Czesc("Dioda", PrimitiveType.Cube, new Vector3(0f, 0.014f, -0.05f), new Vector3(0.014f, 0.006f, 0.014f), Quaternion.identity,
+                    Mat(new Color(0.2f, 1f, 0.3f), new Color(0.2f, 1f, 0.3f) * 2f));
+                break;
+
+            case RodzajPocisku.Pieczatka:
+                // pieczątka: czerwona stopka, drewniana rączka z gałką
+                Material drewno = Mat(new Color(0.45f, 0.27f, 0.12f));
+                Czesc("Stopka", PrimitiveType.Cube, Vector3.zero, new Vector3(0.11f, 0.035f, 0.08f), Quaternion.identity, Mat(new Color(0.75f, 0.1f, 0.12f)));
+                Czesc("Tusz", PrimitiveType.Cube, new Vector3(0f, -0.02f, 0f), new Vector3(0.1f, 0.006f, 0.07f), Quaternion.identity, Mat(new Color(0.1f, 0.15f, 0.55f)));
+                Czesc("Raczka", PrimitiveType.Cylinder, new Vector3(0f, 0.065f, 0f), new Vector3(0.035f, 0.05f, 0.035f), Quaternion.identity, drewno);
+                Czesc("Galka", PrimitiveType.Sphere, new Vector3(0f, 0.125f, 0f), new Vector3(0.06f, 0.06f, 0.06f), Quaternion.identity, drewno);
+                break;
+
+            case RodzajPocisku.Kula:
+                // kula z pistoletu: mała, świecąca, wydłużona; przy lufie krótki błysk
+                Color mosiadz = new Color(1f, 0.78f, 0.25f);
+                Czesc("Kula", PrimitiveType.Capsule, Vector3.zero, new Vector3(0.04f, 0.07f, 0.04f), Quaternion.Euler(90f, 0f, 0f), Mat(mosiadz, mosiadz * 2.5f));
+                Light blysk = new GameObject("Blysk_Lufy").AddComponent<Light>();
+                blysk.transform.position = transform.position;
+                blysk.type = LightType.Point;
+                blysk.color = new Color(1f, 0.8f, 0.4f);
+                blysk.range = 2.5f;
+                blysk.intensity = 6f;
+                Destroy(blysk.gameObject, 0.06f);
+                break;
+
+            case RodzajPocisku.Strzala:
+                // drzewce, grot i czerwone lotki - wzdłuż osi Z (przód = grot)
+                Material drzewce = Mat(new Color(0.55f, 0.38f, 0.2f));
+                Czesc("Drzewce", PrimitiveType.Cylinder, Vector3.zero, new Vector3(0.018f, 0.3f, 0.018f), Quaternion.Euler(90f, 0f, 0f), drzewce);
+                Czesc("Grot", PrimitiveType.Cube, new Vector3(0f, 0f, 0.31f), new Vector3(0.04f, 0.04f, 0.06f), Quaternion.Euler(0f, 0f, 45f), Mat(new Color(0.55f, 0.57f, 0.6f), null, 0.7f));
+                Material lotki = Mat(new Color(0.85f, 0.15f, 0.12f));
+                Czesc("Lotka_1", PrimitiveType.Cube, new Vector3(0f, 0f, -0.26f), new Vector3(0.005f, 0.06f, 0.09f), Quaternion.identity, lotki);
+                Czesc("Lotka_2", PrimitiveType.Cube, new Vector3(0f, 0f, -0.26f), new Vector3(0.06f, 0.005f, 0.09f), Quaternion.identity, lotki);
+                break;
+
+            case RodzajPocisku.KulaArmatnia:
+                // czarna żeliwna kula ze smugą dymu
+                Czesc("Kula", PrimitiveType.Sphere, Vector3.zero, Vector3.one * 0.22f, Quaternion.identity, Mat(new Color(0.08f, 0.08f, 0.09f), null, 0.6f));
+                TrailRenderer smuga = wyglad.gameObject.AddComponent<TrailRenderer>();
+                smuga.time = 0.35f;
+                smuga.startWidth = 0.22f;
+                smuga.endWidth = 0.05f;
+                smuga.sharedMaterial = Mat(new Color(0.6f, 0.6f, 0.62f));
+                smuga.startColor = new Color(0.7f, 0.7f, 0.72f);
+                smuga.endColor = new Color(0.5f, 0.5f, 0.52f);
+                break;
+
+            case RodzajPocisku.Plusik:
+                // zielony plus, świeci
+                Color ziel = new Color(0.25f, 1f, 0.35f);
+                Material mp = Mat(ziel, ziel * 1.6f);
+                Czesc("Plus_1", PrimitiveType.Cube, Vector3.zero, new Vector3(0.28f, 0.08f, 0.08f), Quaternion.identity, mp);
+                Czesc("Plus_2", PrimitiveType.Cube, Vector3.zero, new Vector3(0.08f, 0.28f, 0.08f), Quaternion.identity, mp);
+                Blask(ziel, 1.5f);
+                break;
         }
     }
 
@@ -168,6 +240,7 @@ public class Pocisk : MonoBehaviour
             ostatniaPozycjaCelu = cel.PunktCelowania;
 
         postep += Time.deltaTime / czasLotu;
+        Vector3 poprzednia = transform.position;
         Vector3 p = Vector3.Lerp(start, ostatniaPozycjaCelu, postep);
         p.y += Mathf.Sin(Mathf.Clamp01(postep) * Mathf.PI) * wysokoscLuku;
         transform.position = p;
@@ -178,6 +251,8 @@ public class Pocisk : MonoBehaviour
         {
             case RodzajPocisku.Kartka:
             case RodzajPocisku.Myszka:
+            case RodzajPocisku.Pendrive:
+            case RodzajPocisku.Pieczatka:
                 // koziołkuje w locie
                 wyglad.Rotate(new Vector3(420f, 720f, 180f) * Time.deltaTime, Space.Self);
                 break;
@@ -188,8 +263,24 @@ public class Pocisk : MonoBehaviour
                 wyglad.Rotate(Vector3.right, -260f * Time.deltaTime, Space.Self);
                 break;
             case RodzajPocisku.Fala:
+            case RodzajPocisku.Kula:
                 if (kierunek.sqrMagnitude > 0.001f)
                     transform.rotation = Quaternion.LookRotation(kierunek);
+                break;
+            case RodzajPocisku.Strzala:
+                // grotem w stronę lotu (z łukiem w górę i w dół)
+                Vector3 lot = p - poprzednia;
+                if (lot.sqrMagnitude > 0.000001f)
+                    transform.rotation = Quaternion.LookRotation(lot);
+                break;
+            case RodzajPocisku.KulaArmatnia:
+                if (kierunek.sqrMagnitude > 0.001f)
+                    transform.rotation = Quaternion.LookRotation(kierunek);
+                wyglad.Rotate(Vector3.right, 600f * Time.deltaTime, Space.Self);
+                break;
+            case RodzajPocisku.Plusik:
+                // stoi pionowo i kręci się wokół pionu
+                wyglad.Rotate(Vector3.up, 360f * Time.deltaTime, Space.World);
                 break;
             default:
                 // złote X i frisbee lecą płasko i wirują
@@ -201,10 +292,12 @@ public class Pocisk : MonoBehaviour
 
         if (postep >= 1f)
         {
-            if (cel != null && cel.Zyje)
+            if (cel != null && cel.Zyje && rodzaj == RodzajPocisku.Plusik)
+                cel.Ulecz(obrazenia);
+            else if (cel != null && cel.Zyje)
             {
-                cel.OtrzymajObrazenia(obrazenia, zrodlo, krytyk, specjalny);
-                if (poTrafieniu != null)
+                // ult zatrzymany osłoną - bez efektów po trafieniu
+                if (cel.OtrzymajObrazenia(obrazenia, zrodlo, krytyk, specjalny) && poTrafieniu != null)
                     poTrafieniu(cel);
             }
             Destroy(gameObject);

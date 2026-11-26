@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: "W\u0142adek"
   koszt: 1
+  cechy: 0100000002000000i
   zdrowie: 650
   pancerz: 30
   odpornoscNaMagie: 25
@@ -23,7 +24,7 @@ MonoBehaviour:
   szansaNaKrytyka: 0.25
   mnoznikKrytyka: 1.4
   mocUmiejetnosci: 100
-  maksMana: 60
+  maksMana: 50
   manaNaStart: 0
   manaZaAtak: 10
   predkoscRuchu: 2.5
@@ -44,3 +45,22 @@ MonoBehaviour:
   zasiegDymu: 2
   czasDymu: 2
   spowolnienieDymu: 0.5
+  czasOslabienia: 3
+  oslabienie: 0.4
+  odrzutPol: 2
+  ogluszenieZderzenia: 2
+  czasDeszczu: 1.5
+  maksRobotow: 3
+  naprawaRobotow: 0.3
+  przyspieszenieRobotow: 0.3
+  czasPrzyspieszenia: 3
+  manaDlaOperatora: 5
+  manaZaUtrateRobota: 20
+  manaBezRobotow: 6
+  czasOberka: 2
+  spowolnienieOberka: 0.3
+  czasSpowolnienia: 2
+  czasOchrony: 1.5
+  wzmocnienieObrony: 40
+  czasProwokacji: 2
+  zasiegProwokacji: 2

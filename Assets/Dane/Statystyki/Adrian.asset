@@ -14,21 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: Adrian
   koszt: 1
+  cechy: 0600000009000000i
   zdrowie: 650
   pancerz: 20
   odpornoscNaMagie: 20
   obrazenia: 55
   szybkoscAtaku: 0.75
-  zasieg: 4
+  zasieg: 5
   szansaNaKrytyka: 0.25
   mnoznikKrytyka: 1.4
   mocUmiejetnosci: 100
-  maksMana: 60
+  maksMana: 70
   manaNaStart: 0
   manaZaAtak: 10
   predkoscRuchu: 2.5
   maAtakSpecjalny: 1
-  mnoznikSpecjalnego: 3
+  mnoznikSpecjalnego: 2.7
   umiejetnosc: 0
   liczbaCelow: 3
   czasOgluszenia: 1.5
@@ -39,3 +40,27 @@ MonoBehaviour:
   przyspieszenieWirowania: 2.5
   leczenieZObrazen: 0.25
   zasiegSzarzy: 3
+  liczbaFal: 2
+  obrazeniaFali: 0.6
+  zasiegDymu: 2
+  czasDymu: 2
+  spowolnienieDymu: 0.5
+  czasOslabienia: 3
+  oslabienie: 0.4
+  odrzutPol: 2
+  ogluszenieZderzenia: 2
+  czasDeszczu: 1.5
+  maksRobotow: 3
+  naprawaRobotow: 0.3
+  przyspieszenieRobotow: 0.3
+  czasPrzyspieszenia: 3
+  manaDlaOperatora: 5
+  manaZaUtrateRobota: 20
+  manaBezRobotow: 6
+  czasOberka: 2
+  spowolnienieOberka: 0.3
+  czasSpowolnienia: 2
+  czasOchrony: 1.5
+  wzmocnienieObrony: 40
+  czasProwokacji: 2
+  zasiegProwokacji: 2

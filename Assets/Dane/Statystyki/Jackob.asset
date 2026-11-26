@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Statystyki
   nazwa: Jackob
   koszt: 3
-  zdrowie: 600
-  pancerz: 20
+  cechy: 0900000005000000i
+  zdrowie: 660
+  pancerz: 25
   odpornoscNaMagie: 25
-  obrazenia: 50
+  obrazenia: 60
   szybkoscAtaku: 0.7
-  zasieg: 4
+  zasieg: 5
   szansaNaKrytyka: 0.25
   mnoznikKrytyka: 1.4
   mocUmiejetnosci: 100
@@ -28,7 +29,7 @@ MonoBehaviour:
   manaZaAtak: 10
   predkoscRuchu: 2.5
   maAtakSpecjalny: 1
-  mnoznikSpecjalnego: 2.5
+  mnoznikSpecjalnego: 2.8
   umiejetnosc: 0
   liczbaCelow: 3
   czasOgluszenia: 1.5
@@ -39,3 +40,27 @@ MonoBehaviour:
   przyspieszenieWirowania: 2.5
   leczenieZObrazen: 0.25
   zasiegSzarzy: 3
+  liczbaFal: 2
+  obrazeniaFali: 0.6
+  zasiegDymu: 2
+  czasDymu: 2
+  spowolnienieDymu: 0.5
+  czasOslabienia: 3
+  oslabienie: 0.4
+  odrzutPol: 2
+  ogluszenieZderzenia: 2
+  czasDeszczu: 1.5
+  maksRobotow: 3
+  naprawaRobotow: 0.3
+  przyspieszenieRobotow: 0.3
+  czasPrzyspieszenia: 3
+  manaDlaOperatora: 5
+  manaZaUtrateRobota: 20
+  manaBezRobotow: 6
+  czasOberka: 2
+  spowolnienieOberka: 0.3
+  czasSpowolnienia: 2
+  czasOchrony: 1.5
+  wzmocnienieObrony: 40
+  czasProwokacji: 2
+  zasiegProwokacji: 2

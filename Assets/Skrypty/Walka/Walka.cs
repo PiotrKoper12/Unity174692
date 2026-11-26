@@ -18,6 +18,7 @@ public class Walka : MonoBehaviour
 
     string wynik = "";
     float zegar;
+    bool wygranaOstatnia;
 
     void Awake()
     {
@@ -35,6 +36,8 @@ public class Walka : MonoBehaviour
     void Update()
     {
         zegar += Time.deltaTime;
+        if (TrwaWalka)
+            CechyDruzyny.Aktualizuj(Time.deltaTime);
         if (Faza == FazaRundy.Planowanie && autoStartPo > 0f && zegar >= autoStartPo)
             ZacznijWalke();
 
@@ -55,6 +58,8 @@ public class Walka : MonoBehaviour
         wynik = "";
         if (przeciaganie != null)
             przeciaganie.planszaZablokowana = true;
+        // cechy obu drużyn liczone raz, przed startem jednostek
+        CechyDruzyny.NaPoczatekWalki();
         foreach (JednostkaBojowa j in JednostkaBojowa.Wszystkie.ToArray())
             j.PoczatekWalki();
         SprawdzKoniec();
@@ -62,6 +67,9 @@ public class Walka : MonoBehaviour
 
     public void NowaRunda()
     {
+        // po skończonej walce: dochód, życie, nowy sklep (Gra)
+        if (Faza == FazaRundy.Koniec && Gra.Instancja != null)
+            Gra.Instancja.PoWalce(wygranaOstatnia);
         Faza = FazaRundy.Planowanie;
         wynik = "";
         zegar = 0f;
@@ -71,6 +79,9 @@ public class Walka : MonoBehaviour
             j.PrzygotujDoPlanowania();
         if (przeciaganie != null)
             przeciaganie.planszaZablokowana = false;
+        // po walce łączą się też postacie z planszy
+        if (Gra.Instancja != null)
+            Gra.Instancja.SprawdzLaczenia();
     }
 
     public void JednostkaZginela(JednostkaBojowa j)
@@ -96,6 +107,7 @@ public class Walka : MonoBehaviour
             return;
 
         Faza = FazaRundy.Koniec;
+        wygranaOstatnia = zyjaNasi && !zyjaWrogowie;
         if (zyjaNasi)
             wynik = "ZWYCIĘSTWO!";
         else if (zyjaWrogowie)
@@ -109,7 +121,9 @@ public class Walka : MonoBehaviour
     void OnGUI()
     {
         string napis;
-        if (Faza == FazaRundy.Planowanie)
+        if (Gra.Instancja != null && Gra.Instancja.KoniecGry)
+            napis = "KONIEC GRY";
+        else if (Faza == FazaRundy.Planowanie)
             napis = "Faza planowania - przeciągnij bohaterów.   SPACJA: start walki";
         else if (Faza == FazaRundy.Walka)
             napis = "Walka!   R: reset";
@@ -124,7 +138,8 @@ public class Walka : MonoBehaviour
         cien.normal.textColor = new Color(0, 0, 0, 0.7f);
         styl.normal.textColor = Color.white;
 
-        Rect r = new Rect(0, 12, Screen.width, 40);
+        // pod górnym paskiem HUD (runda)
+        Rect r = new Rect(0, Screen.height * 0.06f, Screen.width, 40);
         GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), napis, cien);
         GUI.Label(r, napis, styl);
     }

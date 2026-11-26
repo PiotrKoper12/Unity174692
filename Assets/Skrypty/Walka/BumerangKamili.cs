@@ -3,7 +3,8 @@ using UnityEngine;
 
 // Kij Kamili rzucony jak bumerang: leci łukiem do najdalszego wroga, wirując,
 // trafia go i każdego wroga po drodze, po czym zawraca drugim łukiem do jej dłoni.
-// W drodze powrotnej trafia jeszcze raz (słabiej). Po złapaniu kij wraca do ręki (zdarzenie "Powrot").
+// W drodze powrotnej trafia jeszcze raz (słabiej). Cel dostaje kijem w głowę i jest ogłuszony.
+// Po złapaniu kij wraca do ręki (zdarzenie "Powrot"), a Kamila łapie rytm: szybsze ataki i leczenie z zadanych obrażeń.
 public class BumerangKamili : MonoBehaviour
 {
     const float Predkosc = 9f;          // m/s
@@ -23,6 +24,7 @@ public class BumerangKamili : MonoBehaviour
     Vector3 startPowrotu;
     float czasPowrotu;
     readonly HashSet<JednostkaBojowa> trafieni = new HashSet<JednostkaBojowa>();
+    float zadane;   // ile obrażeń zadał (do leczenia po złapaniu)
 
     public static void Rzuc(JednostkaBojowa rzucajacy, JednostkaBojowa cel, RekwizytWDloni kij, float obr, bool krytyk)
     {
@@ -117,12 +119,24 @@ public class BumerangKamili : MonoBehaviour
     void Traf(JednostkaBojowa j, float mnoznik)
     {
         trafieni.Add(j);
-        j.OtrzymajObrazenia(obr * mnoznik, rzucajacy, krytyk, true);
+        float hp = j.Zdrowie + j.Tarcza;
+        if (j.OtrzymajObrazenia(obr * mnoznik, rzucajacy, krytyk, true))
+        {
+            zadane += Mathf.Max(0f, hp - (j.Zdrowie + j.Tarcza));
+            // główny cel dostaje kijem w głowę
+            if (j == cel && !wraca)
+                j.Oglusz(rzucajacy.statystyki.czasOgluszenia);
+        }
     }
 
     void Zlap()
     {
         rzucajacy.ZlapanoBumerang();
+        if (rzucajacy.Zyje)
+        {
+            rzucajacy.Przyspiesz(0.4f, 4f);
+            rzucajacy.Ulecz(zadane * 0.2f);
+        }
         Destroy(gameObject);
     }
 }

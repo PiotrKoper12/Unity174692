@@ -4,7 +4,7 @@ using UnityEngine;
 public class LiczbaObrazen : MonoBehaviour
 {
     TextMesh tekst;
-    float czas;
+    float czas, zycie = 1f;
     Vector3 predkosc;
     Color kolor;
 
@@ -26,7 +26,17 @@ public class LiczbaObrazen : MonoBehaviour
         Stworz(pozycja, "+" + Mathf.RoundToInt(ile), new Color(0.3f, 1f, 0.35f), true);
     }
 
-    static void Stworz(Vector3 pozycja, string napis, Color kolor, bool duzy)
+    // okrzyk nad postacią (np. "Lejcie Go!" Michała): duży, czerwony, wisi dłużej
+    public static void PokazOkrzyk(Vector3 pozycja, string napis)
+    {
+        LiczbaObrazen l = Stworz(pozycja, napis, new Color(1f, 0.25f, 0.15f), true);
+        l.transform.position = pozycja;
+        l.tekst.characterSize = 0.09f;
+        l.predkosc = new Vector3(0, 0.9f, 0);
+        l.zycie = 1.8f;
+    }
+
+    static LiczbaObrazen Stworz(Vector3 pozycja, string napis, Color kolor, bool duzy)
     {
         GameObject obiekt = new GameObject("Liczba_Obrazen");
         obiekt.transform.position = pozycja + new Vector3(Random.Range(-0.25f, 0.25f), 0, 0);
@@ -45,6 +55,7 @@ public class LiczbaObrazen : MonoBehaviour
         l.kolor = kolor;
         l.tekst.color = kolor;
         l.predkosc = new Vector3(0, duzy ? 1.8f : 1.3f, 0);
+        return l;
     }
 
     void LateUpdate()
@@ -55,9 +66,9 @@ public class LiczbaObrazen : MonoBehaviour
         if (Camera.main != null)
             transform.rotation = Camera.main.transform.rotation;
         Color c = kolor;
-        c.a = Mathf.Clamp01(1.6f - czas * 1.6f);
+        c.a = Mathf.Clamp01(1.6f - czas / zycie * 1.6f);
         tekst.color = c;
-        if (czas > 1f)
+        if (czas > zycie)
             Destroy(gameObject);
     }
 }

@@ -41,6 +41,15 @@ public class Walka : MonoBehaviour
         if (Faza == FazaRundy.Planowanie && autoStartPo > 0f && zegar >= autoStartPo)
             ZacznijWalke();
 
+        // Przycisk A na prawym kontrolerze Meta Quest: rozpoczyna walkę w planowaniu albo nową rundę po zakończeniu walki
+        if (WskaznikVR.StartWalkiLubRundyVR)
+        {
+            if (Faza == FazaRundy.Planowanie)
+                ZacznijWalke();
+            else
+                NowaRunda();
+        }
+
         Keyboard kb = Keyboard.current;
         if (kb == null)
             return;

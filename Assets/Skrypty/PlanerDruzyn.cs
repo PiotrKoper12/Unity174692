@@ -131,7 +131,7 @@ public class PlanerDruzyn : MonoBehaviour
     {
         int nad = -1;
         for (int i = 0; i < wierszeCech.Count; i++)
-            if (wierszeCech[i] != null && RectTransformUtility.RectangleContainsScreenPoint(wierszeCech[i], mysz, null))
+            if (wierszeCech[i] != null && WskaznikVR.ZawieraPunkt(wierszeCech[i], mysz))
                 nad = i;
         if (nad >= 0)
             trzymanaCecha = nad;
@@ -161,8 +161,11 @@ public class PlanerDruzyn : MonoBehaviour
             portrety.Add(new PanelOpisuUI.PortretCechy { portret = Portret(p), mam = wlasna.Contains(p), kolor = KoloryKosztu[Koszt(p) - 1] });
         Vector3[] r = new Vector3[4];
         wierszeCech[trzymanaCecha].GetWorldCorners(r);
+        Canvas cPlaner = okno != null ? okno.GetComponentInParent<Canvas>() : null;
+        Vector2 lewyDol = WskaznikVR.SwiatNaEkran(r[0], cPlaner);
+        Vector2 prawyGora = WskaznikVR.SwiatNaEkran(r[2], cPlaner);
         opis.PokazCeche(CechyDruzyny.Nazwa(c), ile + " / " + progi[progi.Length - 1] + " bohaterów", b.ToString(),
-            KolorProgu(c, Mathf.Max(1, poz)), new Vector2(r[0].x - 12f, (r[0].y + r[2].y) * 0.5f), portrety);
+            KolorProgu(c, Mathf.Max(1, poz)), new Vector2(lewyDol.x - 12f, (lewyDol.y + prawyGora.y) * 0.5f), portrety);
         opis.przedmiot.SetAsLastSibling();   // nad oknem planera
     }
 

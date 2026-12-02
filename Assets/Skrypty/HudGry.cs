@@ -30,6 +30,7 @@ public class HudGry : MonoBehaviour
     };
 
     Gra gra;
+    Canvas hudCanvas;
     RectTransform obszar;
     Text runda, zycie, zloto, poziom, seria;
     Image ikonaSerii, pigulka;
@@ -101,6 +102,7 @@ public class HudGry : MonoBehaviour
         GameObject c = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         c.transform.SetParent(transform, false);
         Canvas canvas = c.GetComponent<Canvas>();
+        hudCanvas = canvas;
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 10;
         CanvasScaler sk = c.GetComponent<CanvasScaler>();
@@ -200,6 +202,9 @@ public class HudGry : MonoBehaviour
 
         planer = PlanerDruzyn.Stworz(c.transform, czcionka, gra);
         bp.onClick.AddListener(() => planer.Przelacz());
+
+        // HUD w VR wisi przed graczem w centrum widzenia i płynnie podąża za wzrokiem w osi poziomej
+        WskaznikVR.DostosujCanvasDoVR(canvas, 2.1f, 0.00135f, -0.05f, 6f);
     }
 
     Karta ZbudujKarte(int i)
@@ -248,7 +253,7 @@ public class HudGry : MonoBehaviour
         {
             KolkoCechy k = new KolkoCechy();
             k.kolko = Obraz("Cecha_" + i, new Rect(1819, 272 + i * 66, 52, 52), PanelOpisuUI.Kolko, Color.white);
-            k.kolko.raycastTarget = false;
+            k.kolko.raycastTarget = true;
             k.skrot = Napis("Cecha_Skrot_" + i, new Rect(1815, 272 + i * 66, 60, 52), 13, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
             k.licznik = Napis("Cecha_Licznik_" + i, new Rect(1811, 322 + i * 66, 68, 14), 12, new Color(0.92f, 0.88f, 0.8f), TextAnchor.MiddleCenter, FontStyle.Bold);
             k.skrot.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -308,7 +313,7 @@ public class HudGry : MonoBehaviour
     {
         int nad = -1;
         for (int i = 0; i < kolkaCech.Count; i++)
-            if (kolkaCech[i].kolko.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(kolkaCech[i].kolko.rectTransform, mysz, null))
+            if (kolkaCech[i].kolko.gameObject.activeSelf && WskaznikVR.ZawieraPunkt(kolkaCech[i].kolko.rectTransform, mysz))
                 nad = i;
         if (nad >= 0)
             trzymanaCecha = nad;
@@ -344,8 +349,10 @@ public class HudGry : MonoBehaviour
                 portrety.Add(new PanelOpisuUI.PortretCechy { portret = gra.Popiersie(p), mam = naPlanszy.Contains(p.name), kolor = KoloryKosztu[Mathf.Clamp(Gra.Koszt(p), 1, 5) - 1] });
             Vector3[] r = new Vector3[4];
             k.kolko.rectTransform.GetWorldCorners(r);
+            Vector2 r0 = WskaznikVR.SwiatNaEkran(r[0], hudCanvas);
+            Vector2 r2 = WskaznikVR.SwiatNaEkran(r[2], hudCanvas);
             opis.PokazCeche(CechyDruzyny.Nazwa(k.cecha), k.ile + " / " + progi[progi.Length - 1] + " bohaterów", b.ToString(),
-                KolorProgu(k.cecha, Mathf.Max(1, k.poziom)), new Vector2(r[0].x - 12f, (r[0].y + r[2].y) * 0.5f), portrety);
+                KolorProgu(k.cecha, Mathf.Max(1, k.poziom)), new Vector2(r0.x - 12f, (r0.y + r2.y) * 0.5f), portrety);
             return true;
         }
     }
@@ -375,13 +382,13 @@ public class HudGry : MonoBehaviour
             // planer zasłania grę: bez podpowiedzi pod spodem
             opis.UkryjBohatera();
             opis.Blokuje = false;
-            planer.Podpowiedz(opis, Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(-1f, -1f));
+            planer.Podpowiedz(opis, WskaznikVR.PozycjaEkranowa);
             return;
         }
         bool planowanie = Walka.Instancja == null || Walka.Instancja.Faza == FazaRundy.Planowanie;
         przyciskPD.interactable = planowanie && gra.Zloto >= gra.kosztPD && gra.PDDoNastepnego > 0;
         przyciskOdswiez.interactable = planowanie && gra.Zloto >= gra.kosztOdswiezenia;
-        Vector2 mysz = Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(-1f, -1f);
+        Vector2 mysz = WskaznikVR.PozycjaEkranowa;
         PodpowiedzPrzyciskow(mysz, planowanie);
         bool trzyma = przeciaganie != null && przeciaganie.Trzyma;
         int nadKarta = -1;
@@ -393,9 +400,19 @@ public class HudGry : MonoBehaviour
             k.przycisk.interactable = stac;
             if (p != null)
                 k.grupa.alpha = stac ? 1f : 0.45f;
-            bool nad = p != null && !trzyma && RectTransformUtility.RectangleContainsScreenPoint(k.slot, mysz, null);
+            bool nad = p != null && !trzyma && WskaznikVR.ZawieraPunkt(k.slot, mysz);
             if (nad)
                 nadKarta = i;
+            // W VR: wciśnięcie i przytrzymanie spustu na karcie w sklepie od razu kupuje ją i łapie pod laser, żeby postawić na planszy!
+            if (nad && stac && WskaznikVR.CzyVR && WskaznikVR.Klik)
+            {
+                Jednostka kupiona;
+                if (gra.Kup(i, out kupiona) && kupiona != null && przeciaganie != null)
+                {
+                    przeciaganie.ZlapKupiona(kupiona);
+                    trzyma = true;
+                }
+            }
             // unosi się, rośnie, cień się oddala, karta się rozjaśnia
             k.najechanie = Mathf.MoveTowards(k.najechanie, nad ? 1f : 0f, Time.unscaledDeltaTime * 8f);
             float h = Mathf.SmoothStep(0f, 1f, k.najechanie);
@@ -451,15 +468,18 @@ public class HudGry : MonoBehaviour
             RectTransform slot = karty[trzymanaKarta].slot;
             Vector3[] rogi = new Vector3[4];
             slot.GetWorldCorners(rogi);
+            Vector2 r1 = WskaznikVR.SwiatNaEkran(rogi[1], hudCanvas);
+            Vector2 r2 = WskaznikVR.SwiatNaEkran(rogi[2], hudCanvas);
             GameObject p = gra.Sklep[trzymanaKarta];
-            PokazOpis(StatyKarty(p), null, new Vector2((rogi[1].x + rogi[2].x) * 0.5f, rogi[1].y), true, p.name);
+            PokazOpis(StatyKarty(p), null, new Vector2((r1.x + r2.x) * 0.5f, r1.y), true, p.name);
         }
         else if (bohaterCechy != null)
         {
             // na lewo od panelu cechy, na wysokości popiersia
             Vector3[] r = new Vector3[4];
             opis.przedmiot.GetWorldCorners(r);
-            PokazOpis(StatyKarty(bohaterCechy), null, new Vector2(r[0].x, mysz.y - 120f * opis.przedmiot.lossyScale.x), false, bohaterCechy.name);
+            Vector2 r0 = WskaznikVR.SwiatNaEkran(r[0], hudCanvas);
+            PokazOpis(StatyKarty(bohaterCechy), null, new Vector2(r0.x, mysz.y - 120f), false, bohaterCechy.name);
         }
         else
             opis.UkryjBohatera();
@@ -477,7 +497,9 @@ public class HudGry : MonoBehaviour
                 // obok panelu bohatera, na jego wysokości
                 Vector3[] r = new Vector3[4];
                 opis.bohater.GetWorldCorners(r);
-                opis.PokazPrzedmiot(wynikLaczenia, new Vector2(0f, (r[0].y + r[2].y) * 0.5f), opis.bohater, podpis);
+                Vector2 r0 = WskaznikVR.SwiatNaEkran(r[0], hudCanvas);
+                Vector2 r2 = WskaznikVR.SwiatNaEkran(r[2], hudCanvas);
+                opis.PokazPrzedmiot(wynikLaczenia, new Vector2(0f, (r0.y + r2.y) * 0.5f), opis.bohater, podpis);
             }
             else
                 opis.PokazPrzedmiot(wynikLaczenia, podNiesionym != null ? mysz + new Vector2(30f, 0f) : punktWyniku, null, podpis);
@@ -492,7 +514,9 @@ public class HudGry : MonoBehaviour
         {
             Vector3[] r = new Vector3[4];
             slotyPrzedmiotow[nadPrzedmiotem].rectTransform.GetWorldCorners(r);
-            opis.PokazPrzedmiot(gra.Ekwipunek[nadPrzedmiotem], new Vector2(r[2].x + 10f, (r[0].y + r[2].y) * 0.5f), null);
+            Vector2 r0 = WskaznikVR.SwiatNaEkran(r[0], hudCanvas);
+            Vector2 r2 = WskaznikVR.SwiatNaEkran(r[2], hudCanvas);
+            opis.PokazPrzedmiot(gra.Ekwipunek[nadPrzedmiotem], new Vector2(r2.x + 10f, (r0.y + r2.y) * 0.5f), null);
         }
         else
             opis.UkryjPrzedmiot();
@@ -503,11 +527,10 @@ public class HudGry : MonoBehaviour
     // Klik (bez przeciągania): panel zostaje, póki mysz nie wjedzie w niego i z niego nie zjedzie (albo klik obok).
     bool ObslugaPrzypiecia(Vector2 mysz, bool trzyma)
     {
-        Mouse m = Mouse.current;
         bool nadPanelem = przypiety != null && opis.NadBohaterem(mysz, 0f);
-        if (m != null && niesionyZ < 0)
+        if (niesionyZ < 0)
         {
-            if (m.leftButton.wasPressedThisFrame)
+            if (WskaznikVR.Klik)
             {
                 klikStart = mysz;
                 // bohater sprzed kliknięcia (przeciąganie zaraz wyłącza mu collidery)
@@ -515,7 +538,7 @@ public class HudGry : MonoBehaviour
                 if (!nadPanelem && klikBohater == null)
                     przypiety = null;   // klik obok odpina
             }
-            if (m.leftButton.wasReleasedThisFrame)
+            if (WskaznikVR.Puszczony)
             {
                 if (klikBohater != null && klikBohater.Zyje && (mysz - klikStart).sqrMagnitude < 64f)
                     Przypnij(klikBohater, true);
@@ -560,7 +583,7 @@ public class HudGry : MonoBehaviour
         // przy bohaterze: punkt nad jego środkiem
         Camera kam = Camera.main;
         Vector3 p = kam != null ? kam.WorldToScreenPoint(jb.PunktCelowania + Vector3.up * 0.3f) : Vector3.zero;
-        przypietyPunkt = p.z > 0f ? (Vector2)p : (Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero);
+        przypietyPunkt = p.z > 0f ? (Vector2)p : WskaznikVR.PozycjaEkranowa;
     }
 
     // ekwipunek: najechanie (zwraca miejsce pod kursorem), złapanie i upuszczenie na bohatera
@@ -568,14 +591,13 @@ public class HudGry : MonoBehaviour
     {
         int nad = -1;
         for (int i = 0; i < slotyPrzedmiotow.Count && i < gra.Ekwipunek.Count; i++)
-            if (RectTransformUtility.RectangleContainsScreenPoint(slotyPrzedmiotow[i].rectTransform, mysz, null))
+            if (WskaznikVR.ZawieraPunkt(slotyPrzedmiotow[i].rectTransform, mysz))
                 nad = i;
-        Mouse m = Mouse.current;
-        if (m == null)
+        if (!WskaznikVR.CzyVR && Mouse.current == null)
             return nad;
         if (niesionyZ < 0)
         {
-            if (nad >= 0 && !trzymaJednostke && m.leftButton.wasPressedThisFrame)
+            if (nad >= 0 && !trzymaJednostke && WskaznikVR.Klik)
             {
                 niesionyZ = nad;
                 niesionyPrzedmiot.sprite = Przedmioty.Ikona(gra.Ekwipunek[nad]);
@@ -585,12 +607,20 @@ public class HudGry : MonoBehaviour
             return nad;
         }
 
-        niesionyPrzedmiot.rectTransform.position = mysz;
+        if (hudCanvas != null && hudCanvas.renderMode == RenderMode.WorldSpace)
+        {
+            Vector3 pozSwiata;
+            Camera kam = hudCanvas.worldCamera != null ? hudCanvas.worldCamera : Camera.main;
+            if (RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)hudCanvas.transform, mysz, kam, out pozSwiata))
+                niesionyPrzedmiot.rectTransform.position = pozSwiata;
+        }
+        else
+            niesionyPrzedmiot.rectTransform.position = mysz;
         Przedmiot niesiony = gra.Ekwipunek[niesionyZ];
         // nad innym składnikiem w ekwipunku - połączą się
         int naSlot = -1;
         for (int i = 0; i < slotyPrzedmiotow.Count && i < gra.Ekwipunek.Count; i++)
-            if (i != niesionyZ && RectTransformUtility.RectangleContainsScreenPoint(slotyPrzedmiotow[i].rectTransform, mysz, null))
+            if (i != niesionyZ && WskaznikVR.ZawieraPunkt(slotyPrzedmiotow[i].rectTransform, mysz))
                 naSlot = i;
         bool laczy = naSlot >= 0 && !niesiony.Zlozony && !gra.Ekwipunek[naSlot].Zlozony;
         JednostkaBojowa jb = naSlot >= 0 ? null : BohaterPodKursorem(mysz, true);
@@ -606,11 +636,13 @@ public class HudGry : MonoBehaviour
             wynikLaczenia = new Przedmiot(gra.Ekwipunek[naSlot].a, niesiony.a);
             Vector3[] r = new Vector3[4];
             slotyPrzedmiotow[naSlot].rectTransform.GetWorldCorners(r);
-            punktWyniku = new Vector2(r[2].x + 10f, (r[0].y + r[2].y) * 0.5f);
+            Vector2 r0 = WskaznikVR.SwiatNaEkran(r[0], hudCanvas);
+            Vector2 r2 = WskaznikVR.SwiatNaEkran(r[2], hudCanvas);
+            punktWyniku = new Vector2(r2.x + 10f, (r0.y + r2.y) * 0.5f);
         }
         else if (podNiesionym != null && podNiesionym.WynikPolaczenia(niesiony, out wynikLaczenia))
             jestWynik = true;
-        if (!m.leftButton.isPressed)
+        if (!WskaznikVR.Trzymany)
         {
             if (podNiesionym != null)
             {
@@ -656,7 +688,7 @@ public class HudGry : MonoBehaviour
     JednostkaBojowa BohaterPodKursorem(Vector2 mysz, bool mimoUI = false)
     {
         Camera kam = Camera.main;
-        if (kam == null || mysz.x < 0f)
+        if (kam == null || (!WskaznikVR.CzyVR && mysz.x < 0f))
             return null;
         // kursor nad interfejsem (przyciski, karty) - nie patrzymy na planszę pod spodem
         UnityEngine.EventSystems.EventSystem es = UnityEngine.EventSystems.EventSystem.current;
@@ -668,7 +700,7 @@ public class HudGry : MonoBehaviour
                 return null;
         }
         RaycastHit hit;
-        if (!Physics.Raycast(kam.ScreenPointToRay(mysz), out hit, 500f))
+        if (!Physics.Raycast(WskaznikVR.Promien(kam), out hit, 500f))
             return null;
         JednostkaBojowa jb = hit.collider.GetComponentInParent<JednostkaBojowa>();
         if (jb == null)
@@ -819,8 +851,8 @@ public class HudGry : MonoBehaviour
     // podpowiedź po najechaniu na "Kup PD" albo "Odśwież": koszt, co da, ile brakuje
     void PodpowiedzPrzyciskow(Vector2 mysz, bool planowanie)
     {
-        bool nadPD = RectTransformUtility.RectangleContainsScreenPoint((RectTransform)przyciskPD.transform, mysz, null);
-        bool nadOdsw = !nadPD && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)przyciskOdswiez.transform, mysz, null);
+        bool nadPD = WskaznikVR.ZawieraPunkt((RectTransform)przyciskPD.transform, mysz);
+        bool nadOdsw = !nadPD && WskaznikVR.ZawieraPunkt((RectTransform)przyciskOdswiez.transform, mysz);
         if (!nadPD && !nadOdsw)
         {
             podpowiedz.gameObject.SetActive(false);

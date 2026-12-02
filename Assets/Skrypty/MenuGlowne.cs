@@ -52,7 +52,7 @@ public class MenuGlowne : MonoBehaviour
 
         glowne = Kolumna(c.transform, "Glowne");
         Guzik(glowne, "Debug game", () => SceneManager.LoadScene(scenaGry));
-        Guzik(glowne, "Singleplayer", () => Pokaz("Singleplayer jest w budowie."));
+        Guzik(glowne, "Singleplayer", () => SceneManager.LoadScene(scenaGry));
         Guzik(glowne, "Multiplayer", () => Pokaz("Multiplayer jest w budowie."));
         Guzik(glowne, "Opcje", () => { glowne.gameObject.SetActive(false); opcje.gameObject.SetActive(true); UstawTlo(true); });
         Guzik(glowne, "Wyjście", () => { Application.Quit(); Pokaz("Wyjście działa w zbudowanej grze."); });
@@ -65,6 +65,9 @@ public class MenuGlowne : MonoBehaviour
         opcje.gameObject.SetActive(false);
 
         komunikat = Napis(c.transform, "Komunikat", "", 28, new Color(0.95f, 0.9f, 0.8f), new Vector2(560, -500), new Vector2(900, 60), FontStyle.Bold);
+
+        // Menu w VR wisi przed graczem w centrum widzenia i płynnie podąża za wzrokiem w osi poziomej
+        WskaznikVR.DostosujCanvasDoVR(c.GetComponent<Canvas>(), 2.4f, 0.0016f, 0f, 6f);
     }
 
     void UstawTlo(bool wOpcjach)

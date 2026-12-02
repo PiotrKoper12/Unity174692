@@ -22,6 +22,18 @@ public class PanelOpisuUI
 
     readonly Font czcionka;
     readonly Sprite moneta;
+    readonly Canvas canvas;
+    readonly RectTransform canvasRect;
+
+    bool CzyWorldSpace { get { return canvas != null && canvas.renderMode == RenderMode.WorldSpace && canvasRect != null; } }
+
+    Vector2 EkranNaLokalnyCanvas(Vector2 punktEkranowy)
+    {
+        Camera kam = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
+        Vector2 lok;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, punktEkranowy, kam, out lok);
+        return lok;
+    }
 
     // panel bohatera
     public readonly RectTransform bohater;
@@ -51,6 +63,8 @@ public class PanelOpisuUI
 
     public PanelOpisuUI(Transform canvas, Font czcionka, Sprite moneta)
     {
+        this.canvas = canvas != null ? canvas.GetComponent<Canvas>() : null;
+        this.canvasRect = canvas as RectTransform;
         this.czcionka = czcionka;
         this.moneta = moneta;
         if (zaokraglony == null)
@@ -209,6 +223,33 @@ public class PanelOpisuUI
         przedmiot.gameObject.SetActive(true);
         LayoutRebuilder.ForceRebuildLayoutImmediate(przedmiot);
 
+        if (CzyWorldSpace)
+        {
+            Rect obszar = canvasRect.rect;
+            Vector2 rozmiarL = przedmiot.rect.size;
+            Vector2 lok = EkranNaLokalnyCanvas(punkt);
+            Vector2 pozL;
+            if (obokPanelu != null)
+            {
+                Vector3[] r = new Vector3[4];
+                obokPanelu.GetWorldCorners(r);
+                Vector3 lMin = canvasRect.InverseTransformPoint(r[0]);
+                Vector3 lMax = canvasRect.InverseTransformPoint(r[2]);
+                bool wPrawo = lMax.x + 10f + rozmiarL.x < obszar.xMax;
+                przedmiot.pivot = new Vector2(wPrawo ? 0f : 1f, 0.5f);
+                pozL = new Vector2(wPrawo ? lMax.x + 10f : lMin.x - 10f, lok.y);
+            }
+            else
+            {
+                przedmiot.pivot = new Vector2(0f, 0.5f);
+                pozL = lok;
+            }
+            pozL.y = Mathf.Clamp(pozL.y, obszar.yMin + rozmiarL.y * 0.5f + 8f, obszar.yMax - rozmiarL.y * 0.5f - 8f);
+            przedmiot.localPosition = new Vector3(pozL.x, pozL.y, -6f);
+            przedmiot.localRotation = Quaternion.identity;
+            return;
+        }
+
         float skala = przedmiot.lossyScale.x;
         Vector2 rozmiar = przedmiot.rect.size * skala;
         Vector2 poz;
@@ -241,6 +282,8 @@ public class PanelOpisuUI
     {
         if (!PrzedmiotWidoczny)
             return false;
+        if (WskaznikVR.CzyVR)
+            return WskaznikVR.ZawieraPunkt(przedmiot, mysz);
         Vector3[] r = new Vector3[4];
         przedmiot.GetWorldCorners(r);
         return mysz.x >= r[0].x - margines && mysz.x <= r[2].x + margines && mysz.y >= r[0].y - margines && mysz.y <= r[2].y + margines;
@@ -252,7 +295,7 @@ public class PanelOpisuUI
         if (!PrzedmiotWidoczny || !pRzadPortretow.activeSelf)
             return -1;
         for (int i = 0; i < pRamkiPortretow.Count; i++)
-            if (pRamkiPortretow[i].gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(pRamkiPortretow[i].rectTransform, mysz, null))
+            if (pRamkiPortretow[i].gameObject.activeSelf && WskaznikVR.ZawieraPunkt(pRamkiPortretow[i].rectTransform, mysz))
                 return i;
         return -1;
     }
@@ -285,6 +328,17 @@ public class PanelOpisuUI
         pPrzepis.SetActive(false);
         przedmiot.gameObject.SetActive(true);
         LayoutRebuilder.ForceRebuildLayoutImmediate(przedmiot);
+        if (CzyWorldSpace)
+        {
+            Rect obszar = canvasRect.rect;
+            Vector2 rozmiarL = przedmiot.rect.size;
+            Vector2 lok = EkranNaLokalnyCanvas(punkt);
+            przedmiot.pivot = new Vector2(1f, 0.5f);
+            lok.y = Mathf.Clamp(lok.y, obszar.yMin + rozmiarL.y * 0.5f + 8f, obszar.yMax - rozmiarL.y * 0.5f - 8f);
+            przedmiot.localPosition = new Vector3(lok.x, lok.y, -6f);
+            przedmiot.localRotation = Quaternion.identity;
+            return;
+        }
         float skala = przedmiot.lossyScale.x;
         Vector2 rozmiar = przedmiot.rect.size * skala;
         przedmiot.pivot = new Vector2(1f, 0.5f);
@@ -300,6 +354,8 @@ public class PanelOpisuUI
     {
         if (!BohaterWidoczny)
             return false;
+        if (WskaznikVR.CzyVR)
+            return WskaznikVR.ZawieraPunkt(bohater, mysz);
         Vector3[] r = new Vector3[4];
         bohater.GetWorldCorners(r);
         return mysz.x >= r[0].x - margines && mysz.x <= r[2].x + margines && mysz.y >= r[0].y - margines && mysz.y <= r[2].y + margines;
@@ -317,10 +373,10 @@ public class PanelOpisuUI
             List<Image> ikony = lista == 0 ? ikonyNoszonych : ikonyPolecanych;
             List<Przedmiot> przedm = lista == 0 ? noszone : polecane;
             for (int i = 0; i < przedm.Count && i < ikony.Count; i++)
-                if (ikony[i].gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(ikony[i].rectTransform, mysz, null))
+                if (ikony[i].gameObject.activeInHierarchy && WskaznikVR.ZawieraPunkt(ikony[i].rectTransform, mysz))
                 {
                     p = przedm[i];
-                    srodek = ikony[i].rectTransform.position;
+                    srodek = WskaznikVR.SwiatNaEkran(ikony[i].rectTransform.position, canvas);
                     return true;
                 }
         }
@@ -331,6 +387,33 @@ public class PanelOpisuUI
 
     void Ustaw(RectTransform panel, Vector2 punkt, bool nadKarta)
     {
+        if (CzyWorldSpace)
+        {
+            Rect obszar = canvasRect.rect;
+            Vector2 rozmiarL = panel.rect.size;
+            Vector2 lok = EkranNaLokalnyCanvas(punkt);
+            Vector2 pozL;
+            if (nadKarta)
+            {
+                panel.pivot = new Vector2(0.5f, 0f);
+                pozL = lok + new Vector2(0f, 12f);
+                pozL.x = Mathf.Clamp(pozL.x, obszar.xMin + rozmiarL.x * 0.5f + 8f, obszar.xMax - rozmiarL.x * 0.5f - 8f);
+                pozL.y = Mathf.Clamp(pozL.y, obszar.yMin + 8f, obszar.yMax - rozmiarL.y - 70f);
+            }
+            else
+            {
+                panel.pivot = new Vector2(0f, 0f);
+                pozL = lok + new Vector2(24f, 24f);
+                if (pozL.x + rozmiarL.x > obszar.xMax - 8f)
+                    pozL.x = lok.x - 24f - rozmiarL.x;
+                pozL.x = Mathf.Clamp(pozL.x, obszar.xMin + 8f, obszar.xMax - rozmiarL.x - 8f);
+                pozL.y = Mathf.Clamp(pozL.y, obszar.yMin + 8f, obszar.yMax - rozmiarL.y - 70f);
+            }
+            panel.localPosition = new Vector3(pozL.x, pozL.y, -4f);
+            panel.localRotation = Quaternion.identity;
+            return;
+        }
+
         float skala = panel.lossyScale.x;
         Vector2 rozmiar = panel.rect.size * skala;
         Vector2 poz;

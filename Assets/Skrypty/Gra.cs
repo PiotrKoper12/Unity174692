@@ -223,6 +223,13 @@ public class Gra : MonoBehaviour
     // kupno z miejsca w sklepie: bohater idzie na wolne miejsce na ławce
     public bool Kup(int miejsce)
     {
+        Jednostka kupiona;
+        return Kup(miejsce, out kupiona);
+    }
+
+    public bool Kup(int miejsce, out Jednostka kupiona)
+    {
+        kupiona = null;
         if (miejsce < 0 || miejsce >= Sklep.Length || Sklep[miejsce] == null)
             return false;
         GameObject prefab = Sklep[miejsce];
@@ -242,6 +249,8 @@ public class Gra : MonoBehaviour
             j.PostawNa(lawka);
         Sklep[miejsce] = null;
         SprawdzLaczenia();
+        if (j != null && j.gameObject.activeInHierarchy)
+            kupiona = j;
         Zmienione();
         return true;
     }

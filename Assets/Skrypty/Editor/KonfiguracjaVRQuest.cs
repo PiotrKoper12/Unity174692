@@ -205,6 +205,13 @@ public static class KonfiguracjaVRQuest
         if (android)
         {
             zmieniono |= WlaczFeature<MetaQuestFeature>(ustawienia);
+            MetaQuestFeature questFeature = ustawienia.GetFeature<MetaQuestFeature>();
+            if (questFeature != null && !questFeature.enableSystemKeyboard)
+            {
+                questFeature.enableSystemKeyboard = true;
+                EditorUtility.SetDirty(questFeature);
+                zmieniono = true;
+            }
             if (ustawienia.latencyOptimization != OpenXRSettings.LatencyOptimization.PrioritizeInputPolling)
             {
                 ustawienia.latencyOptimization = OpenXRSettings.LatencyOptimization.PrioritizeInputPolling;

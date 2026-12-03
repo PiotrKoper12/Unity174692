@@ -67,7 +67,7 @@ public class MenuGlowne : MonoBehaviour
         komunikat = Napis(c.transform, "Komunikat", "", 28, new Color(0.95f, 0.9f, 0.8f), new Vector2(560, -500), new Vector2(900, 60), FontStyle.Bold);
 
         // Menu w VR wisi przed graczem w centrum widzenia i płynnie podąża za wzrokiem w osi poziomej
-        WskaznikVR.DostosujCanvasDoVR(c.GetComponent<Canvas>(), 2.4f, 0.0016f, 0f, 6f);
+        WskaznikVR.DostosujCanvasDoVR(c.GetComponent<Canvas>(), 2.95f, 0.0020f, 0f, 6f);
     }
 
     void UstawTlo(bool wOpcjach)
@@ -132,11 +132,13 @@ public class MenuGlowne : MonoBehaviour
         im.GetComponent<LayoutElement>().preferredHeight = 76;
         im.sprite = PanelOpisuUI.Zaokraglony;
         im.type = Image.Type.Sliced;
-        im.color = Przycisk;
+        im.color = Color.white;
         Button b = im.GetComponent<Button>();
         ColorBlock cb = b.colors;
-        cb.highlightedColor = new Color(1.25f, 1.2f, 1.15f);
-        cb.pressedColor = new Color(0.8f, 0.8f, 0.8f);
+        cb.normalColor = Przycisk;
+        cb.highlightedColor = new Color(0.72f, 0.48f, 0.32f);
+        cb.pressedColor = new Color(0.32f, 0.2f, 0.14f);
+        cb.selectedColor = cb.highlightedColor;
         b.colors = cb;
         b.onClick.AddListener(klik);
         Text t = Napis(im.transform, "Napis", tekst, 34, Color.white, Vector2.zero, Vector2.zero, FontStyle.Bold);

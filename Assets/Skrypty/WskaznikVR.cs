@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Oculus.Interaction.Input;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -23,7 +24,7 @@ using UnityEngine.XR;
 //   * Trigger (spust) / Grip (chwyt): klikanie kart w sklepie, suwaków, przycisków, łapanie bohaterów i przedmiotów
 //   * Przycisk A (prawy kontroler): Start walki (jak Spacja) lub Nowa runda po walce (jak R)
 //   * Przycisk B (prawy kontroler): Odśwież sklep (jak przycisk Odśwież)
-//   * Przycisk X (lewy kontroler): Kup PD
+//   * Przycisk X (lewy kontroler): Powrót do Menu głównego
 //   * Przycisk Y (lewy kontroler): Pokaż/ukryj panel Debug (jak F1)
 //   * Gałki analogowe (Thumbstick): przesuwanie / obracanie widoku wokół stołu z planszą
 [DefaultExecutionOrder(-50)]
@@ -105,12 +106,24 @@ public class WskaznikVR : MonoBehaviour
         return k.ScreenPointToRay(m);
     }
 
-    // Sprawdza czy wskaźnik VR znajduje się wewnątrz danego RectTransforma
+    // Sprawdza czy wskaźnik VR znajduje się wewnątrz danego RectTransforma (bezpośrednio w 3D dla Canvasów WorldSpace)
     public static bool ZawieraPunkt(RectTransform rt, Vector2 punktEkranowy)
     {
         if (rt == null || !rt.gameObject.activeInHierarchy)
             return false;
         Canvas c = rt.GetComponentInParent<Canvas>();
+        if (c != null && c.renderMode == RenderMode.WorldSpace && Instancja != null && Instancja.uzywaLasera)
+        {
+            Plane pl = new Plane(rt.forward, rt.position);
+            float odl;
+            if (pl.Raycast(Instancja.promienLasera, out odl) && odl > 0.05f && odl < 25f)
+            {
+                Vector3 p = Instancja.promienLasera.GetPoint(odl);
+                Vector3 lok = rt.InverseTransformPoint(p);
+                return rt.rect.Contains(new Vector2(lok.x, lok.y));
+            }
+            return false;
+        }
         Camera kam = (c != null && c.renderMode != RenderMode.ScreenSpaceOverlay) ? (c.worldCamera != null ? c.worldCamera : Camera.main) : null;
         return RectTransformUtility.RectangleContainsScreenPoint(rt, punktEkranowy, kam);
     }
@@ -252,10 +265,20 @@ public class WskaznikVR : MonoBehaviour
     float edytorYaw, edytorPitch;
     bool edytorKatyZainicjalizowane;
 
+    GameObject najechanyObiektUI;
     GameObject wcisnietyObiektUI;
     GameObject przeciaganyObiektUI;
+    Slider przeciaganySuwak;
+    TouchScreenKeyboard klawiaturaVR;
+    InputField aktywnePoleTekstowe;
+    TMP_InputField aktywnePoleTMP;
+    Canvas trafionyCanvas;
+    Vector3 punktNaCanvasie;
+    bool maPunktNaCanvasie;
+    readonly List<Graphic> trafioneGrafiki3D = new List<Graphic>();
+    readonly List<Graphic> buforGrafik = new List<Graphic>();
+    readonly List<CanvasGroup> buforGrup = new List<CanvasGroup>();
     readonly List<RaycastResult> wynikiUI = new List<RaycastResult>();
-    readonly List<RaycastResult> wynikiCanvas = new List<RaycastResult>();
 
     void Awake()
     {
@@ -271,11 +294,63 @@ public class WskaznikVR : MonoBehaviour
     void OnDisable()
     {
         ZatrzymajWibracje();
+        ZamknijKlawiatureVR();
+        WyczyscStanUI();
+    }
+
+    void OnApplicationFocus(bool maFocus)
+    {
+        if (!maFocus)
+        {
+            ZatrzymajWibracje();
+            ResetujStanWejscia();
+        }
+    }
+
+    void OnApplicationPause(bool pauza)
+    {
+        if (pauza)
+        {
+            ZatrzymajWibracje();
+            ResetujStanWejscia();
+        }
+    }
+
+    void ResetujStanWejscia()
+    {
+        poprzTrigger = false;
+        poprzTriggerKontroler = false;
+        poprzA = poprzB = poprzX = poprzY = false;
+        poprzStickKlik = false;
+        WyczyscStanUI();
+    }
+
+    void WyczyscStanUI()
+    {
+        if (najechanyObiektUI != null && EventSystem.current != null)
+            ExecuteEvents.Execute(najechanyObiektUI, new PointerEventData(EventSystem.current), ExecuteEvents.pointerExitHandler);
+        najechanyObiektUI = null;
+        wcisnietyObiektUI = null;
+        przeciaganyObiektUI = null;
+        przeciaganySuwak = null;
+        trafionyCanvas = null;
+        maPunktNaCanvasie = false;
+        trafioneGrafiki3D.Clear();
+    }
+
+    void ZamknijKlawiatureVR()
+    {
+        if (klawiaturaVR != null && klawiaturaVR.active)
+            klawiaturaVR.active = false;
+        klawiaturaVR = null;
+        aktywnePoleTekstowe = null;
+        aktywnePoleTMP = null;
     }
 
     void OnDestroy()
     {
         ZatrzymajWibracje();
+        ZamknijKlawiatureVR();
         UnityEngine.SceneManagement.SceneManager.sceneLoaded -= PoZaladowaniuSceny;
     }
 
@@ -292,10 +367,10 @@ public class WskaznikVR : MonoBehaviour
     void SkonfigurujScene()
     {
         ZatrzymajWibracje();
+        ZamknijKlawiatureVR();
+        WyczyscStanUI();
         sledzoneCanvasy.RemoveAll(s => s.canvas == null || s.rt == null);
         edytorKatyZainicjalizowane = false;
-        wcisnietyObiektUI = null;
-        przeciaganyObiektUI = null;
 
         kameraGlowna = Camera.main;
         if (kameraGlowna == null)
@@ -347,12 +422,17 @@ public class WskaznikVR : MonoBehaviour
             GameObject rigObj = new GameObject("OVRCameraRig");
             rigObj.SetActive(false);
             rigRoot = rigObj.transform;
-            rigRoot.position = startPoz - Vector3.up * 0.35f;
+            rigRoot.position = startPoz - Vector3.up * 0.25f;
             rigRoot.rotation = obrotStolu;
 
             GameObject trackingSpaceObj = new GameObject("TrackingSpace");
             cameraOffset = trackingSpaceObj.transform;
             cameraOffset.SetParent(rigRoot, false);
+
+            // Usuwamy skybox w VR i ustawiamy jednolite ciemne tło
+            RenderSettings.skybox = null;
+            kam.clearFlags = CameraClearFlags.SolidColor;
+            kam.backgroundColor = new Color(0.06f, 0.06f, 0.08f, 1f);
 
             // Przenosimy istniejącą kamerę sceny jako CenterEyeAnchor (zachowując URP post-processing i AudioListener)
             kam.gameObject.name = "CenterEyeAnchor";
@@ -360,10 +440,11 @@ public class WskaznikVR : MonoBehaviour
             kam.transform.SetParent(cameraOffset, false);
             kam.transform.localPosition = Vector3.zero;
             kam.transform.localRotation = Quaternion.identity;
+            kam.transform.localScale = Vector3.one;
             kam.nearClipPlane = 0.05f;
 
             ovrManager = rigObj.AddComponent<OVRManager>();
-            ovrManager.trackingOriginType = OVRManager.TrackingOrigin.FloorLevel;
+            ovrManager.trackingOriginType = OVRManager.TrackingOrigin.EyeLevel;
             ovrManager.usePositionTracking = true;
             ovrManager.useRotationTracking = true;
             ovrManager.LateControllerUpdate = true;
@@ -380,11 +461,22 @@ public class WskaznikVR : MonoBehaviour
             prawyKontroler = ovrCameraRig.rightControllerAnchor != null ? ovrCameraRig.rightControllerAnchor : ovrCameraRig.rightHandAnchor;
             lewyKontroler = ovrCameraRig.leftControllerAnchor != null ? ovrCameraRig.leftControllerAnchor : ovrCameraRig.leftHandAnchor;
 
-            // Domyślne pozycje na wypadek testów w edytorze bez podłączonych kontrolerów XR
-            if (prawyKontroler != null)
-                prawyKontroler.localPosition = new Vector3(0.22f, -0.2f, 0.35f);
-            if (lewyKontroler != null)
-                lewyKontroler.localPosition = new Vector3(-0.22f, -0.2f, 0.35f);
+            // ControllerAnchor musi pozostać w (0,0,0) względem HandAnchor, inaczej modele kontrolerów w Quest są przesunięte!
+            if (ovrCameraRig.rightControllerAnchor != null)
+            {
+                ovrCameraRig.rightControllerAnchor.localPosition = Vector3.zero;
+                ovrCameraRig.rightControllerAnchor.localRotation = Quaternion.identity;
+            }
+            if (ovrCameraRig.leftControllerAnchor != null)
+            {
+                ovrCameraRig.leftControllerAnchor.localPosition = Vector3.zero;
+                ovrCameraRig.leftControllerAnchor.localRotation = Quaternion.identity;
+            }
+            // Domyślne pozycje startowe wyłącznie na HandAnchor (nadpisywane co klatkę przez Quest / OpenXR)
+            if (ovrCameraRig.rightHandAnchor != null)
+                ovrCameraRig.rightHandAnchor.localPosition = new Vector3(0.22f, -0.2f, 0.35f);
+            if (ovrCameraRig.leftHandAnchor != null)
+                ovrCameraRig.leftHandAnchor.localPosition = new Vector3(-0.22f, -0.2f, 0.35f);
 
             // 2. Podpinamy modele 3D kontrolerów Meta Quest (OVRControllerPrefab z OVRControllerHelper)
             PodlaczModeleKontrolerowOVR();
@@ -432,7 +524,10 @@ public class WskaznikVR : MonoBehaviour
             inst.transform.localRotation = Quaternion.identity;
             OVRControllerHelper helper = inst.GetComponent<OVRControllerHelper>();
             if (helper != null)
+            {
                 helper.m_controller = typKontrolera;
+                helper.m_showState = OVRInput.InputDeviceShowState.Always;
+            }
         }
 
         // Prosty model zapasowy widoczny wyłącznie w edytorze bez aktywnego kontrolera OVR
@@ -464,6 +559,18 @@ public class WskaznikVR : MonoBehaviour
         {
             cameraRigRef = istniejacy.GetComponent<OVRCameraRigRef>();
             trackingTransformer = istniejacy.GetComponent<TrackingToWorldTransformerOVR>();
+            Transform prawyT = istniejacy.Find("ISDK_Controller_Right");
+            Transform lewyT = istniejacy.Find("ISDK_Controller_Left");
+            if (prawyT != null)
+            {
+                zrodloPrawyISDK = prawyT.GetComponent<FromOVRControllerDataSource>();
+                kontrolerPrawyISDK = prawyT.GetComponent<Controller>();
+            }
+            if (lewyT != null)
+            {
+                zrodloLewyISDK = lewyT.GetComponent<FromOVRControllerDataSource>();
+                kontrolerLewyISDK = lewyT.GetComponent<Controller>();
+            }
             return;
         }
 
@@ -564,6 +671,7 @@ public class WskaznikVR : MonoBehaviour
             AktualizujSledzaceCanvasy(true);
 
         AktualizujWibracje();
+        AktualizujKlawiatureVR();
         AktualizujSledzenieXR();
         OdczytajPrzyciskiKontrolerow();
         AktualizujPromienLasera();
@@ -688,9 +796,9 @@ public class WskaznikVR : MonoBehaviour
             if (c.renderMode != RenderMode.ScreenSpaceOverlay)
                 continue;
             if (c.name == "HUD")
-                DostosujCanvasDoVR(c, 2.1f, 0.00135f, -0.05f, 6f);
+                DostosujCanvasDoVR(c, 2.75f, 0.00175f, -0.05f, 6f);
             else if (c.name == "Menu")
-                DostosujCanvasDoVR(c, 2.4f, 0.0016f, 0f, 6f);
+                DostosujCanvasDoVR(c, 2.95f, 0.0020f, 0f, 6f);
         }
     }
 
@@ -706,10 +814,22 @@ public class WskaznikVR : MonoBehaviour
         if (lewyModelZapasowy != null)
             lewyModelZapasowy.SetActive(!(maPrefabKontroleraOVR && maLewyOVR));
 
+        Transform prawaKotwica = (ovrCameraRig != null && ovrCameraRig.rightHandAnchor != null) ? ovrCameraRig.rightHandAnchor : prawyKontroler;
+        Transform lewaKotwica = (ovrCameraRig != null && ovrCameraRig.leftHandAnchor != null) ? ovrCameraRig.leftHandAnchor : lewyKontroler;
+
+        UnityEngine.XR.InputDevice prawa = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        UnityEngine.XR.InputDevice lewa = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+
         // Gdy OVRCameraRig + OVRManager są zainicjalizowane (Quest / Meta XR Simulator z MetaXRFeature),
-        // śledzenie głowy i dłoni jest już w pełni aktualizowane przez Meta XR Core SDK!
+        // głowa jest śledzona przez Meta XR Core SDK; dla pojedynczego kontrolera bez OVR wspieramy fallback OpenXR.
         if (ovrAktywny)
+        {
+            if (!maPrawyOVR)
+                AktualizujKontrolerXR(prawa, prawaKotwica);
+            if (!maLewyOVR)
+                AktualizujKontrolerXR(lewa, lewaKotwica);
             return;
+        }
 
         // Zapasowe śledzenie przez ogólny podsystem Unity XR (gdy brak MetaXRFeature lub test bez gogli)
         UnityEngine.XR.InputDevice glowa = InputDevices.GetDeviceAtXRNode(XRNode.CenterEye);
@@ -749,24 +869,21 @@ public class WskaznikVR : MonoBehaviour
             }
         }
 
-        UnityEngine.XR.InputDevice prawa = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-        bool maPrawyXR = AktualizujKontrolerXR(prawa, prawyKontroler);
-
-        UnityEngine.XR.InputDevice lewa = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-        AktualizujKontrolerXR(lewa, lewyKontroler);
+        bool maPrawyXR = AktualizujKontrolerXR(prawa, prawaKotwica);
+        AktualizujKontrolerXR(lewa, lewaKotwica);
 
         // Gdy NIE ma śledzonego kontrolera XR (test w oknie Game bez symulatora/gogli), celujemy wirtualnym kontrolerem za myszką
-        if (!maPrawyXR && prawyKontroler != null && kameraGlowna != null && Mouse.current != null)
+        if (!maPrawyXR && prawaKotwica != null && kameraGlowna != null && Mouse.current != null)
         {
-            prawyKontroler.position = kameraGlowna.transform.TransformPoint(new Vector3(0.22f, -0.2f, 0.35f));
+            prawaKotwica.position = kameraGlowna.transform.TransformPoint(new Vector3(0.22f, -0.2f, 0.35f));
             Vector2 mPoz = Mouse.current.position.ReadValue();
             if (mPoz.x >= 0f && mPoz.y >= 0f && mPoz.x <= Screen.width && mPoz.y <= Screen.height)
             {
                 Ray r = kameraGlowna.ScreenPointToRay(mPoz);
                 Vector3 cel = r.GetPoint(6f);
-                Vector3 kier = cel - prawyKontroler.position;
+                Vector3 kier = cel - prawaKotwica.position;
                 if (kier.sqrMagnitude > 0.001f)
-                    prawyKontroler.rotation = Quaternion.LookRotation(kier.normalized, Vector3.up);
+                    prawaKotwica.rotation = Quaternion.LookRotation(kier.normalized, Vector3.up);
             }
         }
     }
@@ -806,11 +923,22 @@ public class WskaznikVR : MonoBehaviour
         bool pTrig = CzyWcisnietySpustOVR(true) || CzyWcisnietySpust(prawa, prawaIS);
         bool lTrig = CzyWcisnietySpustOVR(false) || CzyWcisnietySpust(lewa, lewaIS);
 
-        // Automatyczne przełączanie aktywnej dłoni po naciśnięciu spustu na drugim kontrolerze
+        bool maPrawy = (OVRManager.OVRManagerinitialized && OVRInput.IsControllerConnected(OVRInput.Controller.RTouch))
+            || (kontrolerPrawyISDK != null && kontrolerPrawyISDK.IsConnected)
+            || prawa.isValid;
+        bool maLewy = (OVRManager.OVRManagerinitialized && OVRInput.IsControllerConnected(OVRInput.Controller.LTouch))
+            || (kontrolerLewyISDK != null && kontrolerLewyISDK.IsConnected)
+            || lewa.isValid;
+
+        // Automatyczne przełączanie aktywnej dłoni po naciśnięciu spustu lub gdy obecny kontroler zasnął / jest rozłączony
         if (lTrig && !pTrig)
             aktywnaLewaReka = true;
         else if (pTrig && !lTrig)
             aktywnaLewaReka = false;
+        else if (aktywnaLewaReka && !maLewy && maPrawy)
+            aktywnaLewaReka = false;
+        else if (!aktywnaLewaReka && !maPrawy && maLewy)
+            aktywnaLewaReka = true;
 
         bool triggerKontroler = pTrig || lTrig;
         klikKontroler = triggerKontroler && !poprzTriggerKontroler;
@@ -824,14 +952,14 @@ public class WskaznikVR : MonoBehaviour
         puszczonyVR = !obecnyTrigger && poprzTrigger;
         poprzTrigger = obecnyTrigger;
 
-        // Przyciski A / B (prawy kontroler) oraz X / Y (lewy kontroler): Meta OVRInput + ISDK + fallback XR
-        bool a = CzyPrzyciskOVR(OVRInput.Button.One, kontrolerPrawyISDK, ControllerButtonUsage.PrimaryButton)
+        // Przyciski A / B (prawy kontroler) oraz X / Y (lewy kontroler): jawne maski RTouch/LTouch działają nawet z 1 kontrolerem
+        bool a = CzyPrzyciskOVR(OVRInput.RawButton.A, OVRInput.Controller.RTouch, kontrolerPrawyISDK, ControllerButtonUsage.PrimaryButton)
             || CzyPrzycisk(prawa, prawaIS, UnityEngine.XR.CommonUsages.primaryButton, "primaryButton");
-        bool b = CzyPrzyciskOVR(OVRInput.Button.Two, kontrolerPrawyISDK, ControllerButtonUsage.SecondaryButton)
+        bool b = CzyPrzyciskOVR(OVRInput.RawButton.B, OVRInput.Controller.RTouch, kontrolerPrawyISDK, ControllerButtonUsage.SecondaryButton)
             || CzyPrzycisk(prawa, prawaIS, UnityEngine.XR.CommonUsages.secondaryButton, "secondaryButton");
-        bool x = CzyPrzyciskOVR(OVRInput.Button.Three, kontrolerLewyISDK, ControllerButtonUsage.PrimaryButton)
+        bool x = CzyPrzyciskOVR(OVRInput.RawButton.X, OVRInput.Controller.LTouch, kontrolerLewyISDK, ControllerButtonUsage.PrimaryButton)
             || CzyPrzycisk(lewa, lewaIS, UnityEngine.XR.CommonUsages.primaryButton, "primaryButton");
-        bool y = CzyPrzyciskOVR(OVRInput.Button.Four, kontrolerLewyISDK, ControllerButtonUsage.SecondaryButton)
+        bool y = CzyPrzyciskOVR(OVRInput.RawButton.Y, OVRInput.Controller.LTouch, kontrolerLewyISDK, ControllerButtonUsage.SecondaryButton)
             || CzyPrzycisk(lewa, lewaIS, UnityEngine.XR.CommonUsages.secondaryButton, "secondaryButton");
 
         przyciskA = a && !poprzA;
@@ -844,8 +972,8 @@ public class WskaznikVR : MonoBehaviour
         poprzY = y;
 
         // Wciśnięcie gałki (Thumbstick Press) centruje HUD/Menu natychmiast przed wzrokiem
-        bool stickKlik = CzyPrzyciskOVR(OVRInput.Button.PrimaryThumbstick, kontrolerLewyISDK, ControllerButtonUsage.Primary2DAxisClick)
-            || CzyPrzyciskOVR(OVRInput.Button.SecondaryThumbstick, kontrolerPrawyISDK, ControllerButtonUsage.Primary2DAxisClick)
+        bool stickKlik = CzyPrzyciskOVR(OVRInput.RawButton.LThumbstick, OVRInput.Controller.LTouch, kontrolerLewyISDK, ControllerButtonUsage.Primary2DAxisClick)
+            || CzyPrzyciskOVR(OVRInput.RawButton.RThumbstick, OVRInput.Controller.RTouch, kontrolerPrawyISDK, ControllerButtonUsage.Primary2DAxisClick)
             || CzyPrzycisk(prawa, prawaIS, UnityEngine.XR.CommonUsages.primary2DAxisClick, "thumbstickClicked")
             || CzyPrzycisk(lewa, lewaIS, UnityEngine.XR.CommonUsages.primary2DAxisClick, "thumbstickClicked");
         if (stickKlik && !poprzStickKlik)
@@ -891,24 +1019,25 @@ public class WskaznikVR : MonoBehaviour
         if (!OVRManager.OVRManagerinitialized)
             return false;
 
+        // Jawne użycie RawButton/RawAxis1D z maską RTouch/LTouch — działa poprawnie także wtedy, gdy aktywny jest tylko jeden kontroler!
         if (prawaReka)
         {
-            return OVRInput.Get(OVRInput.Button.SecondaryIndexTrigger)
-                || OVRInput.Get(OVRInput.Axis1D.SecondaryIndexTrigger) > 0.55f
-                || OVRInput.Get(OVRInput.Button.SecondaryHandTrigger)
-                || OVRInput.Get(OVRInput.Axis1D.SecondaryHandTrigger) > 0.65f;
+            return OVRInput.Get(OVRInput.RawButton.RIndexTrigger, OVRInput.Controller.RTouch)
+                || OVRInput.Get(OVRInput.RawAxis1D.RIndexTrigger, OVRInput.Controller.RTouch) > 0.55f
+                || OVRInput.Get(OVRInput.RawButton.RHandTrigger, OVRInput.Controller.RTouch)
+                || OVRInput.Get(OVRInput.RawAxis1D.RHandTrigger, OVRInput.Controller.RTouch) > 0.65f;
         }
-        return OVRInput.Get(OVRInput.Button.PrimaryIndexTrigger)
-            || OVRInput.Get(OVRInput.Axis1D.PrimaryIndexTrigger) > 0.55f
-            || OVRInput.Get(OVRInput.Button.PrimaryHandTrigger)
-            || OVRInput.Get(OVRInput.Axis1D.PrimaryHandTrigger) > 0.65f;
+        return OVRInput.Get(OVRInput.RawButton.LIndexTrigger, OVRInput.Controller.LTouch)
+            || OVRInput.Get(OVRInput.RawAxis1D.LIndexTrigger, OVRInput.Controller.LTouch) > 0.55f
+            || OVRInput.Get(OVRInput.RawButton.LHandTrigger, OVRInput.Controller.LTouch)
+            || OVRInput.Get(OVRInput.RawAxis1D.LHandTrigger, OVRInput.Controller.LTouch) > 0.65f;
     }
 
-    static bool CzyPrzyciskOVR(OVRInput.Button ovrPrzycisk, Controller isdk, ControllerButtonUsage isdkUsage)
+    static bool CzyPrzyciskOVR(OVRInput.RawButton ovrPrzycisk, OVRInput.Controller kontroler, Controller isdk, ControllerButtonUsage isdkUsage)
     {
         if (isdk != null && isdk.IsConnected && isdk.IsButtonUsageAnyActive(isdkUsage))
             return true;
-        return OVRManager.OVRManagerinitialized && OVRInput.Get(ovrPrzycisk);
+        return OVRManager.OVRManagerinitialized && OVRInput.Get(ovrPrzycisk, kontroler);
     }
 
     Vector2 OdczytajGalkeOVR(bool prawaReka, UnityEngine.XR.InputDevice urzadzenie, XRController isDev)
@@ -923,7 +1052,9 @@ public class WskaznikVR : MonoBehaviour
 
         if (OVRManager.OVRManagerinitialized)
         {
-            Vector2 ovrV = OVRInput.Get(prawaReka ? OVRInput.Axis2D.SecondaryThumbstick : OVRInput.Axis2D.PrimaryThumbstick);
+            Vector2 ovrV = prawaReka
+                ? OVRInput.Get(OVRInput.RawAxis2D.RThumbstick, OVRInput.Controller.RTouch)
+                : OVRInput.Get(OVRInput.RawAxis2D.LThumbstick, OVRInput.Controller.LTouch);
             if (ovrV.sqrMagnitude > 0.0001f)
                 return ovrV;
         }
@@ -1019,72 +1150,80 @@ public class WskaznikVR : MonoBehaviour
         bool trafiono = false;
         nadUI = false;
 
-        // 1. Sprawdzamy przecięcie z tablicami Canvas WorldSpace (Menu, HUD)
-        // Zatrzymujemy promień tylko gdy trafia w aktywny element UI (przycisk, karta, panel, suwak);
-        // przez pusty środek HUD-u promień przechodzi swobodnie na planszę 3D.
+        // 1. Sprawdzamy przecięcie z tablicami Canvas WorldSpace (Menu, HUD) BEZPOŚREDNIO w 3D!
+        // Nie polegamy na WorldToScreenPoint + GraphicRaycaster (które w stereo na Quest 3 obcinają przyciski po bokach).
         float odlTlaCanvasu = dlugosc;
         Vector3 punktTlaCanvasu = Vector3.zero;
         Vector2 ekranTlaCanvasu = new Vector2(-1000f, -1000f);
         bool trafionoTloCanvasu = false;
         bool trafionoAktywneUI = false;
         Vector2 ekranAktywnegoUI = new Vector2(-1000f, -1000f);
+        int najlepszySortingOrder = int.MinValue;
+
+        trafioneGrafiki3D.Clear();
+        trafionyCanvas = null;
+        maPunktNaCanvasie = false;
 
         foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsInactive.Exclude))
         {
-            if (c.renderMode != RenderMode.WorldSpace)
+            if (c.renderMode != RenderMode.WorldSpace || !c.isActiveAndEnabled)
                 continue;
             RectTransform rt = c.GetComponent<RectTransform>();
+            if (rt == null)
+                continue;
+            // Akceptujemy trafienia od frontu Canvasu (kierunek promienia zgodny z rt.forward)
+            if (Vector3.Dot(promienLasera.direction, rt.forward) <= 0.01f)
+                continue;
+
             Plane pl = new Plane(rt.forward, rt.position);
             float odl;
-            if (!pl.Raycast(promienLasera, out odl) || odl <= 0.05f || odl >= dlugosc)
+            if (!pl.Raycast(promienLasera, out odl) || odl <= 0.05f || odl > dlugosc + 0.01f)
                 continue;
 
             Vector3 p = promienLasera.GetPoint(odl);
-            Vector3 lok = rt.InverseTransformPoint(p);
-            if (!rt.rect.Contains(new Vector2(lok.x, lok.y)))
-                continue;
-
             Vector2 pEkran2D = new Vector2(-1000f, -1000f);
-            bool wKadrze = false;
             if (kameraGlowna != null)
             {
                 Vector3 pe = kameraGlowna.WorldToScreenPoint(p);
                 if (pe.z > 0f)
-                {
                     pEkran2D = new Vector2(pe.x, pe.y);
-                    wKadrze = true;
-                }
             }
 
-            // Sprawdzamy czy w tym punkcie na Canvasie jest konkretny klikalny / interaktywny element UI
-            bool maElementUI = false;
-            if (wKadrze && EventSystem.current != null)
-            {
-                GraphicRaycaster gr = c.GetComponent<GraphicRaycaster>();
-                if (gr != null && gr.isActiveAndEnabled)
-                {
-                    wynikiCanvas.Clear();
-                    PointerEventData dane = new PointerEventData(EventSystem.current) { position = pEkran2D };
-                    gr.Raycast(dane, wynikiCanvas);
-                    maElementUI = wynikiCanvas.Count > 0;
-                }
-            }
+            // Bezpośrednie sprawdzenie klikalnych grafik w 3D na tym Canvasie (niezależne od FOV/stereo)
+            ZbierzTrafieniaUI3D(c, p, buforGrafik);
+            bool maElementUI = buforGrafik.Count > 0;
 
             if (maElementUI)
             {
-                dlugosc = odl;
-                koniec = p;
-                trafiono = true;
-                trafionoAktywneUI = true;
-                nadUI = true;
-                ekranAktywnegoUI = pEkran2D;
+                bool lepszy = !trafionoAktywneUI
+                    || odl < dlugosc - 0.01f
+                    || (Mathf.Abs(odl - dlugosc) <= 0.01f && c.sortingOrder >= najlepszySortingOrder);
+                if (lepszy)
+                {
+                    dlugosc = odl;
+                    koniec = p;
+                    trafiono = true;
+                    trafionoAktywneUI = true;
+                    nadUI = true;
+                    ekranAktywnegoUI = pEkran2D;
+                    najlepszySortingOrder = c.sortingOrder;
+                    trafionyCanvas = c;
+                    punktNaCanvasie = p;
+                    maPunktNaCanvasie = true;
+                    trafioneGrafiki3D.Clear();
+                    trafioneGrafiki3D.AddRange(buforGrafik);
+                }
             }
-            else if (odl < odlTlaCanvasu)
+            else
             {
-                odlTlaCanvasu = odl;
-                punktTlaCanvasu = p;
-                ekranTlaCanvasu = pEkran2D;
-                trafionoTloCanvasu = wKadrze;
+                Vector3 lok = rt.InverseTransformPoint(p);
+                if (rt.rect.Contains(new Vector2(lok.x, lok.y)) && odl < odlTlaCanvasu)
+                {
+                    odlTlaCanvasu = odl;
+                    punktTlaCanvasu = p;
+                    ekranTlaCanvasu = pEkran2D;
+                    trafionoTloCanvasu = true;
+                }
             }
         }
 
@@ -1138,7 +1277,9 @@ public class WskaznikVR : MonoBehaviour
             liniaLasera.enabled = true;
             liniaLasera.SetPosition(0, promienLasera.origin);
             liniaLasera.SetPosition(1, koniec);
-            Color kolor = trzymanyVR ? new Color(1f, 0.85f, 0.2f, 0.95f) : new Color(0.2f, 0.85f, 1f, 0.85f);
+            Color kolor = trzymanyVR
+                ? new Color(1f, 0.85f, 0.2f, 0.95f)
+                : (nadUI ? new Color(0.35f, 1f, 0.55f, 0.95f) : new Color(0.2f, 0.85f, 1f, 0.85f));
             liniaLasera.sharedMaterial.SetColor("_BaseColor", kolor);
             liniaLasera.sharedMaterial.color = kolor;
         }
@@ -1149,12 +1290,132 @@ public class WskaznikVR : MonoBehaviour
         }
     }
 
+    void ZbierzTrafieniaUI3D(Canvas c, Vector3 punktSwiata, List<Graphic> wynik)
+    {
+        wynik.Clear();
+        IList<Graphic> grafiki = GraphicRegistry.GetRaycastableGraphicsForCanvas(c);
+        if (grafiki == null || grafiki.Count == 0)
+            return;
+
+        for (int i = 0; i < grafiki.Count; i++)
+        {
+            Graphic g = grafiki[i];
+            if (g == null || !g.isActiveAndEnabled || !g.raycastTarget || g.depth == -1)
+                continue;
+            if (g.canvasRenderer != null && g.canvasRenderer.cull)
+                continue;
+            if (!CzyBlokujeRaycastyWGrupach(g.transform))
+                continue;
+            if (!CzyPunktWRectTransform3D(g.rectTransform, punktSwiata, g.raycastPadding))
+                continue;
+            if (!CzyWewnatrzMasek3D(g.transform, punktSwiata))
+                continue;
+            wynik.Add(g);
+        }
+
+        if (wynik.Count > 1)
+            wynik.Sort((a, b) => b.depth.CompareTo(a.depth));
+    }
+
+    bool CzyBlokujeRaycastyWGrupach(Transform t)
+    {
+        Transform akt = t;
+        while (akt != null)
+        {
+            buforGrup.Clear();
+            akt.GetComponents(buforGrup);
+            bool ignorujRodzicow = false;
+            for (int i = 0; i < buforGrup.Count; i++)
+            {
+                CanvasGroup cg = buforGrup[i];
+                if (!cg.enabled)
+                    continue;
+                if (!cg.blocksRaycasts)
+                    return false;
+                if (cg.ignoreParentGroups)
+                    ignorujRodzicow = true;
+            }
+            if (ignorujRodzicow)
+                break;
+            akt = akt.parent;
+        }
+        return true;
+    }
+
+    static bool CzyPunktWRectTransform3D(RectTransform rt, Vector3 punktSwiata, Vector4 padding)
+    {
+        if (rt == null)
+            return false;
+        Vector3 lok = rt.InverseTransformPoint(punktSwiata);
+        Rect r = rt.rect;
+        return lok.x >= r.xMin + padding.x
+            && lok.x <= r.xMax - padding.z
+            && lok.y >= r.yMin + padding.y
+            && lok.y <= r.yMax - padding.w;
+    }
+
+    static bool CzyWewnatrzMasek3D(Transform t, Vector3 punktSwiata)
+    {
+        Transform p = t.parent;
+        while (p != null)
+        {
+            RectMask2D rm = p.GetComponent<RectMask2D>();
+            if (rm != null && rm.isActiveAndEnabled && !CzyPunktWRectTransform3D(rm.rectTransform, punktSwiata, rm.padding))
+                return false;
+            Mask m = p.GetComponent<Mask>();
+            if (m != null && m.isActiveAndEnabled && !CzyPunktWRectTransform3D(p as RectTransform, punktSwiata, Vector4.zero))
+                return false;
+            p = p.parent;
+        }
+        return true;
+    }
+
+    void AktualizujSuwakVR(Slider suwak, Vector3 punktSwiata)
+    {
+        if (suwak == null || !suwak.IsInteractable())
+            return;
+        RectTransform obszar = suwak.handleRect != null && suwak.handleRect.parent is RectTransform
+            ? (RectTransform)suwak.handleRect.parent
+            : (RectTransform)suwak.transform;
+        Vector3 lok = obszar.InverseTransformPoint(punktSwiata);
+        Rect r = obszar.rect;
+        if (r.width <= 0.001f)
+            return;
+        float t = Mathf.Clamp01((lok.x - r.xMin) / r.width);
+        suwak.normalizedValue = t;
+    }
+
     void ObsluzKlikniecieUI()
     {
         if (EventSystem.current == null)
             return;
 
-        // Dla fizycznych/symulowanych kontrolerów VR przekazujemy kliknięcie i przeciąganie suwaków do EventSystem
+        // Podświetlanie przycisku / elementu UI pod laserem VR (pointerEnter / pointerExit)
+        GameObject nowyNajechany = null;
+        for (int i = 0; i < trafioneGrafiki3D.Count; i++)
+        {
+            Graphic g = trafioneGrafiki3D[i];
+            if (g == null)
+                continue;
+            GameObject cel = ExecuteEvents.GetEventHandler<IPointerEnterHandler>(g.gameObject)
+                ?? ExecuteEvents.GetEventHandler<IPointerClickHandler>(g.gameObject);
+            if (cel != null)
+            {
+                nowyNajechany = cel;
+                break;
+            }
+        }
+        if (nowyNajechany != najechanyObiektUI)
+        {
+            PointerEventData daneHover = new PointerEventData(EventSystem.current) { position = pozycjaWirtualna };
+            if (najechanyObiektUI != null)
+                ExecuteEvents.Execute(najechanyObiektUI, daneHover, ExecuteEvents.pointerExitHandler);
+            if (nowyNajechany != null)
+                ExecuteEvents.Execute(nowyNajechany, daneHover, ExecuteEvents.pointerEnterHandler);
+            najechanyObiektUI = nowyNajechany;
+        }
+
+        // Dla fizycznych/symulowanych kontrolerów VR przekazujemy kliknięcie i przeciąganie suwaków bezpośrednio z trafień 3D
         // (myszka w edytorze jest już obsługiwana przez InputSystemUIInputModule, więc unikamy podwójnego kliknięcia)
         if (klikKontroler)
         {
@@ -1163,18 +1424,65 @@ public class WskaznikVR : MonoBehaviour
                 position = pozycjaWirtualna,
                 button = PointerEventData.InputButton.Left
             };
-            wynikiUI.Clear();
-            EventSystem.current.RaycastAll(dane, wynikiUI);
-            foreach (RaycastResult w in wynikiUI)
+
+            bool obsluzono = false;
+            GraphicRaycaster gr = trafionyCanvas != null ? trafionyCanvas.GetComponent<GraphicRaycaster>() : null;
+
+            for (int i = 0; i < trafioneGrafiki3D.Count; i++)
             {
-                if (w.gameObject == null)
+                Graphic g = trafioneGrafiki3D[i];
+                if (g == null)
                     continue;
+
+                RaycastResult w = new RaycastResult
+                {
+                    gameObject = g.gameObject,
+                    module = gr,
+                    screenPosition = pozycjaWirtualna,
+                    worldPosition = punktNaCanvasie,
+                    worldNormal = -g.transform.forward,
+                    depth = g.depth,
+                    sortingLayer = trafionyCanvas != null ? trafionyCanvas.sortingLayerID : 0,
+                    sortingOrder = trafionyCanvas != null ? trafionyCanvas.sortingOrder : 0
+                };
                 dane.pointerCurrentRaycast = w;
                 dane.pointerPressRaycast = w;
 
-                GameObject odbiorcaKlik = ExecuteEvents.GetEventHandler<IPointerClickHandler>(w.gameObject);
-                GameObject odbiorcaDrag = ExecuteEvents.GetEventHandler<IDragHandler>(w.gameObject);
-                GameObject odbiorcaDown = ExecuteEvents.GetEventHandler<IPointerDownHandler>(w.gameObject);
+                // Pola tekstowe (np. kod dołączenia w Multiplayer): otwieramy systemową klawiaturę gogli Meta Quest
+                InputField poleUI = g.GetComponentInParent<InputField>();
+                if (poleUI != null && poleUI.IsInteractable())
+                {
+                    OtworzKlawiatureVR(poleUI);
+                    wcisnietyObiektUI = poleUI.gameObject;
+                    UruchomWibracje(0.25f, 0.03f, 0.6f);
+                    obsluzono = true;
+                    break;
+                }
+                TMP_InputField poleTMP = g.GetComponentInParent<TMP_InputField>();
+                if (poleTMP != null && poleTMP.IsInteractable())
+                {
+                    OtworzKlawiatureVR(poleTMP);
+                    wcisnietyObiektUI = poleTMP.gameObject;
+                    UruchomWibracje(0.25f, 0.03f, 0.6f);
+                    obsluzono = true;
+                    break;
+                }
+
+                // Suwaki obsługujemy bezpośrednio w 3D (w stereo VR standardowy Slider.OnDrag gubi pozycję ekranową)
+                Slider suwak = g.GetComponentInParent<Slider>();
+                if (suwak != null && suwak.IsInteractable())
+                {
+                    przeciaganySuwak = suwak;
+                    wcisnietyObiektUI = suwak.gameObject;
+                    AktualizujSuwakVR(suwak, punktNaCanvasie);
+                    UruchomWibracje(0.25f, 0.03f, 0.6f);
+                    obsluzono = true;
+                    break;
+                }
+
+                GameObject odbiorcaKlik = ExecuteEvents.GetEventHandler<IPointerClickHandler>(g.gameObject);
+                GameObject odbiorcaDrag = ExecuteEvents.GetEventHandler<IDragHandler>(g.gameObject);
+                GameObject odbiorcaDown = ExecuteEvents.GetEventHandler<IPointerDownHandler>(g.gameObject);
                 GameObject cel = odbiorcaKlik != null ? odbiorcaKlik : (odbiorcaDrag != null ? odbiorcaDrag : odbiorcaDown);
                 if (cel == null)
                     continue;
@@ -1194,8 +1502,55 @@ public class WskaznikVR : MonoBehaviour
                 }
                 wcisnietyObiektUI = cel;
                 UruchomWibracje(0.3f, 0.04f, 0.6f);
+                obsluzono = true;
                 break;
             }
+
+            // Zapasowo dla ewentualnych Canvasów ScreenSpaceOverlay (np. testy w edytorze)
+            if (!obsluzono && !maPunktNaCanvasie)
+            {
+                wynikiUI.Clear();
+                EventSystem.current.RaycastAll(dane, wynikiUI);
+                foreach (RaycastResult w in wynikiUI)
+                {
+                    if (w.gameObject == null)
+                        continue;
+                    dane.pointerCurrentRaycast = w;
+                    dane.pointerPressRaycast = w;
+
+                    GameObject odbiorcaKlik = ExecuteEvents.GetEventHandler<IPointerClickHandler>(w.gameObject);
+                    GameObject odbiorcaDrag = ExecuteEvents.GetEventHandler<IDragHandler>(w.gameObject);
+                    GameObject odbiorcaDown = ExecuteEvents.GetEventHandler<IPointerDownHandler>(w.gameObject);
+                    GameObject cel = odbiorcaKlik != null ? odbiorcaKlik : (odbiorcaDrag != null ? odbiorcaDrag : odbiorcaDown);
+                    if (cel == null)
+                        continue;
+
+                    Selectable sel = cel.GetComponent<Selectable>();
+                    if (sel != null && !sel.IsInteractable())
+                        continue;
+
+                    ExecuteEvents.Execute(cel, dane, ExecuteEvents.pointerDownHandler);
+                    if (odbiorcaKlik != null)
+                        ExecuteEvents.Execute(odbiorcaKlik, dane, ExecuteEvents.pointerClickHandler);
+                    if (odbiorcaDrag != null)
+                    {
+                        ExecuteEvents.Execute(odbiorcaDrag, dane, ExecuteEvents.initializePotentialDrag);
+                        ExecuteEvents.Execute(odbiorcaDrag, dane, ExecuteEvents.beginDragHandler);
+                        przeciaganyObiektUI = odbiorcaDrag;
+                    }
+                    wcisnietyObiektUI = cel;
+                    UruchomWibracje(0.3f, 0.04f, 0.6f);
+                    break;
+                }
+            }
+        }
+        else if (trzymanyKontroler && przeciaganySuwak != null)
+        {
+            RectTransform rt = (RectTransform)przeciaganySuwak.transform;
+            Plane pl = new Plane(rt.forward, rt.position);
+            float odl;
+            if (pl.Raycast(promienLasera, out odl) && odl > 0.05f && odl < 25f)
+                AktualizujSuwakVR(przeciaganySuwak, promienLasera.GetPoint(odl));
         }
         else if (trzymanyKontroler && przeciaganyObiektUI != null)
         {
@@ -1209,6 +1564,7 @@ public class WskaznikVR : MonoBehaviour
         }
         else if (puszczonyKontroler)
         {
+            przeciaganySuwak = null;
             PointerEventData dane = new PointerEventData(EventSystem.current)
             {
                 position = pozycjaWirtualna,
@@ -1227,6 +1583,93 @@ public class WskaznikVR : MonoBehaviour
         }
     }
 
+    // Otwiera systemową klawiaturę gogli Meta Quest dla pola UnityEngine.UI.InputField (np. kod dołączenia Multiplayer)
+    public static void OtworzKlawiatureVR(InputField pole)
+    {
+        if (pole == null || !pole.IsInteractable())
+            return;
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(pole.gameObject);
+        pole.ActivateInputField();
+        if (Instancja == null)
+            return;
+        Instancja.aktywnePoleTekstowe = pole;
+        Instancja.aktywnePoleTMP = null;
+        if (pole.touchScreenKeyboard != null && pole.touchScreenKeyboard.active)
+        {
+            Instancja.klawiaturaVR = pole.touchScreenKeyboard;
+            return;
+        }
+        bool haslo = pole.contentType == InputField.ContentType.Password;
+        bool wielolin = pole.multiLine;
+        Instancja.klawiaturaVR = TouchScreenKeyboard.Open(pole.text ?? "", pole.keyboardType, false, wielolin, haslo, false, "", pole.characterLimit);
+    }
+
+    // Otwiera systemową klawiaturę gogli Meta Quest dla pola TMPro.TMP_InputField
+    public static void OtworzKlawiatureVR(TMP_InputField pole)
+    {
+        if (pole == null || !pole.IsInteractable())
+            return;
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(pole.gameObject);
+        pole.ActivateInputField();
+        if (Instancja == null)
+            return;
+        Instancja.aktywnePoleTMP = pole;
+        Instancja.aktywnePoleTekstowe = null;
+        bool haslo = pole.contentType == TMP_InputField.ContentType.Password;
+        bool wielolin = pole.multiLine;
+        Instancja.klawiaturaVR = TouchScreenKeyboard.Open(pole.text ?? "", pole.keyboardType, false, wielolin, haslo, false, "", pole.characterLimit);
+    }
+
+    void AktualizujKlawiatureVR()
+    {
+        if (klawiaturaVR == null)
+            return;
+
+        string tekst = klawiaturaVR.text ?? "";
+        if (aktywnePoleTekstowe != null)
+        {
+            if (aktywnePoleTekstowe.characterLimit > 0 && tekst.Length > aktywnePoleTekstowe.characterLimit)
+                tekst = tekst.Substring(0, aktywnePoleTekstowe.characterLimit);
+            if (aktywnePoleTekstowe.text != tekst)
+                aktywnePoleTekstowe.text = tekst;
+        }
+        else if (aktywnePoleTMP != null)
+        {
+            if (aktywnePoleTMP.characterLimit > 0 && tekst.Length > aktywnePoleTMP.characterLimit)
+                tekst = tekst.Substring(0, aktywnePoleTMP.characterLimit);
+            if (aktywnePoleTMP.text != tekst)
+                aktywnePoleTMP.text = tekst;
+        }
+
+        if (klawiaturaVR.status != TouchScreenKeyboard.Status.Visible)
+        {
+            bool zatwierdzono = klawiaturaVR.status == TouchScreenKeyboard.Status.Done;
+            if (aktywnePoleTekstowe != null)
+            {
+                if (zatwierdzono)
+                {
+                    aktywnePoleTekstowe.onSubmit?.Invoke(aktywnePoleTekstowe.text);
+                    aktywnePoleTekstowe.onEndEdit?.Invoke(aktywnePoleTekstowe.text);
+                }
+                aktywnePoleTekstowe.DeactivateInputField();
+            }
+            else if (aktywnePoleTMP != null)
+            {
+                if (zatwierdzono)
+                {
+                    aktywnePoleTMP.onSubmit?.Invoke(aktywnePoleTMP.text);
+                    aktywnePoleTMP.onEndEdit?.Invoke(aktywnePoleTMP.text);
+                }
+                aktywnePoleTMP.DeactivateInputField();
+            }
+            klawiaturaVR = null;
+            aktywnePoleTekstowe = null;
+            aktywnePoleTMP = null;
+        }
+    }
+
     void ObsluzSkrotyVR()
     {
         // Przycisk B (prawy kontroler): Odśwież sklep z kartami
@@ -1236,11 +1679,11 @@ public class WskaznikVR : MonoBehaviour
             UruchomWibracje(0.25f, 0.04f, 0.5f);
         }
 
-        // Przycisk X (lewy kontroler): Kup PD
-        if (przyciskX && Gra.Instancja != null)
+        // Przycisk X (lewy kontroler): Powrót do Menu głównego
+        if (przyciskX && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Menu")
         {
-            Gra.Instancja.KupPD();
             UruchomWibracje(0.25f, 0.04f, 0.5f);
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Menu");
         }
     }
 }

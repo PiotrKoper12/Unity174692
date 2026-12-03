@@ -99,18 +99,31 @@ public class PasekZdrowia : MonoBehaviour
         return q.transform;
     }
 
+    static Shader ZnajdzShaderUnlit()
+    {
+        return Shader.Find("Universal Render Pipeline/Unlit")
+            ?? Shader.Find("Sprites/Default")
+            ?? Shader.Find("Unlit/Color");
+    }
+
     static Material Material(ref Material zapamietany, Color kolor)
     {
         if (zapamietany != null)
             return zapamietany;
-        zapamietany = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+        Shader sh = ZnajdzShaderUnlit();
+        if (sh == null)
+            return null;
+        zapamietany = new Material(sh);
         zapamietany.name = "Pasek";
         zapamietany.SetColor("_BaseColor", kolor);
+        zapamietany.color = kolor;
         return zapamietany;
     }
 
     static void Wypelnij(Transform pasek, float ile)
     {
+        if (pasek == null)
+            return;
         ile = Mathf.Clamp01(ile);
         Vector3 s = pasek.localScale;
         s.x = Szerokosc * ile;
@@ -149,7 +162,8 @@ public class PasekZdrowia : MonoBehaviour
             Wypelnij(mana, jednostka.PostepSpecjalnego);
         // co klatkę, bo wyżej wszystkie części pasków są włączane na nowo
         UstawGwiazdki(jednostka.Gwiazdki);
-        tabliczka.gameObject.SetActive(jednostka.Sprowokowany);
+        if (tabliczka != null)
+            tabliczka.gameObject.SetActive(jednostka.Sprowokowany);
         UstawPrzedmioty();
         // wzmocniona obrona - złota ramka paska
         if (tloPaska != null)
@@ -179,10 +193,15 @@ public class PasekZdrowia : MonoBehaviour
         Material m;
         if (matPrzedmiotow.TryGetValue(sp, out m) && m != null)
             return m;
-        m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+        Shader sh = ZnajdzShaderUnlit();
+        if (sh == null)
+            return null;
+        m = new Material(sh);
         m.name = "Przedmiot_" + sp.name;
         m.SetTexture("_BaseMap", sp.texture);
+        m.mainTexture = sp.texture;
         m.SetColor("_BaseColor", Color.white);
+        m.color = Color.white;
         // przezroczyste rogi grafiki
         m.SetFloat("_AlphaClip", 1f);
         m.SetFloat("_Cutoff", 0.5f);
@@ -193,6 +212,8 @@ public class PasekZdrowia : MonoBehaviour
 
     void WypelnijTarcze(float od, float ile)
     {
+        if (tarcza == null)
+            return;
         ile = Mathf.Clamp(ile, 0f, 1f - od);
         Vector3 s = tarcza.localScale;
         s.x = Szerokosc * ile;

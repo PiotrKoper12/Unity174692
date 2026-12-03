@@ -204,7 +204,7 @@ public class HudGry : MonoBehaviour
         bp.onClick.AddListener(() => planer.Przelacz());
 
         // HUD w VR wisi przed graczem w centrum widzenia i płynnie podąża za wzrokiem w osi poziomej
-        WskaznikVR.DostosujCanvasDoVR(canvas, 2.1f, 0.00135f, -0.05f, 6f);
+        WskaznikVR.DostosujCanvasDoVR(canvas, 2.75f, 0.00175f, -0.05f, 6f);
     }
 
     Karta ZbudujKarte(int i)
@@ -691,6 +691,8 @@ public class HudGry : MonoBehaviour
         if (kam == null || (!WskaznikVR.CzyVR && mysz.x < 0f))
             return null;
         // kursor nad interfejsem (przyciski, karty) - nie patrzymy na planszę pod spodem
+        if (!mimoUI && WskaznikVR.NadUI)
+            return null;
         UnityEngine.EventSystems.EventSystem es = UnityEngine.EventSystems.EventSystem.current;
         if (es != null && !mimoUI)
         {

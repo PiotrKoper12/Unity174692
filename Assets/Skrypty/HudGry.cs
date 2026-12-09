@@ -31,7 +31,10 @@ public class HudGry : MonoBehaviour
 
     Gra gra;
     RectTransform obszar;
-    Text runda, zycie, zloto, poziom, seria;
+    Text runda, zycie, zloto, poziom, seria, napisPD;
+    Image paskPD;                // wypełnienie paska PD pod medalionem poziomu
+    // wnętrze rowka paska PD na grafice tła; czesc 0-1 = ile wypełnione
+    static Rect PasekPD(float czesc) { return new Rect(306, 1046, Mathf.Max(10f, 94f * czesc), 10); }
     RectTransform obszarEtapu;
     Image ikonaSerii, pigulka;
     Button przyciskPD, przyciskOdswiez;
@@ -134,24 +137,41 @@ public class HudGry : MonoBehaviour
         obszarEtapu = Obraz("Etap_Najechanie", new Rect(690, 0, 135, 46), null, new Color(1f, 1f, 1f, 0f)).rectTransform;
         zycie = Napis("Zycie", new Rect(1718, 40, 165, 110), 62, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
 
-        Image ikona = Obraz("Moneta", new Rect(936, 904, 32, 32), moneta, Color.white);
+        Image ikona = Obraz("Moneta", new Rect(936, 886, 32, 32), moneta, Color.white);
         monetaHud = ikona.rectTransform;
         ikona.raycastTarget = false;
         ikona.preserveAspect = true;
         // żółta liczba z ciemnym obrysem, jak na grafice złota
-        zloto = Napis("Zloto", new Rect(972, 903, 90, 34), 27, new Color(1f, 0.84f, 0.3f), TextAnchor.MiddleLeft, FontStyle.Bold);
+        zloto = Napis("Zloto", new Rect(972, 885, 90, 34), 27, new Color(1f, 0.84f, 0.3f), TextAnchor.MiddleLeft, FontStyle.Bold);
         Outline obrys = zloto.gameObject.AddComponent<Outline>();
         obrys.effectColor = new Color(0.25f, 0.13f, 0.05f);
         obrys.effectDistance = new Vector2(2f, -2f);
 
         // seria: szara pigułka z płomieniem (wygrane) albo kroplą (przegrane) i liczbą
-        pigulka = Obraz("Seria", new Rect(1070, 893, 64, 30), null, new Color(0.85f, 0.85f, 0.85f));
+        pigulka = Obraz("Seria", new Rect(1070, 875, 64, 30), null, new Color(0.85f, 0.85f, 0.85f));
         pigulka.raycastTarget = false;
-        ikonaSerii = Obraz("Seria_Ikona", new Rect(1074, 895, 26, 26), ogien, Color.white);
+        ikonaSerii = Obraz("Seria_Ikona", new Rect(1074, 877, 26, 26), ogien, Color.white);
         ikonaSerii.raycastTarget = false;
-        seria = Napis("Seria_Liczba", new Rect(1100, 893, 32, 30), 20, new Color(0.25f, 0.25f, 0.25f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        seria = Napis("Seria_Liczba", new Rect(1100, 875, 32, 30), 20, new Color(0.25f, 0.25f, 0.25f), TextAnchor.MiddleCenter, FontStyle.Bold);
 
-        poziom = Napis("Poziom", new Rect(285, 952, 125, 112), 28, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+        // poziom: duża cyfra w medalionie z biretem (grafika tła), pod nią pasek PD
+        poziom = Napis("Poziom", new Rect(318, 976, 68, 40), 34, new Color(1f, 0.93f, 0.7f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        poziom.raycastTarget = false;
+        Outline obrysPoziomu = poziom.gameObject.AddComponent<Outline>();
+        obrysPoziomu.effectColor = new Color(0.05f, 0.06f, 0.15f);
+        obrysPoziomu.effectDistance = new Vector2(2f, -2f);
+        Text etykietaPoziomu = Napis("Poziom_Etykieta", new Rect(318, 1012, 68, 14), 10, new Color(0.95f, 0.82f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        etykietaPoziomu.text = "POZIOM";
+        etykietaPoziomu.raycastTarget = false;
+        paskPD = Obraz("Poziom_PD", PasekPD(0f), PanelOpisuUI.Zaokraglony, new Color(0.38f, 0.78f, 1f));
+        paskPD.type = Image.Type.Sliced;
+        paskPD.pixelsPerUnitMultiplier = 3f;
+        paskPD.raycastTarget = false;
+        napisPD = Napis("Poziom_PD_Napis", new Rect(305, 1043, 96, 16), 12, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+        napisPD.raycastTarget = false;
+        Outline obrysPD = napisPD.gameObject.AddComponent<Outline>();
+        obrysPD.effectColor = new Color(0f, 0f, 0f, 0.8f);
+        obrysPD.effectDistance = new Vector2(1f, -1f);
         przyciskPD = Przycisk("PD", new Rect(421, 950, 85, 48), "Kup PD", 18, () => gra.KupPD());
         przyciskOdswiez = Przycisk("Odswiez", new Rect(421, 1015, 85, 47), "Odśwież", 18, () => gra.Odswiez());
         // koszt pod napisem: moneta i liczba złota
@@ -748,7 +768,13 @@ public class HudGry : MonoBehaviour
         runda.text = gra.Etap + " - " + gra.Runda;
         zycie.text = gra.Zycie.ToString();
         zloto.text = gra.Zloto.ToString();
-        poziom.text = "Poziom\n" + gra.Poziom + "\n" + (gra.PDDoNastepnego > 0 ? gra.PD + "/" + gra.PDDoNastepnego : "max");
+        poziom.text = gra.Poziom.ToString();
+        bool maks = gra.PDDoNastepnego <= 0;
+        float czesc = maks ? 1f : Mathf.Clamp01((float)gra.PD / gra.PDDoNastepnego);
+        Ustaw(paskPD.rectTransform, PasekPD(czesc));
+        paskPD.enabled = czesc > 0f;
+        paskPD.color = maks ? new Color(1f, 0.8f, 0.3f) : new Color(0.38f, 0.78f, 1f);
+        napisPD.text = maks ? "MAX" : gra.PD + "/" + gra.PDDoNastepnego + " PD";
         int s = gra.Seria;
         bool jestSeria = Mathf.Abs(s) >= 2;
         pigulka.enabled = ikonaSerii.enabled = seria.enabled = jestSeria;

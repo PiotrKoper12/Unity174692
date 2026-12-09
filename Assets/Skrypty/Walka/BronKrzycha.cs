@@ -87,7 +87,7 @@ public class BronKrzycha : MonoBehaviour
         g.transform.localScale = skala;
         g.transform.localRotation = Quaternion.Euler(obrot);
         Renderer r = g.GetComponent<Renderer>();
-        Material m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        Material m = Shadery.Material("Universal Render Pipeline/Lit");
         m.SetColor("_BaseColor", kolor);
         r.sharedMaterial = m;
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

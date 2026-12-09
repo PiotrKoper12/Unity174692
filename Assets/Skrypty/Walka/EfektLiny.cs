@@ -70,7 +70,7 @@ public class EfektLiny : MonoBehaviour
     {
         if (mat == null)
         {
-            mat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            mat = Shadery.Material("Universal Render Pipeline/Unlit");
             mat.name = "Lina";
             mat.SetColor("_BaseColor", new Color(0.42f, 0.28f, 0.14f));   // Unlit nie bierze kolorów linii - brąz w materiale
         }

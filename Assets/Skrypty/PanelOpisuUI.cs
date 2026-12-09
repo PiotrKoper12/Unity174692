@@ -144,14 +144,15 @@ public class PanelOpisuUI
 
     public void PokazBohatera(Statystyki st, JednostkaBojowa jb, string prefab, Sprite portret, Sprite minimapa, Color kolor, Vector2 punkt, bool nadKarta)
     {
-        bool robot = jb != null && jb.przywolany;
+        // robot (przywołany) i pionek: bez kosztu i polecanych przedmiotów
+        bool robot = jb != null && (jb.przywolany || jb.celTreningowy);
         int gw = jb != null ? jb.Gwiazdki : 1;
         string gwiazdki = gw >= 3 ? "<color=#FFD030>★★★</color>" : gw == 2 ? "<color=#D8DCE8>★★</color>" : "<color=#C68040>★</color>";
         bRamka.color = kolor;
         bPortretRamka.color = kolor;
         bPortret.sprite = portret;
         bPortret.enabled = portret != null;
-        bNazwa.text = st.nazwa + (robot ? " <size=15>(robot)</size>" : "") + "  <size=17>" + gwiazdki + "</size>";
+        bNazwa.text = st.nazwa + (jb != null && jb.przywolany ? " <size=15>(robot)</size>" : "") + "  <size=17>" + gwiazdki + "</size>";
         string cechy = OpisPostaci.Cechy(st);
         bCechy.text = cechy;
         bKoszt.text = robot ? "" : Mathf.Clamp(st.koszt, 1, 5).ToString();

@@ -26,6 +26,7 @@ public class BlokadaKamery : MonoBehaviour
     {
         transform.position = startPozycja;
         transform.rotation = startObrot;
+
         kamera.fieldOfView = PoliczFov(kamera.aspect);
     }
 

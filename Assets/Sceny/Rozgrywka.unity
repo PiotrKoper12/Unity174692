@@ -1213,6 +1213,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko6
       objectReference: {fileID: 0}
+    - target: {fileID: -9149075272297540019, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -9093764123621164310, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_8_Krawedz2
@@ -1221,13 +1225,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko0
       objectReference: {fileID: 0}
+    - target: {fileID: -9069245521063661473, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -9049637661809138898, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko4
       objectReference: {fileID: 0}
+    - target: {fileID: -9049637661809138898, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -9028055189326759680, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -9028055189326759680, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -9001982789388369049, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1236,6 +1252,10 @@ PrefabInstance:
     - target: {fileID: -9001840482312385451, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc5_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -9001840482312385451, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8949519021828304858, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1249,13 +1269,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc8_2
       objectReference: {fileID: 0}
+    - target: {fileID: -8916206167036215441, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8914113659750552128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc7_2
       objectReference: {fileID: 0}
+    - target: {fileID: -8914113659750552128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8871818607668466810, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc2_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8871818607668466810, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8785826322816553913, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1268,6 +1300,10 @@ PrefabInstance:
     - target: {fileID: -8740605282674283850, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: -8740605282674283850, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8728116963465699637, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1321,41 +1357,81 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc8_1
       objectReference: {fileID: 0}
+    - target: {fileID: -8639034319962587612, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8556914356303053027, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8556914356303053027, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8524934441587572075, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc3_2
       objectReference: {fileID: 0}
+    - target: {fileID: -8524934441587572075, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8403765624660798098, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Podloga_StrefaBezowa_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8403765624660798098, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8399169501024042449, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane
       objectReference: {fileID: 0}
+    - target: {fileID: -8399169501024042449, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8275665886907915186, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wentylacja_Kratka_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8275665886907915186, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8259325702125993114, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Oparcie2
       objectReference: {fileID: 0}
+    - target: {fileID: -8259325702125993114, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8237369950334038434, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8237369950334038434, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8119195027357527313, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kinkiet_P2
       objectReference: {fileID: 0}
+    - target: {fileID: -8119195027357527313, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8094238669091903509, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8094238669091903509, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8088572887523505239, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -1365,17 +1441,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko0
       objectReference: {fileID: 0}
+    - target: {fileID: -8087994228317222658, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8069382135123775627, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8069382135123775627, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8059735700284656763, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc2_0
       objectReference: {fileID: 0}
+    - target: {fileID: -8059735700284656763, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7991898021935121015, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko7
+      objectReference: {fileID: 0}
+    - target: {fileID: -7991898021935121015, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7977085535809418115, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -1389,9 +1481,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wejscie_Wnetrze
       objectReference: {fileID: 0}
+    - target: {fileID: -7967609706362648197, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7834414166604664957, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kawiarnia_Slupek_5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7834414166604664957, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7829707993450729709, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1413,6 +1513,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plakat_5
       objectReference: {fileID: 0}
+    - target: {fileID: -7609746926674432911, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7585443487033980663, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_0_Krawedz3
@@ -1425,9 +1529,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Oparcie0
       objectReference: {fileID: 0}
+    - target: {fileID: -7547291177161349977, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7525777286400961381, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7525777286400961381, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7495742087111323585, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1441,6 +1553,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc4_1
       objectReference: {fileID: 0}
+    - target: {fileID: -7275240758841060402, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7265027611071713315, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_6_Krawedz3
@@ -1449,9 +1565,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Belka
       objectReference: {fileID: 0}
+    - target: {fileID: -7261180131288401848, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7225444501650643752, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7225444501650643752, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7196659428963641643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1460,6 +1584,10 @@ PrefabInstance:
     - target: {fileID: -7122191415086337937, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7122191415086337937, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7108023033725935845, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1473,6 +1601,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Belka_Gora_L
       objectReference: {fileID: 0}
+    - target: {fileID: -7027747096389475606, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -7020375408649995508, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_4
@@ -1481,13 +1613,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L3_Siedzisko0
       objectReference: {fileID: 0}
+    - target: {fileID: -6988603943170723181, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6980534446058485541, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Siedzisko0
       objectReference: {fileID: 0}
+    - target: {fileID: -6980534446058485541, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6943861892480341156, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: -6943861892480341156, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6929465698628600523, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1496,6 +1640,10 @@ PrefabInstance:
     - target: {fileID: -6890229139860583557, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc0_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6890229139860583557, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6796738518835613906, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1525,21 +1673,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc3_1
       objectReference: {fileID: 0}
+    - target: {fileID: -6628483135866322017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6618753430015597209, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6618753430015597209, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6575869448935849895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc5_1
       objectReference: {fileID: 0}
+    - target: {fileID: -6575869448935849895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6526747766729833567, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc1_0
       objectReference: {fileID: 0}
+    - target: {fileID: -6526747766729833567, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6414542771557643374, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc2_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6414542771557643374, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6376655906909635849, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -1553,6 +1721,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kinkiet_L3
       objectReference: {fileID: 0}
+    - target: {fileID: -6366499105867968306, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6360656001628701683, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_7_Krawedz3
@@ -1565,9 +1737,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P1_Oparcie1
       objectReference: {fileID: 0}
+    - target: {fileID: -6336864612299408467, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6299820245241018643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc6_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6299820245241018643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6243800949229598155, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1589,29 +1769,57 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko9
       objectReference: {fileID: 0}
+    - target: {fileID: -6154179199638433362, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6140891824061010548, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6140891824061010548, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6123107861650577705, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko9
       objectReference: {fileID: 0}
+    - target: {fileID: -6123107861650577705, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6100048250017249342, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6100048250017249342, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6052526069152709433, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Oparcie1
       objectReference: {fileID: 0}
+    - target: {fileID: -6052526069152709433, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6044154494300833582, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko1
       objectReference: {fileID: 0}
+    - target: {fileID: -6044154494300833582, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6030557209314156120, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6030557209314156120, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6018679946341559498, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -1621,6 +1829,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P2_Oparcie2
       objectReference: {fileID: 0}
+    - target: {fileID: -6009821258576462964, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5879382456181169579, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -1629,9 +1841,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko9
       objectReference: {fileID: 0}
+    - target: {fileID: -5859545901774216761, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5840515913211372250, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5840515913211372250, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5764313102849378300, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1645,6 +1865,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc6_2
       objectReference: {fileID: 0}
+    - target: {fileID: -5751538903976991701, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5599075368204617476, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Pole_w2_k0
@@ -1653,29 +1877,57 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko6
       objectReference: {fileID: 0}
+    - target: {fileID: -5597995284866925849, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5484664080228610451, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Skrzydlo0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5484664080228610451, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5477478482337828570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko8
       objectReference: {fileID: 0}
+    - target: {fileID: -5477478482337828570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5355856182764906877, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_3
+      objectReference: {fileID: 0}
+    - target: {fileID: -5355856182764906877, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5256244479913151985, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko3
       objectReference: {fileID: 0}
+    - target: {fileID: -5256244479913151985, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5228246742082280245, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Klamka1
       objectReference: {fileID: 0}
+    - target: {fileID: -5228246742082280245, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5125423022788644998, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc6_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5125423022788644998, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5112229570721268770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1685,9 +1937,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Listwa_L
       objectReference: {fileID: 0}
+    - target: {fileID: -5109488315442971673, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5104988091874786486, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Rama
+      objectReference: {fileID: 0}
+    - target: {fileID: -5104988091874786486, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5094484970592956217, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1709,37 +1969,73 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kinkiet_P1
       objectReference: {fileID: 0}
+    - target: {fileID: -4952875776255216944, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4903543798476853380, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kawiarnia_Nadproze_3.15
+      objectReference: {fileID: 0}
+    - target: {fileID: -4903543798476853380, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4903437918885535504, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wejscie_Rama_1
       objectReference: {fileID: 0}
+    - target: {fileID: -4903437918885535504, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4876438404219695813, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4876438404219695813, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4873104460741712627, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Klimatyzator
       objectReference: {fileID: 0}
+    - target: {fileID: -4873104460741712627, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4832554485095298214, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Sciana_Tyl_P
+      objectReference: {fileID: 0}
+    - target: {fileID: -4832554485095298214, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4808990276643245511, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Pien
       objectReference: {fileID: 0}
+    - target: {fileID: -4808990276643245511, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4782286624580323757, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Doniczka
       objectReference: {fileID: 0}
+    - target: {fileID: -4782286624580323757, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4703261965397685204, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kinkiet_L0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4703261965397685204, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4633395300770593155, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1749,13 +2045,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc7_1
       objectReference: {fileID: 0}
+    - target: {fileID: -4611036718293174642, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4532336915225795872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_SlupekOparcia0
       objectReference: {fileID: 0}
+    - target: {fileID: -4532336915225795872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4525859020796022959, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_4
+      objectReference: {fileID: 0}
+    - target: {fileID: -4525859020796022959, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4516241328308172641, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1765,6 +2073,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc4_1
       objectReference: {fileID: 0}
+    - target: {fileID: -4516238254479610234, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4507424910200781225, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1773,33 +2085,65 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L0_Oparcie1
       objectReference: {fileID: 0}
+    - target: {fileID: -4506810632586705912, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4494419479816282509, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc2_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4494419479816282509, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4354092585428922370, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_1
       objectReference: {fileID: 0}
+    - target: {fileID: -4354092585428922370, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4343395179840815846, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_11
+      objectReference: {fileID: 0}
+    - target: {fileID: -4343395179840815846, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4340173691421826099, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Szyba1
       objectReference: {fileID: 0}
+    - target: {fileID: -4340173691421826099, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4262648938816602789, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4262648938816602789, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4176783234051672801, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko5
       objectReference: {fileID: 0}
+    - target: {fileID: -4176783234051672801, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4142959182502545187, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc8_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -4142959182502545187, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4130533431941253852, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1813,6 +2157,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko1
       objectReference: {fileID: 0}
+    - target: {fileID: -4092511911374032277, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4021238632082346075, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Pole_w0_k3
@@ -1821,49 +2169,97 @@ PrefabInstance:
       propertyPath: m_Name
       value: Podloga_StrefaBezowa_3
       objectReference: {fileID: 0}
+    - target: {fileID: -4019321365760601981, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3991397292750572829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc1_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3991397292750572829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3964326424406674070, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc6_2
       objectReference: {fileID: 0}
+    - target: {fileID: -3964326424406674070, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3911710007706320412, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Podloga_StrefaBezowa_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3911710007706320412, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3864149016000995241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc8_1
       objectReference: {fileID: 0}
+    - target: {fileID: -3864149016000995241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3854164176903351078, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: -3854164176903351078, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3852189509680680122, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Noga1
       objectReference: {fileID: 0}
+    - target: {fileID: -3852189509680680122, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3820542817793816315, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Klamka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3820542817793816315, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3816366147664760011, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc6_2
       objectReference: {fileID: 0}
+    - target: {fileID: -3816366147664760011, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3795293300134092497, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc2_1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3795293300134092497, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3760080854732069703, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2
       objectReference: {fileID: 0}
+    - target: {fileID: -3760080854732069703, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3723711100468076437, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3723711100468076437, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3697367139439500481, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1872,6 +2268,10 @@ PrefabInstance:
     - target: {fileID: -3682859346908601249, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3682859346908601249, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3673413072248226669, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1893,6 +2293,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc7_1
       objectReference: {fileID: 0}
+    - target: {fileID: -3528964127547547553, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3511712528243897072, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1901,9 +2305,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko2
       objectReference: {fileID: 0}
+    - target: {fileID: -3483196140491041750, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3430409445955938476, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_SlupekOparcia2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3430409445955938476, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3382894532131771086, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1917,17 +2329,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko1
       objectReference: {fileID: 0}
+    - target: {fileID: -3342694119533191421, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3311506332342624514, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3311506332342624514, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3284627135883002964, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Stopka1
       objectReference: {fileID: 0}
+    - target: {fileID: -3284627135883002964, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3274451548271075527, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: -3274451548271075527, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3247176333231191775, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1937,9 +2365,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc7_2
       objectReference: {fileID: 0}
+    - target: {fileID: -3240712347569969480, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3238014808485282676, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3238014808485282676, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3225376859021400038, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1949,6 +2385,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L2_SlupekOparcia2
       objectReference: {fileID: 0}
+    - target: {fileID: -3182041037747804212, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3174978467154050732, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_6_Krawedz2
@@ -1956,6 +2396,10 @@ PrefabInstance:
     - target: {fileID: -3142561602792732182, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3142561602792732182, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3138744225533705834, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1965,29 +2409,57 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L3_SlupekOparcia0
       objectReference: {fileID: 0}
+    - target: {fileID: -3137811133622466865, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3105314850479523679, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3105314850479523679, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3102143681574883392, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko2
       objectReference: {fileID: 0}
+    - target: {fileID: -3102143681574883392, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3066347030619213566, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3066347030619213566, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3049018649716026694, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc5_2
       objectReference: {fileID: 0}
+    - target: {fileID: -3049018649716026694, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3036830734422763118, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Rama
       objectReference: {fileID: 0}
+    - target: {fileID: -3036830734422763118, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3031787431984959564, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc0_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3031787431984959564, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3023139357910631443, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -1996,6 +2468,10 @@ PrefabInstance:
     - target: {fileID: -2932935984564700996, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2932935984564700996, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2893999412342317144, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: far clip plane
@@ -2009,17 +2485,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L3_Siedzisko2
       objectReference: {fileID: 0}
+    - target: {fileID: -2843481724150291302, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -2801580245553550206, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc4_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2801580245553550206, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2773568575646732345, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Siedzisko1
       objectReference: {fileID: 0}
+    - target: {fileID: -2773568575646732345, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -2764100216612781211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Szyba1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2764100216612781211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2635750911813160032, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2037,13 +2529,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc6_1
       objectReference: {fileID: 0}
+    - target: {fileID: -2553784694076906019, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -2492622956005120066, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc2_1
       objectReference: {fileID: 0}
+    - target: {fileID: -2492622956005120066, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -2471872360319482202, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc5_0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2471872360319482202, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2412064204972527540, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2053,17 +2557,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Siedzisko0
       objectReference: {fileID: 0}
+    - target: {fileID: -2341029574026393888, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -2288792445537339099, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2288792445537339099, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2276770772782792131, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Skrzydlo0
       objectReference: {fileID: 0}
+    - target: {fileID: -2276770772782792131, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -2202321395443564843, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Szyba0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2202321395443564843, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2091051939959328755, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2085,6 +2605,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L0_Noga1
       objectReference: {fileID: 0}
+    - target: {fileID: -1955370624523736254, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1930758792506604135, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_7_Krawedz2
@@ -2093,13 +2617,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P1_Siedzisko2
       objectReference: {fileID: 0}
+    - target: {fileID: -1898618218592671170, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1893759286193302939, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1
       objectReference: {fileID: 0}
+    - target: {fileID: -1893759286193302939, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1886475330709750467, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1886475330709750467, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1875409099032357364, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2109,6 +2645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L0_Noga0
       objectReference: {fileID: 0}
+    - target: {fileID: -1866799113432291404, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1838899459940883979, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -2117,9 +2657,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Podloga_Podstawa
       objectReference: {fileID: 0}
+    - target: {fileID: -1788280388038928215, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1765819313801085599, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kawiarnia_Wnetrze
+      objectReference: {fileID: 0}
+    - target: {fileID: -1765819313801085599, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1757084529588913946, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2133,13 +2681,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc3_1
       objectReference: {fileID: 0}
+    - target: {fileID: -1723879472857812971, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1705190209823482984, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Siedzisko0
       objectReference: {fileID: 0}
+    - target: {fileID: -1705190209823482984, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1586361638213995484, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1586361638213995484, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1566720786267683643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -2148,6 +2708,10 @@ PrefabInstance:
     - target: {fileID: -1506807705493485631, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1506807705493485631, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1462825959020174026, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2161,9 +2725,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Noga1
       objectReference: {fileID: 0}
+    - target: {fileID: -1402226583672779101, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1376627561045650892, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc0_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1376627561045650892, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1355837545709359495, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2173,9 +2745,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L2_Siedzisko1
       objectReference: {fileID: 0}
+    - target: {fileID: -1353608473899335325, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1341400481848026535, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1341400481848026535, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1270133603229272663, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2184,6 +2764,10 @@ PrefabInstance:
     - target: {fileID: -1247165162940114990, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1247165162940114990, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1229152853481603515, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2197,29 +2781,57 @@ PrefabInstance:
       propertyPath: m_Name
       value: Belka_Gora_T
       objectReference: {fileID: 0}
+    - target: {fileID: -1111473044946122630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1103153943052563895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1103153943052563895, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1103059340698390258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kawiarnia_Slupek_4
       objectReference: {fileID: 0}
+    - target: {fileID: -1103059340698390258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1027789384225626805, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_SlupekOparcia0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1027789384225626805, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -986526241823757357, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_SlupekOparcia0
       objectReference: {fileID: 0}
+    - target: {fileID: -986526241823757357, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -975714515284465198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_SlupekOparcia1
       objectReference: {fileID: 0}
+    - target: {fileID: -975714515284465198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -947654706062173314, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: -947654706062173314, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -914152612837127354, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2237,6 +2849,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wejscie_Rama_0
       objectReference: {fileID: 0}
+    - target: {fileID: -858337830623231094, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -745067314546363366, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_4_Krawedz2
@@ -2245,9 +2861,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko8
       objectReference: {fileID: 0}
+    - target: {fileID: -724373372720850106, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -722095490276058122, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc0_2
+      objectReference: {fileID: 0}
+    - target: {fileID: -722095490276058122, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -688725607086558045, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2261,6 +2885,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plakat_8
       objectReference: {fileID: 0}
+    - target: {fileID: -650390846397979799, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -648133245539309520, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Pole_w6_k4
@@ -2273,9 +2901,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc7_2
       objectReference: {fileID: 0}
+    - target: {fileID: -570789840810508027, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -557000675520888625, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Szyba1
+      objectReference: {fileID: 0}
+    - target: {fileID: -557000675520888625, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -370012996672266041, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2297,6 +2933,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P2_Noga1
       objectReference: {fileID: 0}
+    - target: {fileID: -218436811357324872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -199655887194624750, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_8_Krawedz0
@@ -2309,9 +2949,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc8_2
       objectReference: {fileID: 0}
+    - target: {fileID: -152613786502131024, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -111708224620791280, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: -111708224620791280, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -96538555869546705, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -2329,6 +2977,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P0
       objectReference: {fileID: 0}
+    - target: {fileID: -55583131614313864, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -32180673821771586, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2341,6 +2993,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc0_2
       objectReference: {fileID: 0}
+    - target: {fileID: 38407289194423420, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 69736501444486636, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_1
@@ -2349,21 +3005,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc5_0
       objectReference: {fileID: 0}
+    - target: {fileID: 75787114962958820, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 95496775377103765, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Sciana_Prawa
+      objectReference: {fileID: 0}
+    - target: {fileID: 95496775377103765, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 101381827838102472, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc3_0
       objectReference: {fileID: 0}
+    - target: {fileID: 101381827838102472, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 170359469389124513, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc1_2
       objectReference: {fileID: 0}
+    - target: {fileID: 170359469389124513, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 272567413442675448, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Szyba0
+      objectReference: {fileID: 0}
+    - target: {fileID: 272567413442675448, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 322176839653746886, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2373,17 +3049,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gasnica
       objectReference: {fileID: 0}
+    - target: {fileID: 358503276309983614, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 375398811947261194, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Podloga_CiemnyPas
+      objectReference: {fileID: 0}
+    - target: {fileID: 375398811947261194, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 400727038093552210, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wentylacja_Kratka_4
       objectReference: {fileID: 0}
+    - target: {fileID: 400727038093552210, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 426275973996910094, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Sciana_Lewa
+      objectReference: {fileID: 0}
+    - target: {fileID: 426275973996910094, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 441173332039942330, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2397,6 +3089,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Klamka1
       objectReference: {fileID: 0}
+    - target: {fileID: 458200239267326304, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 491060440981804670, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Pole_w3_k6
@@ -2404,6 +3100,10 @@ PrefabInstance:
     - target: {fileID: 503101394513669189, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Oparcie1
+      objectReference: {fileID: 0}
+    - target: {fileID: 503101394513669189, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 510688115838318060, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2421,6 +3121,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L3
       objectReference: {fileID: 0}
+    - target: {fileID: 563676632071396259, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 581860876415365301, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2428,6 +3132,10 @@ PrefabInstance:
     - target: {fileID: 605077705311920648, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: 605077705311920648, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 667394450564822585, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2437,6 +3145,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc6_0
       objectReference: {fileID: 0}
+    - target: {fileID: 695829740177985967, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 744111189416625844, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2444,6 +3156,10 @@ PrefabInstance:
     - target: {fileID: 812810063736047878, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 812810063736047878, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 816594765790556548, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2453,9 +3169,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L2_Stopka1
       objectReference: {fileID: 0}
+    - target: {fileID: 830105983326392728, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 862116710496645283, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc4_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 862116710496645283, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2473,6 +3197,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Baner_2
       objectReference: {fileID: 0}
+    - target: {fileID: 963816447948369307, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 978982316828517332, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2489,17 +3217,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P0_Siedzisko1
       objectReference: {fileID: 0}
+    - target: {fileID: 1069787950625070577, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1085400850231199977, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Podloga_StrefaBezowa_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1085400850231199977, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1088787723076684480, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Belka
       objectReference: {fileID: 0}
+    - target: {fileID: 1088787723076684480, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1106109951028107128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Doniczka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1106109951028107128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1173445415284315472, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2509,6 +3253,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plakat_2
       objectReference: {fileID: 0}
+    - target: {fileID: 1189745611087641527, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1224622092048601567, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_4_Krawedz3
@@ -2516,6 +3264,10 @@ PrefabInstance:
     - target: {fileID: 1275270641547446064, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Oparcie2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1275270641547446064, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1282865011698192261, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -2525,9 +3277,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc4_0
       objectReference: {fileID: 0}
+    - target: {fileID: 1370892962336445005, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1387301657469497850, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1387301657469497850, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1387620724600920208, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2536,6 +3296,10 @@ PrefabInstance:
     - target: {fileID: 1420859836619253108, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Klamka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1420859836619253108, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1421794983972261865, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2553,13 +3317,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Oparcie1
       objectReference: {fileID: 0}
+    - target: {fileID: 1462974112447087836, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1496635656826636414, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko4
       objectReference: {fileID: 0}
+    - target: {fileID: 1496635656826636414, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1548151115464730151, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc1_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1548151115464730151, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1585041813412192287, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -2573,9 +3349,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko0
       objectReference: {fileID: 0}
+    - target: {fileID: 1659205708699410484, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1675336883955495836, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1675336883955495836, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1738832298640375436, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2589,6 +3373,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P1_Noga0
       objectReference: {fileID: 0}
+    - target: {fileID: 1894146091362530155, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1931974797511531963, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_3_Krawedz2
@@ -2597,13 +3385,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc7_0
       objectReference: {fileID: 0}
+    - target: {fileID: 1932007057109297296, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1935881161285080247, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko7
       objectReference: {fileID: 0}
+    - target: {fileID: 1935881161285080247, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1946387471645202988, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946387471645202988, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1967132482029791233, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2613,21 +3413,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_SlupekOparcia2
       objectReference: {fileID: 0}
+    - target: {fileID: 1979424739837424363, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1981565553281045876, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Sciana_Tyl_NadDrzwiami
+      objectReference: {fileID: 0}
+    - target: {fileID: 1981565553281045876, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2019494022867370295, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Siedzisko0
       objectReference: {fileID: 0}
+    - target: {fileID: 2019494022867370295, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2041756536351405762, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc7_0
       objectReference: {fileID: 0}
+    - target: {fileID: 2041756536351405762, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2055413593397198455, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kawiarnia_Szyba
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055413593397198455, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2078179781176843346, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2637,6 +3457,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc8_0
       objectReference: {fileID: 0}
+    - target: {fileID: 2106818454920024691, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2191750151954457832, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plansza
@@ -2644,6 +3468,10 @@ PrefabInstance:
     - target: {fileID: 2199834199907790771, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc5_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2199834199907790771, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2224500641134711241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2657,9 +3485,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko8
       objectReference: {fileID: 0}
+    - target: {fileID: 2302877687865120517, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2324980712071342680, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc3_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324980712071342680, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2346536882487221934, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2669,6 +3505,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kawiarnia_Slupek_2
       objectReference: {fileID: 0}
+    - target: {fileID: 2350230468293948772, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2360075561286917747, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_0_Krawedz1
@@ -2677,9 +3517,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Skrzydlo1
       objectReference: {fileID: 0}
+    - target: {fileID: 2392096143780097728, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2400865771142604938, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wentylacja_Kanal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2400865771142604938, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2430883527307372611, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2705,6 +3553,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kawiarnia_Nadproze_0.05
       objectReference: {fileID: 0}
+    - target: {fileID: 2683799719908800020, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2716897890712472211, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kamera_Gry
@@ -2721,6 +3573,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko3
       objectReference: {fileID: 0}
+    - target: {fileID: 2724065417721200062, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2728707411349736741, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2733,17 +3589,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L0_Oparcie2
       objectReference: {fileID: 0}
+    - target: {fileID: 2772785292114665630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2798163007000406746, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1_Siedzisko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2798163007000406746, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2857167064933949960, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Noga1
       objectReference: {fileID: 0}
+    - target: {fileID: 2857167064933949960, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2878230544967000488, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2878230544967000488, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2913635734212081258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2753,6 +3625,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Skrzydlo1
       objectReference: {fileID: 0}
+    - target: {fileID: 2935221539862445048, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2955970783504002849, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2761,13 +3637,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Oparcie2
       objectReference: {fileID: 0}
+    - target: {fileID: 2966576605382924607, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3068466928650942043, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_0
       objectReference: {fileID: 0}
+    - target: {fileID: 3068466928650942043, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3079973186969933482, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Oparcie0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3079973186969933482, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3111473059779658639, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2777,21 +3665,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko9
       objectReference: {fileID: 0}
+    - target: {fileID: 3123526754900617137, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3130870814261788366, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc5_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3130870814261788366, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3163549145964758787, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_Noga1
       objectReference: {fileID: 0}
+    - target: {fileID: 3163549145964758787, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3208932769990379340, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wentylacja_Kratka_2
       objectReference: {fileID: 0}
+    - target: {fileID: 3208932769990379340, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3239728525644714812, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc5_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3239728525644714812, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3244546115797336988, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2801,6 +3709,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc0_1
       objectReference: {fileID: 0}
+    - target: {fileID: 3297532602581810184, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3473369968352385221, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_8_Krawedz1
@@ -2808,6 +3720,10 @@ PrefabInstance:
     - target: {fileID: 3549059374178462536, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3549059374178462536, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3723190191588165178, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -2817,13 +3733,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P1_Siedzisko1
       objectReference: {fileID: 0}
+    - target: {fileID: 3790991482732108695, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3812407545107787241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_10
       objectReference: {fileID: 0}
+    - target: {fileID: 3812407545107787241, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3822817408545818013, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wentylacja_Kratka_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822817408545818013, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3833660323279488465, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2841,25 +3769,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc2_1
       objectReference: {fileID: 0}
+    - target: {fileID: 3902936479941347780, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3915677167242250038, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc3_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3915677167242250038, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3929242598574778982, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc2_0
       objectReference: {fileID: 0}
+    - target: {fileID: 3929242598574778982, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3943876835296654640, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc8_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943876835296654640, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4035617328424140655, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Stopka0
       objectReference: {fileID: 0}
+    - target: {fileID: 4035617328424140655, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4053966359162779831, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P2_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053966359162779831, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4083343427628105770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2868,6 +3820,10 @@ PrefabInstance:
     - target: {fileID: 4102744591111854937, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102744591111854937, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4147291965251044320, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2881,6 +3837,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Rama
       objectReference: {fileID: 0}
+    - target: {fileID: 4270440233446083277, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4334984884216909432, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -2893,13 +3853,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P0_SlupekOparcia1
       objectReference: {fileID: 0}
+    - target: {fileID: 4410734467050480829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4418236601535162290, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_SlupekOparcia2
       objectReference: {fileID: 0}
+    - target: {fileID: 4418236601535162290, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4579461295099665498, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Listwa_P
+      objectReference: {fileID: 0}
+    - target: {fileID: 4579461295099665498, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4596982187837748198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2909,6 +3881,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc6_0
       objectReference: {fileID: 0}
+    - target: {fileID: 4633028963939208598, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4684400204906923101, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plansza_LiniaSrodkowa
@@ -2917,13 +3893,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kinkiet_L2
       objectReference: {fileID: 0}
+    - target: {fileID: 4687804835543212152, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4712690529393304829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc1_1
       objectReference: {fileID: 0}
+    - target: {fileID: 4712690529393304829, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4856404258670558961, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Skrzydlo1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4856404258670558961, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4882391911053202042, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2933,17 +3921,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kinkiet_P3
       objectReference: {fileID: 0}
+    - target: {fileID: 4967294252826555643, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5021114045833967607, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5021114045833967607, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5030917679344464770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko2
       objectReference: {fileID: 0}
+    - target: {fileID: 5030917679344464770, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5048611816281951801, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Szklane_Klamka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048611816281951801, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5088477154258411500, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -2953,6 +3957,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc4_1
       objectReference: {fileID: 0}
+    - target: {fileID: 5117022477800307477, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5122992879017786722, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Pole_w7_k0
@@ -2960,6 +3968,10 @@ PrefabInstance:
     - target: {fileID: 5173231521940973021, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5173231521940973021, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5190919406965497137, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -2969,37 +3981,73 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko3
       objectReference: {fileID: 0}
+    - target: {fileID: 5245982175897828782, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5261465857122579494, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc0_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5261465857122579494, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5286259888453166955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Siedzisko2
       objectReference: {fileID: 0}
+    - target: {fileID: 5286259888453166955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5300078533963445298, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Tablica
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300078533963445298, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5306735207283966830, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wejscie_Szyba
       objectReference: {fileID: 0}
+    - target: {fileID: 5306735207283966830, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5313142714750737783, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc3_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5313142714750737783, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5340360540139814712, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_SlupekOparcia2
       objectReference: {fileID: 0}
+    - target: {fileID: 5340360540139814712, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5449821920289979722, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_SlupekOparcia0
       objectReference: {fileID: 0}
+    - target: {fileID: 5449821920289979722, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5476239551065053985, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Siedzisko0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5476239551065053985, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5477327658548564055, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3017,6 +4065,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod_Lisc4_2
       objectReference: {fileID: 0}
+    - target: {fileID: 5692500189424733719, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5695707074554936057, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_1_Krawedz2
@@ -3024,6 +4076,10 @@ PrefabInstance:
     - target: {fileID: 5702454168332363880, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc0_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5702454168332363880, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5711397661138145288, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3049,21 +4105,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P2_Noga0
       objectReference: {fileID: 0}
+    - target: {fileID: 5808743697923920134, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5889712205326961525, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc4_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5889712205326961525, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5919622352005253568, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wejscie_Tabliczka_A
       objectReference: {fileID: 0}
+    - target: {fileID: 5919622352005253568, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5983370144609778316, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl
       objectReference: {fileID: 0}
+    - target: {fileID: 5983370144609778316, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6018682391415702839, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kawiarnia_Slupek_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018682391415702839, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6115526922229868968, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3073,13 +4149,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kawiarnia_Slupek_3
       objectReference: {fileID: 0}
+    - target: {fileID: 6120410129290447128, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6128813886830015431, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Baner_0
       objectReference: {fileID: 0}
+    - target: {fileID: 6128813886830015431, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6167465134822323023, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1_SlupekOparcia1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167465134822323023, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6202212983390201910, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -3089,13 +4177,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L0_SlupekOparcia1
       objectReference: {fileID: 0}
+    - target: {fileID: 6237354752002346004, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6241268954573244793, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L1_Zeberko7
       objectReference: {fileID: 0}
+    - target: {fileID: 6241268954573244793, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6241682242700290925, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6241682242700290925, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6260086502596272753, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -3113,9 +4213,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L1_Stopka1
       objectReference: {fileID: 0}
+    - target: {fileID: 6359914325792342576, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6368211180259859335, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Noga1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6368211180259859335, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6462131133291095267, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3125,13 +4233,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc0_1
       objectReference: {fileID: 0}
+    - target: {fileID: 6467117815353750679, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6489611650321995699, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko5
       objectReference: {fileID: 0}
+    - target: {fileID: 6489611650321995699, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6493905324477175502, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc4_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6493905324477175502, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6497154799658090890, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
@@ -3149,6 +4269,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Drzwi_P_Drewniane
       objectReference: {fileID: 0}
+    - target: {fileID: 6557992077805264280, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6613127540381117855, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Przeciwnik_Miejsce_2_Krawedz2
@@ -3161,6 +4285,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P1_Oparcie2
       objectReference: {fileID: 0}
+    - target: {fileID: 6646849993616264817, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6684089382609178123, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_2_Krawedz2
@@ -3168,6 +4296,10 @@ PrefabInstance:
     - target: {fileID: 6765011613062461833, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Skrzydlo0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6765011613062461833, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6767687611649864123, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3181,6 +4313,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L
       objectReference: {fileID: 0}
+    - target: {fileID: 6840555863347385047, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6842235146626617916, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3189,9 +4325,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tablica_Korek
       objectReference: {fileID: 0}
+    - target: {fileID: 6877670446188740871, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6887308359792273504, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wejscie_Rama_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6887308359792273504, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6913714273823691142, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3201,9 +4345,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc3_0
       objectReference: {fileID: 0}
+    - target: {fileID: 6917659017803165351, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6926686928840322638, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6926686928840322638, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6959426327918993186, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -3213,25 +4365,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc1_2
       objectReference: {fileID: 0}
+    - target: {fileID: 6974255242984183516, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7039240169337850233, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc1_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7039240169337850233, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7043566650414136017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko2
       objectReference: {fileID: 0}
+    - target: {fileID: 7043566650414136017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7075614365131633258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Plakat_9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075614365131633258, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7077832228675202894, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kinkiet_L1
       objectReference: {fileID: 0}
+    - target: {fileID: 7077832228675202894, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7093447893191591872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_Stopka1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7093447893191591872, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7137219992920068902, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3241,29 +4417,57 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_Przod
       objectReference: {fileID: 0}
+    - target: {fileID: 7165196014936178927, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7247578092059271191, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7247578092059271191, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7258142044508896499, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko7
       objectReference: {fileID: 0}
+    - target: {fileID: 7258142044508896499, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7307052865372576808, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7307052865372576808, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7435893296313656871, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L3_Oparcie1
       objectReference: {fileID: 0}
+    - target: {fileID: 7435893296313656871, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7438552513392735096, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_L_Drewniane_Szyba0
       objectReference: {fileID: 0}
+    - target: {fileID: 7438552513392735096, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7466037737106877791, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466037737106877791, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7480707449893692935, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3285,17 +4489,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kawiarnia_Slupek_0
       objectReference: {fileID: 0}
+    - target: {fileID: 7533551339092860139, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7571868166420712252, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Noga0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7571868166420712252, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7576286674675910412, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L0_SlupekOparcia0
       objectReference: {fileID: 0}
+    - target: {fileID: 7576286674675910412, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7673516676736571744, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7673516676736571744, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7681260572421488535, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -3313,21 +4533,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Baner_1
       objectReference: {fileID: 0}
+    - target: {fileID: 7798334298887471231, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7842655703470744520, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Doniczka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7842655703470744520, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7874535503713324191, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc5_1
       objectReference: {fileID: 0}
+    - target: {fileID: 7874535503713324191, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7923084383539725053, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc8_0
       objectReference: {fileID: 0}
+    - target: {fileID: 7923084383539725053, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7990771593551873157, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc1_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7990771593551873157, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8122968013094412528, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3337,25 +4577,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L0_SlupekOparcia2
       objectReference: {fileID: 0}
+    - target: {fileID: 8134389540416072756, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8169163681406055890, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Pien
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169163681406055890, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8180814747559758550, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Pien
       objectReference: {fileID: 0}
+    - target: {fileID: 8180814747559758550, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8182738377817466670, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc2_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8182738377817466670, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8204855839393470955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Wentylacja_Kratka_1
       objectReference: {fileID: 0}
+    - target: {fileID: 8204855839393470955, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8206909902624938572, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kinkiet_P0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206909902624938572, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8222353749345561042, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3365,9 +4629,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_L2_Siedzisko2
       objectReference: {fileID: 0}
+    - target: {fileID: 8274629825165269108, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8327791825872716065, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Sciana_Tyl_L
+      objectReference: {fileID: 0}
+    - target: {fileID: 8327791825872716065, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8378101978800206991, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3377,13 +4649,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Drzwi_L_Szklane
       objectReference: {fileID: 0}
+    - target: {fileID: 8387319717797493318, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8395057283463393931, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P2_Zeberko5
       objectReference: {fileID: 0}
+    - target: {fileID: 8395057283463393931, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8469747485236117757, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Przod_Lisc7_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8469747485236117757, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8470696949984931059, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3393,9 +4677,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Belka_Gora_P
       objectReference: {fileID: 0}
+    - target: {fileID: 8546610359722746860, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8583918012946556379, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_Tyl_Lisc7_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8583918012946556379, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8601091507699781032, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3405,9 +4697,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Krzesla_P2_Siedzisko2
       objectReference: {fileID: 0}
+    - target: {fileID: 8628298880699335468, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8690963438974801298, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L2_Belka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8690963438974801298, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8691475562310800113, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3417,6 +4717,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko0
       objectReference: {fileID: 0}
+    - target: {fileID: 8731060180802902653, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8748793907297816982, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Lawka_Gracz_Miejsce_2_Krawedz3
@@ -3424,6 +4728,10 @@ PrefabInstance:
     - target: {fileID: 8757998633720927703, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P0_Zeberko8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8757998633720927703, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8774110809786792784, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3437,17 +4745,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sciana_Tyl_Srodek
       objectReference: {fileID: 0}
+    - target: {fileID: 8813828943672056198, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8854289519590589906, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Drzwi_P_Drewniane_Klamka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8854289519590589906, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8933379590842676630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0
       objectReference: {fileID: 0}
+    - target: {fileID: 8933379590842676630, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8940298782389058580, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_P1_Zeberko3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8940298782389058580, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9037051406860573379, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
@@ -3457,9 +4781,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roslina_L_Lisc1_1
       objectReference: {fileID: 0}
+    - target: {fileID: 9048993054483652074, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9063928829056623570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P1_Stopka0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9063928829056623570, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9092906258496292130, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -3469,9 +4801,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko7
       objectReference: {fileID: 0}
+    - target: {fileID: 9097539350179608203, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9101196655113099774, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_L1_Siedzisko1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9101196655113099774, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9106905459211423761, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -3481,25 +4821,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sciana_Tyl_NadSzyba
       objectReference: {fileID: 0}
+    - target: {fileID: 9116642643433215893, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9125531183238023171, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc8_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125531183238023171, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9131874116625950394, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Krzesla_P0_Oparcie0
       objectReference: {fileID: 0}
+    - target: {fileID: 9131874116625950394, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9174330989662359017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc3_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9174330989662359017, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9176766175129680903, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Roslina_L_Lisc6_1
       objectReference: {fileID: 0}
+    - target: {fileID: 9176766175129680903, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9198066268286723418, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
       propertyPath: m_Name
       value: Kaloryfer_L0_Zeberko2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9198066268286723418, guid: 80a9bc3a8c475ac408872b7380c37cc3, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4165,41 +5529,41 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7e5ad63013369814ab11e31b6fa3af4d, type: 3}
   ikonyGotowych:
   - {fileID: 21300000, guid: 5b8fdb951ceedf9458498dfd496ca712, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 2f5387302b27b684bb3daae76348b169, type: 3}
+  - {fileID: 21300000, guid: 846b69e8ef1497a4e9f213b6441b7b48, type: 3}
+  - {fileID: 21300000, guid: 43278544ca298ca468426cca30b9bfd1, type: 3}
+  - {fileID: 21300000, guid: 845695ab0c2279845808c756d9ea424d, type: 3}
   - {fileID: 21300000, guid: fd2ff0740369ce54ebe285cc5afa4140, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: adff18ab8d446a54993fe48c8a3d1aa4, type: 3}
+  - {fileID: 21300000, guid: 26fd68c5774ffaa4088563fa2a288f25, type: 3}
   - {fileID: 21300000, guid: 99ae6c7dd958d524e9a87e6705503ea8, type: 3}
   - {fileID: 21300000, guid: d09d9400f86732846a4e3b776ca5ebc4, type: 3}
   - {fileID: 21300000, guid: 1257856088569b14bbf019e3c1cb8d27, type: 3}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: af36c81f25d85434bbb7ef117f3fd895, type: 3}
   - {fileID: 21300000, guid: 0fea0745eedc5144da4cc2812841c4a1, type: 3}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 3666b44287d314d418837ca867161747, type: 3}
   - {fileID: 21300000, guid: 2ebfb4118d1f2a44f839aa93ad2fc28d, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: f7a576fc9230a7647b738d6379d69459, type: 3}
+  - {fileID: 21300000, guid: cc9c42c51b3870042b52936540885396, type: 3}
+  - {fileID: 21300000, guid: c60fca9362ed1e047ab7651e1d16243a, type: 3}
+  - {fileID: 21300000, guid: 6fd92f5fb40132e41ab0c87fca9bb06b, type: 3}
+  - {fileID: 21300000, guid: 87aed9a785fae5443ae00a2ed725e273, type: 3}
+  - {fileID: 21300000, guid: ef1bb0c60f7c3b846b5ce54680ebd725, type: 3}
+  - {fileID: 21300000, guid: 2905a197b1afa3446878dc74cd8a0eb2, type: 3}
+  - {fileID: 21300000, guid: e712fe9c28bd6904e972050f4ed16fbf, type: 3}
+  - {fileID: 21300000, guid: 3470e89603f5ee84a9d791ccc149a2ac, type: 3}
+  - {fileID: 21300000, guid: ef6018a0b89b6034bbcc3cd0c24943fa, type: 3}
+  - {fileID: 21300000, guid: 1ec6c73d19c0ab743873d0d6c3fef822, type: 3}
+  - {fileID: 21300000, guid: 8f529e5b251c0994790359f21cd9940d, type: 3}
+  - {fileID: 21300000, guid: fca0a1c8beefba44789e8c5a94eb44cb, type: 3}
+  - {fileID: 21300000, guid: 72cf7a92f72fba84eb9c28089a016d76, type: 3}
+  - {fileID: 21300000, guid: 7b86bbb8359a2ef4aaa82c76c92ed7da, type: 3}
+  - {fileID: 21300000, guid: a09ad69e94e81bc4881276eea339bf05, type: 3}
+  - {fileID: 21300000, guid: c60631a5d9a86334490ea0f56536615b, type: 3}
+  - {fileID: 21300000, guid: a327e45181de8ce478bd1594529ac93b, type: 3}
+  - {fileID: 21300000, guid: a87eed97991e3b74abc98987fb70f802, type: 3}
+  - {fileID: 21300000, guid: b5deb342bb4daf541981386a0fce455b, type: 3}
+  - {fileID: 21300000, guid: ec7d36558ab27644f8faa650f54dff14, type: 3}
   znakZapytania: {fileID: 21300000, guid: 97e380738fe7c5948a12b289afb53afe, type: 3}
   rodzic: {fileID: 1937840087}
 --- !u!4 &1664539910
@@ -4217,6 +5581,83 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1665519456
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1665519458}
+  - component: {fileID: 1665519457}
+  - component: {fileID: 1665519459}
+  m_Layer: 0
+  m_Name: SiecMeczu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1665519457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665519456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 4090061839
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!4 &1665519458
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665519456}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1665519459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665519456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ba9f5293f78eb7429cc395eb4d04797, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SiecMeczu
+  ShowTopMostFoldoutHeaderGroup: 1
+  gracze:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
 --- !u!1 &1697821071
 GameObject:
   m_ObjectHideFlags: 0
@@ -4615,3 +6056,4 @@ SceneRoots:
   - {fileID: 506394477}
   - {fileID: 1664539910}
   - {fileID: 723063655}
+  - {fileID: 1665519458}

@@ -220,7 +220,7 @@ public class Pocisk : MonoBehaviour
         Material m;
         if (materialy.TryGetValue(klucz, out m) && m != null)
             return m;
-        m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        m = Shadery.Material("Universal Render Pipeline/Lit");
         m.name = "Pocisk";
         m.SetColor("_BaseColor", kolor);
         m.SetFloat("_Metallic", metal);

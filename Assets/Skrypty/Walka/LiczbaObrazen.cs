@@ -63,8 +63,8 @@ public class LiczbaObrazen : MonoBehaviour
         czas += Time.deltaTime;
         transform.position += predkosc * Time.deltaTime;
         predkosc *= 0.96f;
-        if (Camera.main != null)
-            transform.rotation = Camera.main.transform.rotation;
+        if (WidokWalki.Kamera != null)
+            transform.rotation = WidokWalki.Kamera.transform.rotation;
         Color c = kolor;
         c.a = Mathf.Clamp01(1.6f - czas / zycie * 1.6f);
         tekst.color = c;

@@ -31,12 +31,17 @@ public class HudGry : MonoBehaviour
 
     Gra gra;
     RectTransform obszar;
-    Text runda, zycie, zloto, poziom, seria;
+    Text runda, zycie, zloto, poziom, seria, napisPD;
+    Image paskPD;                // wypełnienie paska PD pod medalionem poziomu
+    // wnętrze rowka paska PD na grafice tła; czesc 0-1 = ile wypełnione
+    static Rect PasekPD(float czesc) { return new Rect(306, 1046, Mathf.Max(10f, 94f * czesc), 10); }
+    RectTransform obszarEtapu;
     Image ikonaSerii, pigulka;
     Button przyciskPD, przyciskOdswiez;
     readonly List<Karta> karty = new List<Karta>();
     PanelOpisuUI opis;           // wygląd paneli bohatera i przedmiotu
     PlanerDruzyn planer;
+    RectTransform monetaHud;     // ikona złota (podpowiedź dochodu po najechaniu)
     Image podpowiedz;            // co dają PD / odświeżenie sklepu (po najechaniu)
     Text podpowiedzTekst;
     // cechy drużyny: kółka w prawym panelu (do 8), odświeżane co chwilę
@@ -50,6 +55,10 @@ public class HudGry : MonoBehaviour
     PrzeciaganieJednostek przeciaganie;
     // ekwipunek: 9 kwadratów po lewej (40x40 px grafiki, co 50 px)
     readonly List<Image> slotyPrzedmiotow = new List<Image>();
+    // usuwaczka: stały "przedmiot" nad ekwipunkiem - przeciągnięta na bohatera zdejmuje mu przedmioty do ekwipunku,
+    // sama się nie zużywa
+    Image usuwaczka;
+    bool niesieUsuwaczke;
     Image niesionyPrzedmiot;      // ikona pod kursorem przy przeciąganiu
     int niesionyZ = -1;           // z którego miejsca ekwipunku
     JednostkaBojowa podNiesionym; // na kogo trafi po puszczeniu
@@ -83,8 +92,10 @@ public class HudGry : MonoBehaviour
         if (czcionka == null)
             czcionka = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         Zbuduj();
+        gameObject.AddComponent<MenuPauzy>();   // ESC: pauza, ustawienia, wyjście
         if (gra != null)
             gra.Zmiana += Odswiez;
+        Walka.WalkaRozpoczeta += OdswiezCechy;   // cechy z planszy, na której właśnie startuje walka
         Odswiez();
     }
 
@@ -92,6 +103,7 @@ public class HudGry : MonoBehaviour
     {
         if (gra != null)
             gra.Zmiana -= Odswiez;
+        Walka.WalkaRozpoczeta -= OdswiezCechy;
     }
 
     // ---------- budowa ----------
@@ -121,25 +133,45 @@ public class HudGry : MonoBehaviour
         t.raycastTarget = false;
 
         runda = Napis("Runda", new Rect(700, 0, 300, 44), 34, Zloty, TextAnchor.MiddleLeft, FontStyle.Bold);
+        // obszar najechania na numer etapu (podpowiedź: rundy etapu, co dalej) - bez paska graczy obok
+        obszarEtapu = Obraz("Etap_Najechanie", new Rect(690, 0, 135, 46), null, new Color(1f, 1f, 1f, 0f)).rectTransform;
         zycie = Napis("Zycie", new Rect(1718, 40, 165, 110), 62, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
 
-        Image ikona = Obraz("Moneta", new Rect(936, 904, 32, 32), moneta, Color.white);
+        Image ikona = Obraz("Moneta", new Rect(936, 886, 32, 32), moneta, Color.white);
+        monetaHud = ikona.rectTransform;
         ikona.raycastTarget = false;
         ikona.preserveAspect = true;
         // żółta liczba z ciemnym obrysem, jak na grafice złota
-        zloto = Napis("Zloto", new Rect(972, 903, 90, 34), 27, new Color(1f, 0.84f, 0.3f), TextAnchor.MiddleLeft, FontStyle.Bold);
+        zloto = Napis("Zloto", new Rect(972, 885, 90, 34), 27, new Color(1f, 0.84f, 0.3f), TextAnchor.MiddleLeft, FontStyle.Bold);
         Outline obrys = zloto.gameObject.AddComponent<Outline>();
         obrys.effectColor = new Color(0.25f, 0.13f, 0.05f);
         obrys.effectDistance = new Vector2(2f, -2f);
 
         // seria: szara pigułka z płomieniem (wygrane) albo kroplą (przegrane) i liczbą
-        pigulka = Obraz("Seria", new Rect(1070, 893, 64, 30), null, new Color(0.85f, 0.85f, 0.85f));
+        pigulka = Obraz("Seria", new Rect(1070, 875, 64, 30), null, new Color(0.85f, 0.85f, 0.85f));
         pigulka.raycastTarget = false;
-        ikonaSerii = Obraz("Seria_Ikona", new Rect(1074, 895, 26, 26), ogien, Color.white);
+        ikonaSerii = Obraz("Seria_Ikona", new Rect(1074, 877, 26, 26), ogien, Color.white);
         ikonaSerii.raycastTarget = false;
-        seria = Napis("Seria_Liczba", new Rect(1100, 893, 32, 30), 20, new Color(0.25f, 0.25f, 0.25f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        seria = Napis("Seria_Liczba", new Rect(1100, 875, 32, 30), 20, new Color(0.25f, 0.25f, 0.25f), TextAnchor.MiddleCenter, FontStyle.Bold);
 
-        poziom = Napis("Poziom", new Rect(285, 952, 125, 112), 28, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal);
+        // poziom: duża cyfra w medalionie z biretem (grafika tła), pod nią pasek PD
+        poziom = Napis("Poziom", new Rect(318, 976, 68, 40), 34, new Color(1f, 0.93f, 0.7f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        poziom.raycastTarget = false;
+        Outline obrysPoziomu = poziom.gameObject.AddComponent<Outline>();
+        obrysPoziomu.effectColor = new Color(0.05f, 0.06f, 0.15f);
+        obrysPoziomu.effectDistance = new Vector2(2f, -2f);
+        Text etykietaPoziomu = Napis("Poziom_Etykieta", new Rect(318, 1012, 68, 14), 10, new Color(0.95f, 0.82f, 0.45f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        etykietaPoziomu.text = "POZIOM";
+        etykietaPoziomu.raycastTarget = false;
+        paskPD = Obraz("Poziom_PD", PasekPD(0f), PanelOpisuUI.Zaokraglony, new Color(0.38f, 0.78f, 1f));
+        paskPD.type = Image.Type.Sliced;
+        paskPD.pixelsPerUnitMultiplier = 3f;
+        paskPD.raycastTarget = false;
+        napisPD = Napis("Poziom_PD_Napis", new Rect(305, 1043, 96, 16), 12, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+        napisPD.raycastTarget = false;
+        Outline obrysPD = napisPD.gameObject.AddComponent<Outline>();
+        obrysPD.effectColor = new Color(0f, 0f, 0f, 0.8f);
+        obrysPD.effectDistance = new Vector2(1f, -1f);
         przyciskPD = Przycisk("PD", new Rect(421, 950, 85, 48), "Kup PD", 18, () => gra.KupPD());
         przyciskOdswiez = Przycisk("Odswiez", new Rect(421, 1015, 85, 47), "Odśwież", 18, () => gra.Odswiez());
         // koszt pod napisem: moneta i liczba złota
@@ -148,6 +180,9 @@ public class HudGry : MonoBehaviour
 
         for (int i = 0; i < MiejscaKart.Length; i++)
             karty.Add(ZbudujKarte(i));
+        usuwaczka = Obraz("Usuwaczka", new Rect(14, 290, 38, 38), Resources.Load<Sprite>("Ikony/Usuwaczka"), Color.white);
+        usuwaczka.preserveAspect = true;
+        usuwaczka.raycastTarget = true;
         for (int i = 0; i < Przedmioty.MaksWEkwipunku; i++)
         {
             Image s = Obraz("Przedmiot_" + i, new Rect(14, 345 + 50 * i, 38, 38), null, Color.white);
@@ -186,6 +221,7 @@ public class HudGry : MonoBehaviour
         podpowiedz.type = Image.Type.Sliced;
         podpowiedz.color = new Color(0.09f, 0.08f, 0.075f, 0.96f);
         podpowiedz.raycastTarget = false;
+        podpowiedz.rectTransform.pivot = Vector2.zero;
         podpowiedz.rectTransform.anchorMin = podpowiedz.rectTransform.anchorMax = new Vector2(421f / W, 1f - 938f / H);
         podpowiedz.rectTransform.pivot = Vector2.zero;
         podpowiedzTekst = new GameObject("Tekst", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
@@ -260,7 +296,7 @@ public class HudGry : MonoBehaviour
     // aktywne najpierw (wyższy próg, więcej bohaterów), potem zaczęte
     void OdswiezCechy()
     {
-        Dictionary<Cecha, int> ile = CechyDruzyny.Policz(Strona.Gracz);
+        Dictionary<Cecha, int> ile = CechyDruzyny.Policz(Walka.MojaStrona);
         List<Cecha> lista = new List<Cecha>(ile.Keys);
         lista.Sort((a, b) =>
         {
@@ -378,7 +414,8 @@ public class HudGry : MonoBehaviour
             planer.Podpowiedz(opis, Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(-1f, -1f));
             return;
         }
-        bool planowanie = Walka.Instancja == null || Walka.Instancja.Faza == FazaRundy.Planowanie;
+        // sklep, PD i odświeżanie działają też w trakcie walki (jak w TFT) - nie w podglądzie cudzej planszy i po odpadnięciu
+        bool planowanie = !PodgladPlanszy.Aktywny && !gra.KoniecGry;
         przyciskPD.interactable = planowanie && gra.Zloto >= gra.kosztPD && gra.PDDoNastepnego > 0;
         przyciskOdswiez.interactable = planowanie && gra.Zloto >= gra.kosztOdswiezenia;
         Vector2 mysz = Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(-1f, -1f);
@@ -416,8 +453,8 @@ public class HudGry : MonoBehaviour
         }
 
         zegarCech -= Time.unscaledDeltaTime;
-        // w walce liczniki zostają jak na starcie (polegli dalej się liczą)
-        if (zegarCech <= 0f && (Walka.Instancja == null || !Walka.Instancja.TrwaWalka))
+        // w walce i zaraz po niej liczniki zostają jak na starcie (polegli dalej się liczą) - odświeżanie tylko w planowaniu
+        if (zegarCech <= 0f && (Walka.Instancja == null || Walka.Instancja.Faza == FazaRundy.Planowanie))
         {
             zegarCech = 0.25f;
             OdswiezCechy();
@@ -558,14 +595,57 @@ public class HudGry : MonoBehaviour
         zKlikniecia = klik;
         weszloWPanel = false;
         // przy bohaterze: punkt nad jego środkiem
-        Camera kam = Camera.main;
+        Camera kam = WidokWalki.Kamera;
         Vector3 p = kam != null ? kam.WorldToScreenPoint(jb.PunktCelowania + Vector3.up * 0.3f) : Vector3.zero;
         przypietyPunkt = p.z > 0f ? (Vector2)p : (Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero);
     }
 
     // ekwipunek: najechanie (zwraca miejsce pod kursorem), złapanie i upuszczenie na bohatera
+    // usuwaczka: przeciąganie na bohatera; true - trzymana (reszta obsługi przedmiotów czeka)
+    bool ObslugaUsuwaczki(Vector2 mysz, bool trzymaJednostke)
+    {
+        Mouse m = Mouse.current;
+        if (usuwaczka == null || m == null)
+            return false;
+        bool nad = RectTransformUtility.RectangleContainsScreenPoint(usuwaczka.rectTransform, mysz, null);
+        if (!niesieUsuwaczke)
+        {
+            if (nad && niesionyZ < 0 && !trzymaJednostke && m.leftButton.wasPressedThisFrame)
+            {
+                niesieUsuwaczke = true;
+                niesionyPrzedmiot.sprite = usuwaczka.sprite;
+                niesionyPrzedmiot.gameObject.SetActive(true);
+                usuwaczka.color = new Color(1f, 1f, 1f, 0.3f);
+            }
+            else if (nad && niesionyZ < 0)
+                PokazPodpowiedz("<size=22><b>Usuwaczka</b></size>\nPrzeciągnij na bohatera, żeby zdjąć jego przedmioty do ekwipunku. " +
+                    "Nie zużywa się.\n<color=#A8A8A8>W walce działa tylko na bohaterów na ławce.</color>", new Vector2(14f, 284f));   // nad ikoną
+            return niesieUsuwaczke;
+        }
+        niesionyPrzedmiot.rectTransform.position = mysz;
+        JednostkaBojowa jb = BohaterPodKursorem(mysz, true);
+        bool mozna = jb != null && gra.MoznaZdjacPrzedmioty(jb);
+        niesionyPrzedmiot.color = jb != null && !mozna ? new Color(1f, 0.45f, 0.45f) : Color.white;
+        if (!m.leftButton.isPressed)
+        {
+            if (mozna)
+            {
+                FalaDzwieku.Wypusc(jb.transform.position, 0.9f, new Color(1f, 0.55f, 0.6f));
+                gra.ZdejmijPrzedmioty(jb);
+            }
+            niesieUsuwaczke = false;
+            niesionyPrzedmiot.gameObject.SetActive(false);
+            niesionyPrzedmiot.color = Color.white;
+            usuwaczka.color = Color.white;
+            OdswiezPrzedmioty();
+        }
+        return true;
+    }
+
     int ObslugaPrzedmiotow(Vector2 mysz, bool trzymaJednostke)
     {
+        if (ObslugaUsuwaczki(mysz, trzymaJednostke))
+            return -1;
         int nad = -1;
         for (int i = 0; i < slotyPrzedmiotow.Count && i < gra.Ekwipunek.Count; i++)
             if (RectTransformUtility.RectangleContainsScreenPoint(slotyPrzedmiotow[i].rectTransform, mysz, null))
@@ -655,7 +735,7 @@ public class HudGry : MonoBehaviour
 
     JednostkaBojowa BohaterPodKursorem(Vector2 mysz, bool mimoUI = false)
     {
-        Camera kam = Camera.main;
+        Camera kam = WidokWalki.Kamera;
         if (kam == null || mysz.x < 0f)
             return null;
         // kursor nad interfejsem (przyciski, karty) - nie patrzymy na planszę pod spodem
@@ -677,7 +757,8 @@ public class HudGry : MonoBehaviour
             if (pole != null && pole.Jednostka != null)
                 jb = pole.Jednostka.GetComponent<JednostkaBojowa>();
         }
-        return jb != null && jb.Zyje && jb.statystyki != null && !jb.celTreningowy ? jb : null;
+        // pionki (cele treningowe) też - po najechaniu widać ich życie i statystyki; w Debug zostają bez opisu
+        return jb != null && jb.Zyje && jb.statystyki != null && (!jb.celTreningowy || (gra != null && gra.Mecz)) ? jb : null;
     }
 
     void Odswiez()
@@ -687,7 +768,13 @@ public class HudGry : MonoBehaviour
         runda.text = gra.Etap + " - " + gra.Runda;
         zycie.text = gra.Zycie.ToString();
         zloto.text = gra.Zloto.ToString();
-        poziom.text = "Poziom\n" + gra.Poziom + "\n" + (gra.PDDoNastepnego > 0 ? gra.PD + "/" + gra.PDDoNastepnego : "max");
+        poziom.text = gra.Poziom.ToString();
+        bool maks = gra.PDDoNastepnego <= 0;
+        float czesc = maks ? 1f : Mathf.Clamp01((float)gra.PD / gra.PDDoNastepnego);
+        Ustaw(paskPD.rectTransform, PasekPD(czesc));
+        paskPD.enabled = czesc > 0f;
+        paskPD.color = maks ? new Color(1f, 0.8f, 0.3f) : new Color(0.38f, 0.78f, 1f);
+        napisPD.text = maks ? "MAX" : gra.PD + "/" + gra.PDDoNastepnego + " PD";
         int s = gra.Seria;
         bool jestSeria = Mathf.Abs(s) >= 2;
         pigulka.enabled = ikonaSerii.enabled = seria.enabled = jestSeria;
@@ -821,11 +908,24 @@ public class HudGry : MonoBehaviour
     {
         bool nadPD = RectTransformUtility.RectangleContainsScreenPoint((RectTransform)przyciskPD.transform, mysz, null);
         bool nadOdsw = !nadPD && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)przyciskOdswiez.transform, mysz, null);
+        bool nadZlotem = !nadPD && !nadOdsw && (RectTransformUtility.RectangleContainsScreenPoint(zloto.rectTransform, mysz, null)
+            || (monetaHud != null && RectTransformUtility.RectangleContainsScreenPoint(monetaHud, mysz, null)));
+        if (obszarEtapu != null && RectTransformUtility.RectangleContainsScreenPoint(obszarEtapu, mysz, null))
+        {
+            PokazPodpowiedz(OpisEtapu(), new Vector2(690f, 112f), true);   // pod napisem rundy
+            return;
+        }
+        if (nadZlotem)
+        {
+            PokazPodpowiedz(OpisZlota(), new Vector2(936f, 892f));
+            return;
+        }
         if (!nadPD && !nadOdsw)
         {
             podpowiedz.gameObject.SetActive(false);
             return;
         }
+        podpowiedz.rectTransform.anchorMin = podpowiedz.rectTransform.anchorMax = new Vector2(421f / W, 1f - 938f / H);
         System.Text.StringBuilder b = new System.Text.StringBuilder();
         int koszt = nadPD ? gra.kosztPD : gra.kosztOdswiezenia;
         b.Append("<size=22><b>").Append(nadPD ? "Kup PD" : "Odśwież sklep").Append("</b></size>   <color=#FFD54F><b>")
@@ -856,12 +956,127 @@ public class HudGry : MonoBehaviour
                     .Append(sz[k] > 0 ? "<b>" + sz[k] + "%</b>" : "<color=#6A6A6A>0%</color>").Append(k < 4 ? "    " : "");
         }
         if (!planowanie)
-            b.Append("\n<color=#FF7A6A>Dostępne tylko w fazie planowania.</color>");
+            b.Append("\n<color=#FF7A6A>Niedostępne podczas podglądu cudzej planszy i po odpadnięciu.</color>");
         else if (gra.Zloto < koszt && !(nadPD && gra.PDDoNastepnego == 0))
             b.Append("\n<color=#FF7A6A>Brakuje ").Append(koszt - gra.Zloto).Append(" złota.</color>");
         podpowiedzTekst.text = b.ToString();
         float szer = 420f;
         float wys = podpowiedzTekst.cachedTextGenerator.GetPreferredHeight(podpowiedzTekst.text, podpowiedzTekst.GetGenerationSettings(new Vector2(szer - 32f, 0f))) / podpowiedzTekst.pixelsPerUnit;
+        podpowiedz.rectTransform.sizeDelta = new Vector2(szer, wys + 26f);
+        podpowiedz.gameObject.SetActive(true);
+        podpowiedz.transform.SetAsLastSibling();
+    }
+
+    // dochód po rundzie: skąd ile złota (podstawa, odsetki, seria, Prezes), seria i co dalej
+    string OpisZlota()
+    {
+        System.Text.StringBuilder b = new System.Text.StringBuilder();
+        int zl = gra.Zloto;
+        int odsetki = Mathf.Min(gra.maksOdsetki, zl / 10);
+        Dictionary<Cecha, int> cechy = CechyDruzyny.Policz(Strona.Gracz);
+        int prezesow;
+        cechy.TryGetValue(Cecha.Prezes, out prezesow);
+        int prezes = CechyDruzyny.Poziom(Cecha.Prezes, prezesow);
+        int s = gra.Seria;
+        // premia za serię liczona po wyniku następnej walki (jak w grze): seria trwa dalej albo zaczyna się od nowa
+        int dalejWyg = s > 0 ? s + 1 : 1, dalejPrz = s < 0 ? s - 1 : -1;
+        // runda treningowa nie zmienia serii
+        if (gra.RundaPvE)
+            dalejWyg = dalejPrz = s;
+        int premiaWyg = Gra.PremiaZaSerie(dalejWyg), premiaPrz = Gra.PremiaZaSerie(dalejPrz);
+        b.Append("<size=22><b>Złoto</b></size>   <color=#FFD54F><b>").Append(zl).Append("</b></color>\n");
+        b.Append("Po rundzie dostaniesz:\n");
+        b.Append("  • podstawa  <color=#FFD54F><b>+").Append(gra.dochodZaRunde).Append("</b></color>\n");
+        b.Append("  • odsetki  <color=#FFD54F><b>+").Append(odsetki).Append("</b></color>  <color=#A8A8A8>(1 za każde 10 złota, maks. ").Append(gra.maksOdsetki).Append(")</color>\n");
+        if (prezes > 0)
+            b.Append("  • Prezes  <color=#FFD54F><b>+").Append(prezes).Append("</b></color>  <color=#A8A8A8>(").Append(prezesow).Append(" na planszy)</color>\n");
+        b.Append("  • seria  <color=#FFD54F><b>+").Append(premiaWyg).Append("</b></color> po wygranej / <color=#FFD54F><b>+").Append(premiaPrz).Append("</b></color> po przegranej\n");
+        int bez = gra.dochodZaRunde + odsetki + prezes;
+        b.Append("Razem: <color=#FFD54F><b>").Append(bez + premiaWyg).Append("</b></color> po wygranej, <color=#FFD54F><b>").Append(bez + premiaPrz).Append("</b></color> po przegranej\n");
+        b.Append("\nSeria: ").Append(s > 0 ? "<color=#8EE58E><b>" + s + " " + (s == 1 ? "wygrana" : s < 5 ? "wygrane" : "wygranych") + " z rzędu</b></color>"
+            : s < 0 ? "<color=#FF8A80><b>" + (-s) + " " + (-s == 1 ? "przegrana" : -s < 5 ? "przegrane" : "przegranych") + " z rzędu</b></color>" : "brak");
+        if (odsetki < gra.maksOdsetki)
+            b.Append("\n<color=#A8A8A8>Do kolejnej złotówki odsetek brakuje ").Append(10 - zl % 10).Append(" złota.</color>");
+        else
+            b.Append("\n<color=#8EE58E>Masz maksymalne odsetki.</color>");
+        b.Append("\n<color=#A8A8A8>Wygrane z rzędu 2-3: +1, 4: +2, 5+: +3.\nPrzegrane z rzędu 3-4: +1, 5+: +2.\nRundy treningowe nie zmieniają serii.</color>");
+        if (gra.Mecz && gra.Ustawienia.tryb == TrybGry.Singleplayer)
+            b.Append("\n<color=#A8A8A8>Do tego złoto ze złotych kul z pokonanych przeciwników.</color>");
+        return b.ToString();
+    }
+
+    // podpowiedź etapu: rundy tego etapu (która teraz), obrażenia za przegraną, co dalej
+    string OpisEtapu()
+    {
+        System.Text.StringBuilder b = new System.Text.StringBuilder();
+        if (!gra.Mecz)
+            return "<size=22><b>Debug</b></size>\nPiaskownica - bez etapów. SPACJA: walka, R: nowa runda.";
+        bool solo = gra.Ustawienia.tryb == TrybGry.Singleplayer;
+        int e = gra.Etap, ile = gra.RundWEtapie(e), ost = gra.Ustawienia.ostatniEtap;
+        b.Append("<size=22><b>Etap ").Append(e).Append("</b></size>   runda <b>").Append(gra.Runda).Append(" z ").Append(ile).Append("</b>");
+        if (ost > 0)
+            b.Append("   <color=#A8A8A8>(etapów: ").Append(ost).Append(")</color>");
+        b.Append("\n");
+        for (int r = 1; r <= ile; r++)
+        {
+            bool teraz = r == gra.Runda;
+            b.Append(teraz ? "<color=#FFD54F><b>▶ " : "   ").Append(e).Append("-").Append(r).Append("  ").Append(RodzajRundy(e, r, solo)).Append(teraz ? "</b></color>" : "").Append("\n");
+        }
+        if (solo)
+            b.Append("Przegrana zabiera szansę (w treningu - nie). Zostało szans: <color=#FF8A80><b>").Append(gra.Zycie).Append("</b></color>\n");
+        else
+        {
+            int podstawa = gra.ObrazeniaPorazki(false, 0);
+            b.Append("Przegrana: <color=#FF8A80><b>").Append(podstawa).Append("</b></color> + żywe jednostki rywala\n");
+            b.Append("<color=#A8A8A8>Po rundzie treningowej najsłabszy dostaje stypendium socjalne.</color>\n");
+        }
+        if (ost <= 0 || e < ost)
+        {
+            b.Append("<color=#A8A8A8>Następny etap ").Append(e + 1).Append(": ").Append(gra.RundWEtapie(e + 1)).Append(" rund, na start wybór składnika.");
+            if (!solo)
+                b.Append(" Przegrana: ").Append(gra.ObrazeniaPorazki(false, 0) + PodstawaNastepnego(e + 1)).Append(" + żywi.");
+            b.Append("</color>");
+        }
+        else
+            b.Append("<color=#FFD54F>Ostatni etap!</color>");
+        return b.ToString();
+    }
+
+    // podstawa obrażeń kolejnego etapu (różnica względem obecnego - ObrazeniaPorazki liczy dla bieżącego etapu)
+    int PodstawaNastepnego(int etap)
+    {
+        int[] p = { 0, 2, 5, 8, 10, 12, 15 };
+        int teraz = p[Mathf.Clamp(gra.Etap - 1, 0, p.Length - 1)], potem = p[Mathf.Clamp(etap - 1, 0, p.Length - 1)];
+        return potem - teraz;
+    }
+
+    string RodzajRundy(int e, int r, bool solo)
+    {
+        int ile = gra.RundWEtapie(e), ost = gra.Ustawienia.ostatniEtap;
+        if (e == 1)
+            return "runda treningowa <color=#A8A8A8>(łup: składnik + złoto)</color>";
+        if (solo)
+        {
+            if (ost > 0 && e == ost && r == ile)
+                return "<color=#FFD54F>FINAŁ</color> - wygraj i koniec gry";
+            if (r == ile)
+                return "<color=#FFB74D>szef etapu</color> <color=#A8A8A8>(więcej łupu)</color>";
+            return "bot" + (r == 1 ? " <color=#A8A8A8>(wybór składnika)</color>" : "");
+        }
+        if (r == ile && (ost <= 0 || e < ost))
+            return "runda treningowa" + (e >= 2 ? ": słaba drużyna" : "") + " <color=#A8A8A8>(łup: " + (e <= 4 ? "2 składniki + 2 zł" : "gotowy przedmiot + 3 zł") + ")</color>";
+        return "walka z graczem" + (r == 1 ? " <color=#A8A8A8>(wybór składnika)</color>" : "");
+    }
+
+
+    // wspólny dymek: tekst nad podanym punktem HUD (piksele grafiki tła), dopasowana wysokość
+    void PokazPodpowiedz(string tekst, Vector2 punktDolnyLewy, bool wDol = false)
+    {
+        podpowiedz.rectTransform.pivot = wDol ? new Vector2(0f, 1f) : Vector2.zero;   // wDol: punkt to lewy GÓRNY róg
+        podpowiedz.rectTransform.anchorMin = podpowiedz.rectTransform.anchorMax = new Vector2(punktDolnyLewy.x / W, 1f - punktDolnyLewy.y / H);
+        podpowiedzTekst.text = tekst;
+        float szer = 440f;
+        float wys = podpowiedzTekst.cachedTextGenerator.GetPreferredHeight(tekst, podpowiedzTekst.GetGenerationSettings(new Vector2(szer - 32f, 0f))) / podpowiedzTekst.pixelsPerUnit;
         podpowiedz.rectTransform.sizeDelta = new Vector2(szer, wys + 26f);
         podpowiedz.gameObject.SetActive(true);
         podpowiedz.transform.SetAsLastSibling();

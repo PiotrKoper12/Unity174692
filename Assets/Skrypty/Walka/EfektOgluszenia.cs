@@ -18,7 +18,7 @@ public class EfektOgluszenia : MonoBehaviour
         if (material == null)
         {
             Color zolty = new Color(1f, 0.85f, 0.1f);
-            material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            material = Shadery.Material("Universal Render Pipeline/Unlit");
             material.name = "Gwiazdka";
             material.SetColor("_BaseColor", zolty);
         }

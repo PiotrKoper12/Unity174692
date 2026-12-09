@@ -131,7 +131,7 @@ public class EfektLasera : MonoBehaviour
                 t.SetPixel(x, y, new Color(1f, 1f, 1f, a * a));
             }
         t.Apply();
-        Material m = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+        Material m = Shadery.Material("Universal Render Pipeline/Particles/Unlit");
         m.name = "Laser";
         m.SetTexture("_BaseMap", t);
         m.SetFloat("_Surface", 1f);

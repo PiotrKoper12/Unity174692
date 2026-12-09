@@ -137,7 +137,7 @@ public class EfektDeszczu : MonoBehaviour
     {
         if (matKuli == null)
         {
-            matKuli = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            matKuli = Shadery.Material("Universal Render Pipeline/Lit");
             Color z = new Color(1f, 0.75f, 0.2f);
             matKuli.SetColor("_BaseColor", z);
             matKuli.EnableKeyword("_EMISSION");
@@ -165,7 +165,7 @@ public class EfektDeszczu : MonoBehaviour
 
     static Material Przezroczysty(string nazwa, UnityEngine.Rendering.BlendMode docelowy)
     {
-        Material m = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+        Material m = Shadery.Material("Universal Render Pipeline/Particles/Unlit");
         m.name = nazwa;
         m.SetTexture("_BaseMap", Texture2D.whiteTexture);
         m.SetFloat("_Surface", 1f);

@@ -19,7 +19,7 @@ public class FalaDzwieku : MonoBehaviour
         f.linia = g.AddComponent<LineRenderer>();
         if (material == null)
         {
-            material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            material = Shadery.Material("Universal Render Pipeline/Unlit");
             material.name = "Fala";
             material.SetFloat("_Surface", 1f);   // przezroczysty
             material.SetFloat("_Blend", 0f);

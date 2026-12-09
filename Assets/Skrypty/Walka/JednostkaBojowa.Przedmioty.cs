@@ -147,7 +147,7 @@ public partial class JednostkaBojowa
             for (int i = 0; i < 2 * dyski; i++)
             {
                 Przedmiot p;
-                do p = gotowe[Random.Range(0, gotowe.Count)]; while (p.Equals(Dysk));
+                do p = gotowe[Los.Walka.Range(0, gotowe.Count)]; while (p.Equals(Dysk));
                 przedmiotyDysku.Add(p);
             }
             PrzeliczStatystyki();
@@ -268,7 +268,7 @@ public partial class JednostkaBojowa
             List<JednostkaBojowa> blisko = WrogowieWPromieniu(2);
             if (blisko.Count > 0)
             {
-                JednostkaBojowa w = blisko[Random.Range(0, blisko.Count)];
+                JednostkaBojowa w = blisko[Los.Walka.Range(0, blisko.Count)];
                 w.Podpal(10f);
                 FalaDzwieku.Wypusc(w.transform.position, 0.7f, new Color(1f, 0.5f, 0.15f));
             }
@@ -374,7 +374,10 @@ public partial class JednostkaBojowa
     {
         if (!Zyje || ile <= 0f || PowtarzaRokTeraz)
             return;
+        ile *= Walka.MnoznikDogrywki;
         LiczbaObrazen.Pokaz(PunktCelowania + Vector3.up * 0.6f, ile, false, false);
+        PrzyjeteWWalce += Mathf.Min(Zdrowie + Tarcza, ile);
+        ManaZObrazen(ile, ile);
         float naTarcze = Mathf.Min(Tarcza, ile);
         Tarcza -= naTarcze;
         Zdrowie = Mathf.Max(0f, Zdrowie - (ile - naTarcze));
@@ -398,7 +401,7 @@ public partial class JednostkaBojowa
 
     bool KrytykUlta()
     {
-        return UltMozeKrytowac && Random.value < statystyki.szansaNaKrytyka;
+        return UltMozeKrytowac && Los.Walka.Value < statystyki.szansaNaKrytyka;
     }
 
     // każdy zwykły atak: mana Zestawu, Dziki sad, Sesja, Koktajl co 3. atak, Maszt 6G w drugiego wroga

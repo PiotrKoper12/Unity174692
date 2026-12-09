@@ -31,8 +31,8 @@ public class Nuta : MonoBehaviour
         czas += Time.deltaTime;
         transform.position += predkosc * Time.deltaTime;
         transform.position += Vector3.right * Mathf.Sin(czas * 6f) * 0.004f;
-        if (Camera.main != null)
-            transform.rotation = Camera.main.transform.rotation;
+        if (WidokWalki.Kamera != null)
+            transform.rotation = WidokWalki.Kamera.transform.rotation;
         Color c = tekst.color;
         c.a = Mathf.Clamp01(1.4f - czas);
         tekst.color = c;

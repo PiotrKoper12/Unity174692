@@ -164,6 +164,7 @@ public class Poradnik : MonoBehaviour
         }
 
         Guzik(pr, f, "Zamknij", new Vector2(1400 - 300, -780), new Vector2(260, 60), 28, Ukryj);
+        WskaznikVR.DostosujCanvasDoVR(cv, 2.56f, 0.00163f, 0f, 6f);
         okno.SetActive(false);
     }
 

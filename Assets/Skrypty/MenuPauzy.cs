@@ -135,6 +135,8 @@ public class MenuPauzy : MonoBehaviour
         Suwak(ustawienia, "Głośność muzyki", Muzyka.GlosnoscMuzyki, (v) => Muzyka.GlosnoscMuzyki = v);
         Suwak(ustawienia, "Głośność lektora", Muzyka.GlosnoscLektora, (v) => Muzyka.GlosnoscLektora = v);
         Guzik(ustawienia, "Wróć", () => PokazUstawienia(false));
+
+        WskaznikVR.DostosujCanvasDoVR(canvas, 2.62f, 0.00167f, -0.05f, 6f);
     }
 
     RectTransform Kolumna(Transform rodzic, string nazwa)

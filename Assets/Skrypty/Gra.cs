@@ -336,6 +336,13 @@ public class Gra : MonoBehaviour
 
     public bool Kup(int miejsce)
     {
+        Jednostka kupiona;
+        return Kup(miejsce, out kupiona);
+    }
+
+    public bool Kup(int miejsce, out Jednostka kupiona)
+    {
+        kupiona = null;
         if (PodgladPlanszy.Aktywny)
             return false;   // oglądam cudzą planszę
         if (miejsce < 0 || miejsce >= Sklep.Length || Sklep[miejsce] == null)
@@ -354,7 +361,7 @@ public class Gra : MonoBehaviour
         }
         Zloto -= koszt;
         Sklep[miejsce] = null;
-        PostawKupionego(prefab);
+        kupiona = PostawKupionego(prefab);
         return true;
     }
 
@@ -366,7 +373,7 @@ public class Gra : MonoBehaviour
             PostawKupionego(p);
     }
 
-    void PostawKupionego(GameObject prefab)
+    Jednostka PostawKupionego(GameObject prefab)
     {
         Pole lawka = Plansza.Instancja != null ? Plansza.Instancja.WolneMiejsceNaLawce(WidokWalki.Gosc ? Strona.Przeciwnik : Strona.Gracz) : null;
         GameObject g = Instantiate(prefab, rodzic);
@@ -378,6 +385,7 @@ public class Gra : MonoBehaviour
             j.PostawNa(lawka);
         SprawdzLaczenia();
         Zmienione();
+        return j != null && j.gameObject.activeInHierarchy ? j : null;
     }
 
     // stan od sędziego (mecz sieciowy)

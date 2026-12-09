@@ -40,6 +40,8 @@ public class EkranKoncaSieci : MonoBehaviour
         guzikOgladaj = Guzik("Oglądaj dalej", new Vector2(-180, -110), () => ekran.gameObject.SetActive(false));
         guzikMenu = Guzik("Menu główne", new Vector2(180, -110), DoMenu);
         ekran.gameObject.SetActive(false);
+
+        WskaznikVR.DostosujCanvasDoVR(cv, 2.66f, 0.00169f, -0.05f, 6f);
     }
 
     // odpadłem (miejsce > 1) albo wygrałem (1)

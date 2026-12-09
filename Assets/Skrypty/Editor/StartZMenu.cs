@@ -1,15 +1,12 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
-// Play w edytorze zawsze zaczyna od ekranu głównego (scena Menu), niezależnie od otwartej sceny.
-// W zbudowanej grze Menu i tak jest pierwszą sceną w Build Settings.
+// Play w edytorze uruchamia aktualnie otwartą scenę (np. Rozgrywka.unity od razu na planszy!).
 [InitializeOnLoad]
 static class StartZMenu
 {
-    const string Scena = "Assets/Sceny/Menu.unity";
-
     static StartZMenu()
     {
-        EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(Scena);
+        EditorSceneManager.playModeStartScene = null;
     }
 }

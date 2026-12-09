@@ -48,6 +48,8 @@ public class PasekGraczy : MonoBehaviour
         podpowiedzTekst.rectTransform.offsetMin = new Vector2(12, 10);
         podpowiedzTekst.rectTransform.offsetMax = new Vector2(-12, -10);
         podpowiedz.gameObject.SetActive(false);
+
+        WskaznikVR.DostosujCanvasDoVR(cv, 2.71f, 0.001725f, -0.05f, 6f);
     }
 
     void Update()
@@ -58,7 +60,7 @@ public class PasekGraczy : MonoBehaviour
         while (ikony.Count < s.gracze.Count)
             ikony.Add(NowaIkona(ikony.Count));
         ulong ja = s.NetworkManager != null ? s.NetworkManager.LocalClientId : 0;
-        Vector2 mysz = Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(-1f, -1f);
+        Vector2 mysz = WskaznikVR.PozycjaEkranowa;
         int nad = -1;
         for (int i = 0; i < ikony.Count; i++)
         {
@@ -76,11 +78,11 @@ public class PasekGraczy : MonoBehaviour
             float czesc = Mathf.Clamp01(g.zycie / (float)Mathf.Max(1, s.maksZycia.Value));
             ikony[i].pasek.rectTransform.anchorMax = new Vector2(czesc, 1f);
             ikony[i].pasek.color = Color.Lerp(new Color(0.9f, 0.3f, 0.25f), new Color(0.35f, 0.8f, 0.35f), czesc);
-            if (RectTransformUtility.RectangleContainsScreenPoint(ikony[i].rt, mysz, null))
+            if (WskaznikVR.ZawieraPunkt(ikony[i].rt, mysz))
                 nad = i;
         }
         // klik albo klawisz 1-4: podgląd planszy gracza; SPACJA - powrót do swojej
-        if (nad >= 0 && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (nad >= 0 && WskaznikVR.Klik)
             s.ProsbaPodglad(s.gracze[nad].klient);
         Keyboard kb = Keyboard.current;
         if (kb != null && !MenuPauzy.Otwarte)

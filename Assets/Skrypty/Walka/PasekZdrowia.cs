@@ -131,11 +131,14 @@ public class PasekZdrowia : MonoBehaviour
         zapamietany = Shadery.Material("Universal Render Pipeline/Unlit");
         zapamietany.name = "Pasek";
         zapamietany.SetColor("_BaseColor", kolor);
+        zapamietany.color = kolor;
         return zapamietany;
     }
 
     static void Wypelnij(Transform pasek, float ile)
     {
+        if (pasek == null)
+            return;
         ile = Mathf.Clamp01(ile);
         Vector3 s = pasek.localScale;
         s.x = Szerokosc * ile;
@@ -174,7 +177,8 @@ public class PasekZdrowia : MonoBehaviour
             Wypelnij(mana, jednostka.PostepSpecjalnego);
         // co klatkę, bo wyżej wszystkie części pasków są włączane na nowo
         UstawGwiazdki(jednostka.Gwiazdki);
-        tabliczka.gameObject.SetActive(jednostka.Sprowokowany);
+        if (tabliczka != null)
+            tabliczka.gameObject.SetActive(jednostka.Sprowokowany);
         UstawPrzedmioty();
         // wzmocniona obrona - złota ramka paska
         if (tloPaska != null)
@@ -207,7 +211,9 @@ public class PasekZdrowia : MonoBehaviour
         m = Shadery.Material("Universal Render Pipeline/Unlit");
         m.name = "Przedmiot_" + sp.name;
         m.SetTexture("_BaseMap", sp.texture);
+        m.mainTexture = sp.texture;
         m.SetColor("_BaseColor", Color.white);
+        m.color = Color.white;
         // przezroczyste rogi grafiki
         m.SetFloat("_AlphaClip", 1f);
         m.SetFloat("_Cutoff", 0.5f);
@@ -218,6 +224,8 @@ public class PasekZdrowia : MonoBehaviour
 
     void WypelnijTarcze(float od, float ile)
     {
+        if (tarcza == null)
+            return;
         ile = Mathf.Clamp(ile, 0f, 1f - od);
         Vector3 s = tarcza.localScale;
         s.x = Szerokosc * ile;

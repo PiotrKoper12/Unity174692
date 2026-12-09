@@ -309,6 +309,8 @@ public class Pojedynek : MonoBehaviour
         ekranKonca = zaslona.rectTransform;
         Rozciagnij(ekranKonca, 0);
         ekranKonca.gameObject.SetActive(false);
+
+        WskaznikVR.DostosujCanvasDoVR(canvas, 2.71f, 0.001725f, -0.05f, 6f);
     }
 
     void OdswiezUI()
@@ -320,8 +322,8 @@ public class Pojedynek : MonoBehaviour
         podpisBota.text = gra.RundaFinalu ? "FINAŁ" : szef ? "SZEF" : "";
 
         // najechanie: szczegóły rywala i rundy
-        Vector2 mysz = UnityEngine.InputSystem.Mouse.current != null ? UnityEngine.InputSystem.Mouse.current.position.ReadValue() : new Vector2(-1f, -1f);
-        bool nad = RectTransformUtility.RectangleContainsScreenPoint(kafelekBota, mysz, null);
+        Vector2 mysz = WskaznikVR.PozycjaEkranowa;
+        bool nad = WskaznikVR.ZawieraPunkt(kafelekBota, mysz);
         podpowiedz.gameObject.SetActive(nad);
         if (nad)
         {

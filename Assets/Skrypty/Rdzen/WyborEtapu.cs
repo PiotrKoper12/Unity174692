@@ -133,6 +133,8 @@ public class WyborEtapu : MonoBehaviour
         rzad.anchorMin = rzad.anchorMax = rzad.pivot = new Vector2(0.5f, 0f);
         rzad.anchoredPosition = new Vector2(0, 16);
         panel.gameObject.SetActive(false);
+
+        WskaznikVR.DostosujCanvasDoVR(cv, 2.72f, 0.00173f, -0.05f, 6f);
     }
 
     void Odswiez()

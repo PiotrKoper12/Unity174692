@@ -186,6 +186,15 @@ public class Walka : MonoBehaviour
         if (!siec && Mecz && Faza == FazaRundy.Koniec && zegar >= PrzerwaPoWalce)
             NowaRunda();
 
+        // Przycisk A na prawym kontrolerze Meta Quest: rozpoczyna walkę w planowaniu albo nową rundę po zakończeniu walki
+        if (WskaznikVR.StartWalkiLubRundyVR)
+        {
+            if (Faza == FazaRundy.Planowanie)
+                ZacznijWalke();
+            else
+                NowaRunda();
+        }
+
         Keyboard kb = Keyboard.current;
         if (kb == null || MenuPauzy.Otwarte)
             return;

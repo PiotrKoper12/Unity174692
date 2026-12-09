@@ -40,7 +40,24 @@ public class PrzeciaganieJednostek : MonoBehaviour
         panel = FindAnyObjectByType<PanelPostaci>();
     }
 
-    // panel postaci daje nową jednostkę - od razu trzymamy ją pod kursorem
+    // złapanie istniejącej jednostki (np. świeżo kupionej karty ze sklepu przy przytrzymaniu spustu VR)
+    public void ZlapKupiona(Jednostka j)
+    {
+        if (j == null)
+            return;
+        trzymana = j;
+        nowa = false;
+        celUpuszczenia = j.Pole;
+        WlaczCollidery(trzymana, false);
+        if (podKursorem != null)
+        {
+            podKursorem.Podswietl(Podswietlenie.Brak);
+            podKursorem = null;
+        }
+        if (trzymana.Pole != null)
+            trzymana.Pole.Podswietl(Podswietlenie.Wybrane);
+        WskaznikVR.Wibruj(0.35f, 0.045f, 0.55f);
+    }
     public void ZacznijPrzeciaganie(Jednostka j)
     {
         trzymana = j;
@@ -56,19 +73,22 @@ public class PrzeciaganieJednostek : MonoBehaviour
 
     void Update()
     {
-        if (plansza == null || kamera == null || Mouse.current == null)
+        if (plansza == null || kamera == null)
+            return;
+        if (!WskaznikVR.CzyVR && Mouse.current == null)
             return;
 
-        Vector2 mysz = Mouse.current.position.ReadValue();
-        bool klik = Mouse.current.leftButton.wasPressedThisFrame;
-        bool puszczony = Mouse.current.leftButton.wasReleasedThisFrame;
-        Ray promien = (WidokWalki.Gosc ? WidokWalki.Kamera : kamera).ScreenPointToRay(mysz);
+        Camera aktywnaKamera = WidokWalki.Gosc && WidokWalki.Kamera != null ? WidokWalki.Kamera : kamera;
+        Vector2 mysz = WskaznikVR.PozycjaEkranowa;
+        bool klik = WskaznikVR.Klik;
+        bool puszczony = WskaznikVR.Puszczony;
+        Ray promien = WskaznikVR.Promien(aktywnaKamera);
 
         if (trzymana == null)
         {
             PodswietlPodKursorem(promien);
             // klik w interfejs (HUD, sklep) nie łapie jednostek pod spodem
-            bool nadUI = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+            bool nadUI = WskaznikVR.NadUI || (UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject());
             if (klik && !nadUI && !PodgladPlanszy.Aktywny && (panel == null || !panel.NadPanelem(mysz)))
                 ZlapJednostke(promien);
         }
@@ -138,6 +158,7 @@ public class PrzeciaganieJednostek : MonoBehaviour
         }
         if (trzymana.Pole != null)
             trzymana.Pole.Podswietl(Podswietlenie.Wybrane);
+        WskaznikVR.Wibruj(0.35f, 0.045f, 0.55f);
     }
 
     void Przeciagaj(Ray promien)
@@ -185,6 +206,7 @@ public class PrzeciaganieJednostek : MonoBehaviour
                 Gra.Instancja.Sprzedaj(j);
             j.ZejdzZPola();
             Destroy(j.gameObject);
+            WskaznikVR.Wibruj(0.55f, 0.07f, 0.35f);
         }
         else if (celUpuszczenia != skad && MoznaUpuscic(celUpuszczenia, j)
             && (skad != null || celUpuszczenia.Wolne || plansza.WolneMiejsceNaLawce(j.druzyna) != null))
@@ -201,6 +223,7 @@ public class PrzeciaganieJednostek : MonoBehaviour
             if (nowa)
                 ObrocDoWalki(j);
             WlaczCollidery(j, true);
+            WskaznikVR.Wibruj(0.4f, 0.05f, 0.7f);
         }
         else if (nowa)
         {

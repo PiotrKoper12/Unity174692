@@ -134,22 +134,22 @@ public class PanelPostaci : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
+        if ((Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame) || WskaznikVR.PrzelaczDebugVR)
             pokazany = !pokazany;
-        if (zHud && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && (przeciaganie == null || !przeciaganie.Trzyma))
+        if (zHud && WskaznikVR.Klik && (przeciaganie == null || !przeciaganie.Trzyma))
         {
-            Vector2 mm = Mouse.current.position.ReadValue();
+            Vector2 mm = WskaznikVR.PozycjaEkranowa;
             if (PrzyciskDebug().Contains(new Vector2(mm.x, Screen.height - mm.y)))
             {
                 pokazany = !pokazany;
                 return;
             }
         }
-        if (!Aktywny || przeciaganie == null || przeciaganie.Trzyma || Mouse.current == null)
+        if (!Aktywny || przeciaganie == null || przeciaganie.Trzyma || (!WskaznikVR.CzyVR && Mouse.current == null))
             return;
-        if (!Mouse.current.leftButton.wasPressedThisFrame)
+        if (!WskaznikVR.Klik)
             return;
-        Vector2 m = Mouse.current.position.ReadValue();
+        Vector2 m = WskaznikVR.PozycjaEkranowa;
         Vector2 p = new Vector2(m.x, Screen.height - m.y);
 
         if (zHud && Gra.Instancja != null)

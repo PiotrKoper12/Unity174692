@@ -134,7 +134,7 @@ public class EfektPlynu : MonoBehaviour
 
     static Material Przezroczysty(string nazwa, Texture2D tekstura)
     {
-        Shader s = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+        Shader s = Shadery.Znajdz("Universal Render Pipeline/Particles/Unlit");
         Material m = new Material(s);
         m.name = nazwa;
         m.SetTexture("_BaseMap", tekstura);

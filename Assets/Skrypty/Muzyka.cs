@@ -20,7 +20,14 @@ public class Muzyka : MonoBehaviour
         set { PlayerPrefs.SetFloat(KluczMuzyki, Mathf.Clamp01(value)); PlayerPrefs.Save(); }
     }
 
-    // dźwięki gry (na razie całość dźwięku poza muzyką)
+    // lektor (niezależnie od dźwięków gry i muzyki)
+    public static float GlosnoscLektora
+    {
+        get { return PlayerPrefs.GetFloat("glosnoscLektora", 1f); }
+        set { PlayerPrefs.SetFloat("glosnoscLektora", Mathf.Clamp01(value)); PlayerPrefs.Save(); }
+    }
+
+    // dźwięki gry (na razie całość dźwięku poza muzyką i lektorem)
     public static float GlosnoscGry
     {
         get { return PlayerPrefs.GetFloat(KluczGry, 1f); }
@@ -107,17 +114,34 @@ public class Muzyka : MonoBehaviour
         }
     }
 
+    // losowo, bez powtórek: każda lista ma swój "worek" utworów; gdy się skończy - nowy, przetasowany
+    // (pierwszy z nowego worka nie jest tym, który właśnie grał)
+    readonly System.Collections.Generic.Dictionary<AudioClip[], System.Collections.Generic.List<AudioClip>> worki =
+        new System.Collections.Generic.Dictionary<AudioClip[], System.Collections.Generic.List<AudioClip>>();
+
     AudioClip Losuj(AudioClip[] lista)
     {
         if (lista == null || lista.Length == 0)
             return null;
-        if (lista.Length == 1)
-            return lista[0];
-        // inny niż poprzedni z tej listy
-        int i;
-        do i = Random.Range(0, lista.Length); while (lista[i] == ostatni);
-        ostatni = lista[i];
-        return lista[i];
+        System.Collections.Generic.List<AudioClip> worek;
+        if (!worki.TryGetValue(lista, out worek) || worek.Count == 0)
+        {
+            worek = new System.Collections.Generic.List<AudioClip>(lista);
+            for (int i = worek.Count - 1; i > 0; i--)
+            {
+                int k = Random.Range(0, i + 1);
+                AudioClip t = worek[i]; worek[i] = worek[k]; worek[k] = t;
+            }
+            if (worek.Count > 1 && worek[worek.Count - 1] == ostatni)
+            {
+                AudioClip t = worek[0]; worek[0] = worek[worek.Count - 1]; worek[worek.Count - 1] = t;
+            }
+            worki[lista] = worek;
+        }
+        AudioClip c = worek[worek.Count - 1];
+        worek.RemoveAt(worek.Count - 1);
+        ostatni = c;
+        return c;
     }
 
     void Zagraj(AudioClip c)

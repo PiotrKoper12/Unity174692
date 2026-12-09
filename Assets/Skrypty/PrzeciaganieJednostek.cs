@@ -62,14 +62,14 @@ public class PrzeciaganieJednostek : MonoBehaviour
         Vector2 mysz = Mouse.current.position.ReadValue();
         bool klik = Mouse.current.leftButton.wasPressedThisFrame;
         bool puszczony = Mouse.current.leftButton.wasReleasedThisFrame;
-        Ray promien = kamera.ScreenPointToRay(mysz);
+        Ray promien = (WidokWalki.Gosc ? WidokWalki.Kamera : kamera).ScreenPointToRay(mysz);
 
         if (trzymana == null)
         {
             PodswietlPodKursorem(promien);
             // klik w interfejs (HUD, sklep) nie łapie jednostek pod spodem
             bool nadUI = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
-            if (klik && !nadUI && (panel == null || !panel.NadPanelem(mysz)))
+            if (klik && !nadUI && !PodgladPlanszy.Aktywny && (panel == null || !panel.NadPanelem(mysz)))
                 ZlapJednostke(promien);
         }
         else
@@ -118,10 +118,12 @@ public class PrzeciaganieJednostek : MonoBehaviour
                 j = pole.Jednostka;
         }
 
-        // swoje jednostki zawsze (w walce tylko z ławki), pionki przeciwnika tylko w planowaniu
+        // swoje jednostki zawsze (w walce tylko z ławki); przeciwnika tylko w Debug i tylko w planowaniu -
+        // w meczu (Singleplayer, Multiplayer) jednostki rywala da się obejrzeć, ale nie przestawić
         if (j == null)
             return;
-        if (j.druzyna != Strona.Gracz && planszaZablokowana)
+        bool mecz = Gra.Instancja != null && Gra.Instancja.Mecz;
+        if (j.druzyna != Strona.Gracz && (planszaZablokowana || mecz))
             return;
         if (planszaZablokowana && j.Pole != null && !j.Pole.NaLawce)
             return;

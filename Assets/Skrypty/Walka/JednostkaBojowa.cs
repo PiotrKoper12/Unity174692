@@ -23,6 +23,11 @@ public partial class JednostkaBojowa : MonoBehaviour
     public Statystyki statystyki;
     [Tooltip("Cel treningowy - nie chodzi i nie atakuje, tylko przyjmuje obrażenia")]
     public bool celTreningowy;
+    // drużyna treningowa (runda treningowa od etapu 2): mnożnik zdrowia i obrażeń, np. 0.5 = o połowę słabsi
+    public float mnoznikTreningu = 1f;
+    // statystyki walki (zadane i przyjęte obrażenia w bieżącej / ostatniej walce)
+    public float ZadaneWWalce { get; private set; }
+    public float PrzyjeteWWalce { get; private set; }
 
     [Header("Atak dystansowy")]
     [Tooltip("Rzuca pociskami zamiast bić wręcz")]
@@ -181,6 +186,11 @@ public partial class JednostkaBojowa : MonoBehaviour
         Statystyki stara = statystyki;
         statystyki = Bazowe.ZGwiazdkami(Gwiazdki, kosztDoMnoznikaGwiazdek);
         Przedmioty.Zastosuj(statystyki, NoszonePrzedmioty());
+        if (mnoznikTreningu != 1f)
+        {
+            statystyki.zdrowie *= mnoznikTreningu;
+            statystyki.obrazenia *= mnoznikTreningu;
+        }
         if (stara != null && stara != Bazowe)
             Destroy(stara);
         Zdrowie = statystyki.zdrowie;
@@ -284,6 +294,7 @@ public partial class JednostkaBojowa : MonoBehaviour
 
     public void PoczatekWalki()
     {
+        ZadaneWWalce = PrzyjeteWWalce = 0f;
         poleStartowe = Jednostka.Pole;
         obrotStartowy = transform.rotation;
         odliczanieAtaku = 0.2f;
@@ -609,7 +620,7 @@ public partial class JednostkaBojowa : MonoBehaviour
             // robot ładuje manę operatorowi (Malinie)
             if (operatorRobota != null)
                 operatorRobota.DodajMane(statystyki.manaDlaOperatora);
-            bool krytyk = specjalny ? KrytykUlta() : Random.value < statystyki.szansaNaKrytyka;
+            bool krytyk = specjalny ? KrytykUlta() : Los.Walka.Value < statystyki.szansaNaKrytyka;
             float obr = statystyki.obrazenia;
             if (krytyk)
                 obr *= statystyki.mnoznikKrytyka;
@@ -1192,7 +1203,7 @@ public partial class JednostkaBojowa : MonoBehaviour
             // piłka odbija się od trafionego, skacze po planszy i znika
             if (pilka != null)
             {
-                Vector3 bok = Vector3.Cross(Vector3.up, kierunek) * Random.Range(-1.5f, 1.5f);
+                Vector3 bok = Vector3.Cross(Vector3.up, kierunek) * Los.Walka.Range(-1.5f, 1.5f);
                 OdbitaPilka.Odbij(pilka, -kierunek * 3f + bok + Vector3.up * 4.5f, podloga, promien);
                 pilka = null;
             }
@@ -1594,6 +1605,16 @@ public partial class JednostkaBojowa : MonoBehaviour
 
     // ---------- roboty (Malina) ----------
 
+    // tanki (walczący wręcz, przód) ładują manę także z otrzymanych obrażeń: 1% przed redukcją + 3% po, maks. 15
+    // na jedno trafienie (jak w TFT)
+    public bool Tank { get { return statystyki != null && statystyki.zasieg <= 1 && !przywolany && !celTreningowy; } }
+
+    void ManaZObrazen(float przedRedukcja, float poRedukcji)
+    {
+        if (Tank && !ultTrwa)
+            DodajMane(Mathf.Min(15f, przedRedukcja * 0.01f + poRedukcji * 0.03f));
+    }
+
     public void DodajMane(float ile)
     {
         if (!Zyje || Zadymiony || ile <= 0f)
@@ -1705,7 +1726,7 @@ public partial class JednostkaBojowa : MonoBehaviour
         List<JednostkaBojowa> wrogowie = NajblizsiWrogowie(int.MaxValue, null);
         if (wrogowie.Count == 0)
             return;
-        JednostkaBojowa wrog = wrogowie[Random.Range(0, wrogowie.Count)];
+        JednostkaBojowa wrog = wrogowie[Los.Walka.Range(0, wrogowie.Count)];
         LiczbaAtakow++;
         bool krytyk = KrytykUlta();
         float obr = statystyki.obrazenia * statystyki.mnoznikSpecjalnego * (krytyk ? statystyki.mnoznikKrytyka : 1f);
@@ -2090,9 +2111,10 @@ public partial class JednostkaBojowa : MonoBehaviour
     {
         if (!Zyje || ile <= 0f)
             return;
-        // podpalony: słabsze leczenie
+        // podpalony: słabsze leczenie; dogrywka - o połowę
         if (Podpalony)
             ile *= 0.67f;
+        ile *= Walka.MnoznikLeczenia;
         float przed = Zdrowie;
         Zdrowie = Mathf.Min(statystyki.zdrowie, Zdrowie + ile);
         if (Zdrowie - przed >= 1f)
@@ -2130,13 +2152,18 @@ public partial class JednostkaBojowa : MonoBehaviour
             if (krytyk && Ma(StrojKortowski) > 0)
                 obrazenia /= Mathf.Max(1f, atakujacy.statystyki.mnoznikKrytyka);
         }
-        obrazenia *= MnoznikOtrzymywanych();
+        obrazenia *= MnoznikOtrzymywanych() * Walka.MnoznikDogrywki;   // dogrywka: coraz mocniej
         // zwykły atak - pancerz, ult - odporność na magię
         float poRedukcji = Statystyki.PoRedukcji(obrazenia, specjalny ? OdpornoscNaMagie : Pancerz);
         LiczbaObrazen.Pokaz(PunktCelowania + Vector3.up * 0.6f, poRedukcji, krytyk, specjalny);
         // najpierw schodzi tarcza
         float naTarcze = Mathf.Min(Tarcza, poRedukcji);
         Tarcza -= naTarcze;
+        float strata = Mathf.Min(Zdrowie, poRedukcji - naTarcze) + naTarcze;   // do statystyk: zdrowie i tarcza
+        PrzyjeteWWalce += strata;
+        ManaZObrazen(obrazenia, poRedukcji);
+        if (atakujacy != null)
+            atakujacy.ZadaneWWalce += strata;
         Zdrowie = Mathf.Max(0f, Zdrowie - (poRedukcji - naTarcze));
         if (Zdrowie <= 0f && !PowtarzaRok())
             Zgin();
@@ -2190,7 +2217,7 @@ public partial class JednostkaBojowa : MonoBehaviour
         banka.transform.localScale = new Vector3(wys * 0.75f, wys, wys * 0.75f);
         if (matBanki == null)
         {
-            matBanki = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            matBanki = Shadery.Material("Universal Render Pipeline/Unlit");
             matBanki.SetFloat("_Surface", 1f);
             matBanki.SetOverrideTag("RenderType", "Transparent");
             matBanki.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);

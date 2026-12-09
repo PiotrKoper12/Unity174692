@@ -176,7 +176,7 @@ public static class CechyDruzyny
             List<JednostkaBojowa> wrogowie = JednostkaBojowa.Wszystkie.FindAll(j => j.Druzyna != s && j.Zyje && j.Jednostka.Pole != null && !j.Jednostka.Pole.NaLawce);
             if (wrogowie.Count == 0)
                 continue;
-            JednostkaBojowa cel = wrogowie[Random.Range(0, wrogowie.Count)];
+            JednostkaBojowa cel = wrogowie[Los.Walka.Range(0, wrogowie.Count)];
             cel.Oglusz(1.5f);
             LiczbaObrazen.PokazOkrzyk(cel.PunktCelowania + Vector3.up * 0.9f, "Kartkówka!");
         }

@@ -29,9 +29,33 @@ public class PasekZdrowia : MonoBehaviour
         return p;
     }
 
+    // moja jednostka: strona jak moja w walce, a moja ławka zawsze (u gościa walki sieciowej moja drużyna ma stronę
+    // Przeciwnik, ale kupieni w trakcie walki stoją na ławce jako Gracz)
+    bool Nasz()
+    {
+        if (jednostka.Druzyna == Walka.MojaStrona)
+            return true;
+        Pole p = jednostka.Jednostka != null ? jednostka.Jednostka.Pole : null;
+        return jednostka.Druzyna == Strona.Gracz && p != null && p.NaLawce;
+    }
+
+    bool pokazanyNasz;
+    Renderer rendererZdrowia;
+
+    // kolor zdrowia zgodny z tym, czyja jest jednostka teraz (zmienia się np. po walce ze zdjęć)
+    void OdswiezKolor()
+    {
+        bool nasz = Nasz();
+        if (nasz == pokazanyNasz || rendererZdrowia == null)
+            return;
+        pokazanyNasz = nasz;
+        rendererZdrowia.sharedMaterial = nasz ? Material(ref matGracz, new Color(0.2f, 0.85f, 0.25f)) : Material(ref matWrog, new Color(0.9f, 0.2f, 0.2f));
+    }
+
     void Zbuduj()
     {
-        bool nasz = jednostka.Druzyna == Strona.Gracz;
+        bool nasz = Nasz();
+        pokazanyNasz = nasz;
         // bez ulta (np. robot Spot) - sam pasek zdrowia, bez many
         bool zMana = jednostka.statystyki.maAtakSpecjalny;
         if (zMana)
@@ -42,6 +66,7 @@ public class PasekZdrowia : MonoBehaviour
                 Material(ref matTlo, new Color(0.05f, 0.05f, 0.06f))).GetComponent<Renderer>();
         zdrowie = Kwadrat("Zdrowie", new Vector3(Szerokosc, WysokoscHP, 1f), new Vector3(0, 0.03f, 0f),
             nasz ? Material(ref matGracz, new Color(0.2f, 0.85f, 0.25f)) : Material(ref matWrog, new Color(0.9f, 0.2f, 0.2f)));
+        rendererZdrowia = zdrowie.GetComponent<Renderer>();
         // tarcza: biały kawałek doklejony za zdrowiem
         tarcza = Kwadrat("Tarcza", new Vector3(0f, WysokoscHP, 1f), new Vector3(0, 0.03f, -0.001f),
             Material(ref matTarcza, new Color(0.95f, 0.95f, 0.95f)));
@@ -103,7 +128,7 @@ public class PasekZdrowia : MonoBehaviour
     {
         if (zapamietany != null)
             return zapamietany;
-        zapamietany = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+        zapamietany = Shadery.Material("Universal Render Pipeline/Unlit");
         zapamietany.name = "Pasek";
         zapamietany.SetColor("_BaseColor", kolor);
         return zapamietany;
@@ -129,16 +154,16 @@ public class PasekZdrowia : MonoBehaviour
             return;
         }
         bool widoczny = jednostka.Zyje && jednostka.gameObject.activeInHierarchy;
+        OdswiezKolor();
         foreach (Transform c in transform)
             c.gameObject.SetActive(widoczny);
         if (!widoczny)
             return;
 
         transform.position = jednostka.transform.position + Vector3.up * jednostka.wysokoscPaska;
-        if (kamera == null)
-            kamera = Camera.main;
-        if (kamera != null)
-            transform.rotation = kamera.transform.rotation;
+        Camera k = WidokWalki.Kamera;   // u gościa walki sieciowej - kamera obróconego obrazu
+        if (k != null)
+            transform.rotation = k.transform.rotation;
         float maks = jednostka.statystyki.zdrowie;
         // jak zdrowie + tarcza nie mieści się w pasku, wszystko się ściska
         float skala = Mathf.Min(1f, maks / Mathf.Max(1f, jednostka.Zdrowie + jednostka.Tarcza));
@@ -179,7 +204,7 @@ public class PasekZdrowia : MonoBehaviour
         Material m;
         if (matPrzedmiotow.TryGetValue(sp, out m) && m != null)
             return m;
-        m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+        m = Shadery.Material("Universal Render Pipeline/Unlit");
         m.name = "Przedmiot_" + sp.name;
         m.SetTexture("_BaseMap", sp.texture);
         m.SetColor("_BaseColor", Color.white);

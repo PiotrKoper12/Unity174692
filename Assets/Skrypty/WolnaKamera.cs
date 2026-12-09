@@ -16,6 +16,18 @@ public class WolnaKamera : MonoBehaviour
     Quaternion startObrot;
     float obrotX, obrotY;
 
+    // w meczu (Singleplayer, Multiplayer) kamera stoi - wolna tylko w Debug (piaskownica)
+    void Awake()
+    {
+        if (UstawieniaMeczu.Aktualne.tryb == TrybGry.Debug)
+            return;
+        BlokadaKamery b = GetComponent<BlokadaKamery>();
+        if (b == null)
+            b = gameObject.AddComponent<BlokadaKamery>();
+        b.enabled = true;
+        enabled = false;
+    }
+
     void Start()
     {
         startPozycja = transform.position;

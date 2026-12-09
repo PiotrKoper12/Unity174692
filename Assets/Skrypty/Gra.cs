@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Stan gracza jak w TFT: złoto, poziom i PD, życie, runda (etap-runda), seria wygranych/przegranych
-// i sklep z 4 kartami losowanymi z puli bohaterów według poziomu.
+// Mecz jak w TFT: gracze (StanGracza - złoto, poziom i PD, życie, seria, sklep, przedmioty), runda (etap-runda)
+// i wspólna pula bohaterów. Ustawienia (tryb, liczba graczy, rozmiar puli) z UstawieniaMeczu.
+// Właściwości Zloto, Poziom itd. dotyczą gracza przy klawiaturze (Gracz = Gracze[0]).
 // Pula jak w TFT: każdy bohater ma ograniczoną liczbę kopii (zależnie od kosztu), sklep bierze z puli,
 // sprzedaż oddaje. 3 takie same postacie łączą się w jedną z gwiazdką więcej (SprawdzLaczenia). Po każdej walce (Walka.NowaRunda)
 // liczy dochód, odejmuje życie za przegraną i losuje nowy sklep.
@@ -33,12 +34,15 @@ public class Gra : MonoBehaviour
     public List<Sprite> ikonyGotowych = new List<Sprite>();
     public Sprite znakZapytania;
 
-    // przedmioty gracza (lewy panel HUD), maks. 9
-    public readonly List<Przedmiot> Ekwipunek = new List<Przedmiot>();
     public Transform rodzic;
 
-    // PD potrzebne do następnego poziomu (z poziomu 1 na 2 itd.)
-    static readonly int[] PDNaPoziom = { 2, 2, 6, 10, 20, 36, 48, 72 };
+    // ustawienia meczu (tryb, liczba graczy, pula) i gracze; gracz 0 to ten przy klawiaturze
+    public UstawieniaMeczu Ustawienia { get; private set; }
+    public readonly List<StanGracza> Gracze = new List<StanGracza>();
+    public StanGracza Gracz { get { return Gracze[0]; } }
+
+    // przedmioty gracza (lewy panel HUD), maks. 9
+    public List<Przedmiot> Ekwipunek { get { return Gracz.ekwipunek; } }
     // szanse w sklepie na koszt 1..5 zależnie od poziomu (%), jak w TFT
     static readonly int[,] Szanse =
     {
@@ -56,19 +60,65 @@ public class Gra : MonoBehaviour
         return w;
     }
 
-    public int Zloto { get; private set; }
-    public int Poziom { get; private set; }
-    public int PD { get; private set; }
-    public int PDDoNastepnego { get { return Poziom - 1 < PDNaPoziom.Length ? PDNaPoziom[Poziom - 1] : 0; } }
-    public int Zycie { get; private set; }
+    public int Zloto { get { return Gracz.zloto; } private set { Gracz.zloto = value; } }
+    public int Poziom { get { return Gracz.poziom; } private set { Gracz.poziom = value; } }
+    public int PD { get { return Gracz.pd; } private set { Gracz.pd = value; } }
+    public int PDDoNastepnego { get { return Gracz.PDDoNastepnego; } }
+    public int Zycie { get { return Gracz.zycie; } private set { Gracz.zycie = value; } }
+    public int Seria { get { return Gracz.seria; } private set { Gracz.seria = value; } }     // >0 wygrane z rzędu, <0 przegrane z rzędu
+    public bool KoniecGry { get { return Gracz.Odpadl; } }
+    public GameObject[] Sklep { get { return Gracz.sklep; } }
     public int Etap { get; private set; }
     public int Runda { get; private set; }
-    public int Seria { get; private set; }     // >0 wygrane z rzędu, <0 przegrane z rzędu
-    public bool KoniecGry { get { return Zycie <= 0; } }
-    public GameObject[] Sklep { get; private set; }
 
-    // ile kopii każdego bohatera jest w puli na start (koszt 1..5) i ile zostało
-    static readonly int[] RozmiarPuli = { 30, 25, 18, 10, 9 };
+    // mecz z zasadami (Singleplayer, Multiplayer) - Debug to piaskownica bez końca i bez rund PvE
+    public bool Mecz { get { return Ustawienia.tryb != TrybGry.Debug; } }
+    public int RundWEtapie(int etap)
+    {
+        int[] r = Ustawienia.rundWEtapach;
+        if (r != null && r.Length > 0)
+            return r[Mathf.Clamp(etap - 1, 0, r.Length - 1)];
+        return etap == 1 ? 3 : 6;
+    }
+    bool SoloNaBota { get { return Ustawienia.tryb == TrybGry.Singleplayer; } }
+    // runda z pionkami zamiast z przeciwnikiem: etap 1; w TFT-owym meczu także ostatnia runda etapów 2.. (poza finałem)
+    public bool RundaPvE
+    {
+        get
+        {
+            if (!Mecz)
+                return false;
+            if (Etap == 1)
+                return true;
+            return !SoloNaBota && Runda == RundWEtapie(Etap) && (Ustawienia.ostatniEtap <= 0 || Etap < Ustawienia.ostatniEtap);
+        }
+    }
+    // solo na bota: ostatnia runda etapu (od 2.) to szef etapu, w ostatnim etapie - finał
+    public bool RundaSzefa { get { return SoloNaBota && Etap >= 2 && Runda == RundWEtapie(Etap); } }
+    public bool RundaFinalu { get { return RundaSzefa && Etap == Ustawienia.ostatniEtap; } }
+    // koniec meczu: odpadłeś, pokonałeś finał, odpadli wszyscy rywale (z życiem) albo minął ostatni etap
+    public bool KoniecMeczu
+    {
+        get
+        {
+            if (Siec && SiecMeczu.Instancja.koniecMeczu.Value)
+                return true;
+            return KoniecGry || finalWygrany || (Gracze.Count > 1 && !SoloNaBota && WszyscyRywaleOdpadli())
+                || (Ustawienia.ostatniEtap > 0 && Etap > Ustawienia.ostatniEtap);
+        }
+    }
+    public bool Wygrana { get { return KoniecMeczu && !KoniecGry; } }
+    bool finalWygrany;
+
+    bool WszyscyRywaleOdpadli()
+    {
+        for (int i = 1; i < Gracze.Count; i++)
+            if (!Gracze[i].Odpadl)
+                return false;
+        return true;
+    }
+
+    // ile kopii każdego bohatera jest w puli na start (koszt 1..5, z ustawień meczu) i ile zostało
     readonly Dictionary<string, int> wPuli = new Dictionary<string, int>();
     readonly Dictionary<string, int> maksWPuli = new Dictionary<string, int>();
 
@@ -81,12 +131,18 @@ public class Gra : MonoBehaviour
         Przedmioty.IkonyGotowych = ikonyGotowych.ToArray();
         Przedmioty.ZnakZapytania = znakZapytania;
         Instancja = this;
-        Zloto = zlotoNaStart;
-        Poziom = 1;
-        Zycie = zycie;
+        Ustawienia = UstawieniaMeczu.Aktualne;
+        Los.Sklep = new Los(Los.NoweZiarno());
+        Gracze.Clear();
+        int lokalnie = Ustawienia.tryb == TrybGry.Multiplayer ? 1 : Mathf.Max(1, Ustawienia.liczbaGraczy);   // multi: inni gracze są w sieci
+        for (int i = 0; i < lokalnie; i++)
+            Gracze.Add(new StanGracza(i == 0 ? "Gracz" : Ustawienia.liczbaGraczy == 2 ? "Bot" : "Bot " + i, i == 0 ? Strona.Gracz : Strona.Przeciwnik, zlotoNaStart,
+                Ustawienia.zycieNaStart > 0 ? Ustawienia.zycieNaStart : zycie, miejscWSklepie));
+        // Singleplayer: rywal to bot z gotowymi składami
+        for (int i = 1; i < Gracze.Count; i++)
+            Gracze[i].bot = Ustawienia.tryb == TrybGry.Singleplayer;
         Etap = 1;
         Runda = 1;
-        Sklep = new GameObject[miejscWSklepie];
     }
 
     void Start()
@@ -97,6 +153,31 @@ public class Gra : MonoBehaviour
             if (g != null)
                 rodzic = g.transform;
         }
+        PrzygotujPule();
+        gameObject.AddComponent<StatystykiWalki>();   // zadane i przyjęte obrażenia (lewa strona, w walce i po niej)
+        // multi: sklep losuje sędzia (SiecMeczu) ze wspólnej puli
+        if (Ustawienia.tryb != TrybGry.Multiplayer)
+            foreach (StanGracza g in Gracze)
+                if (!g.bot)
+                    Losuj(g);
+        // pojedynek z botem: przeciwnicy, bot, zegar i ekran końca (Debug zostaje jak był)
+        if (Ustawienia.tryb == TrybGry.Singleplayer)
+            gameObject.AddComponent<Pojedynek>();
+        // lektor w meczu (Singleplayer, Multiplayer)
+        if (Mecz)
+        {
+            gameObject.AddComponent<LektorMeczu>();
+            gameObject.AddComponent<WyborEtapu>();   // składnik do wyboru na start etapu (zamiast karuzeli)
+        }
+    }
+
+    // pula sklepu - raz; sędzia sieciowy może jej potrzebować przed Start
+    bool pulaGotowa;
+    public void PrzygotujPule()
+    {
+        if (pulaGotowa)
+            return;
+        pulaGotowa = true;
         // nowi bohaterowie trafiają do panelu postaci (budowniczy) - stamtąd też do puli sklepu
         PanelPostaci panel = FindAnyObjectByType<PanelPostaci>();
         if (panel != null)
@@ -106,11 +187,10 @@ public class Gra : MonoBehaviour
         pula.RemoveAll(p => p == null);
         foreach (GameObject p in pula)
         {
-            int n = RozmiarPuli[Mathf.Clamp(Koszt(p), 1, 5) - 1];
+            int n = Ustawienia.rozmiarPuli[Mathf.Clamp(Koszt(p), 1, 5) - 1];
             wPuli[p.name] = n;
             maksWPuli[p.name] = n;
         }
-        Losuj();
     }
 
     void Zmienione()
@@ -151,32 +231,34 @@ public class Gra : MonoBehaviour
         return prefab != null && wPuli.TryGetValue(prefab.name, out n) ? n : 0;
     }
 
-    void Zwroc(string nazwa, int ile)
+    public void Zwroc(string nazwa, int ile)
     {
         int n, maks;
         if (wPuli.TryGetValue(nazwa, out n) && maksWPuli.TryGetValue(nazwa, out maks))
             wPuli[nazwa] = Mathf.Min(maks, n + ile);
     }
 
-    // niekupione karty wracają do puli, nowe są z niej brane
-    void Losuj()
+    // niekupione karty wracają do puli, nowe są z niej brane (sklep każdego gracza bierze z tej samej puli)
+    void Losuj() { Losuj(Gracz); }
+
+    public void Losuj(StanGracza g)
     {
-        for (int i = 0; i < Sklep.Length; i++)
+        for (int i = 0; i < g.sklep.Length; i++)
         {
-            if (Sklep[i] != null)
-                Zwroc(Sklep[i].name, 1);
-            Sklep[i] = LosujBohatera();
+            if (g.sklep[i] != null)
+                Zwroc(g.sklep[i].name, 1);
+            g.sklep[i] = LosujBohatera(g.poziom);
         }
         Zmienione();
     }
 
-    GameObject LosujBohatera()
+    GameObject LosujBohatera(int poziom)
     {
         if (pula.Count == 0)
             return null;
-        int wiersz = Mathf.Clamp(Poziom - 1, 0, Szanse.GetLength(0) - 1);
+        int wiersz = Mathf.Clamp(poziom - 1, 0, Szanse.GetLength(0) - 1);
         // losujemy koszt, a jak takich bohaterów nie ma - schodzimy niżej
-        int los = Random.Range(0, 100), suma = 0, koszt = 1;
+        int los = Los.Sklep.Range(0, 100), suma = 0, koszt = 1;
         for (int k = 0; k < 5; k++)
         {
             suma += Szanse[wiersz, k];
@@ -195,7 +277,7 @@ public class Gra : MonoBehaviour
                     razem += WPuli(p);
             if (razem <= 0)
                 continue;
-            int r = Random.Range(0, razem);
+            int r = Los.Sklep.Range(0, razem);
             foreach (GameObject p in pula)
             {
                 if (Koszt(p) != koszt)
@@ -211,9 +293,37 @@ public class Gra : MonoBehaviour
         return null;
     }
 
+    // bot: odświeżenie i kupno karty bez stawiania jednostki (jego plansza to dane - SkladGracza)
+    public bool Odswiez(StanGracza g)
+    {
+        if (g.zloto < kosztOdswiezenia)
+            return false;
+        g.zloto -= kosztOdswiezenia;
+        Losuj(g);
+        return true;
+    }
+
+    public GameObject WezZeSklepu(StanGracza g, int miejsce)
+    {
+        if (miejsce < 0 || miejsce >= g.sklep.Length || g.sklep[miejsce] == null || g.zloto < Koszt(g.sklep[miejsce]))
+            return null;
+        GameObject p = g.sklep[miejsce];
+        g.zloto -= Koszt(p);
+        g.sklep[miejsce] = null;
+        return p;
+    }
+
     public bool Odswiez()
     {
-        if (!Planowanie || Zloto < kosztOdswiezenia)
+        if (PodgladPlanszy.Aktywny)
+            return false;
+        if (Siec)
+        {
+            if (Zloto >= kosztOdswiezenia)
+                SiecMeczu.Instancja.ProsbaOdswiez();
+            return true;
+        }
+        if (KoniecGry || Zloto < kosztOdswiezenia)
             return false;
         Zloto -= kosztOdswiezenia;
         Losuj();
@@ -221,18 +331,44 @@ public class Gra : MonoBehaviour
     }
 
     // kupno z miejsca w sklepie: bohater idzie na wolne miejsce na ławce
+    // mecz sieciowy: sklep, złoto i pula u sędziego (SiecMeczu) - tu tylko prośby i stan od niego
+    bool Siec { get { return SiecMeczu.Aktywny; } }
+
     public bool Kup(int miejsce)
     {
+        if (PodgladPlanszy.Aktywny)
+            return false;   // oglądam cudzą planszę
         if (miejsce < 0 || miejsce >= Sklep.Length || Sklep[miejsce] == null)
             return false;
         GameObject prefab = Sklep[miejsce];
         int koszt = Koszt(prefab);
-        Pole lawka = Plansza.Instancja != null ? Plansza.Instancja.WolneMiejsceNaLawce(Strona.Gracz) : null;
+        Pole lawka = Plansza.Instancja != null ? Plansza.Instancja.WolneMiejsceNaLawce(WidokWalki.Gosc ? Strona.Przeciwnik : Strona.Gracz) : null;
         // przy pełnej ławce można kupić, jeśli od razu się połączy (jak w TFT)
         bool laczy = DaGwiazdke(prefab);
         if (Zloto < koszt || (lawka == null && !laczy))
             return false;
+        if (Siec)
+        {
+            SiecMeczu.Instancja.ProsbaKup(miejsce);   // postać przyjdzie od sędziego (PostawKupionego)
+            return true;
+        }
         Zloto -= koszt;
+        Sklep[miejsce] = null;
+        PostawKupionego(prefab);
+        return true;
+    }
+
+    // kupiona postać na ławkę (w sieci - po zgodzie sędziego)
+    public void PostawKupionego(string prefab)
+    {
+        GameObject p = pula.Find(x => x != null && x.name == prefab);
+        if (p != null)
+            PostawKupionego(p);
+    }
+
+    void PostawKupionego(GameObject prefab)
+    {
+        Pole lawka = Plansza.Instancja != null ? Plansza.Instancja.WolneMiejsceNaLawce(WidokWalki.Gosc ? Strona.Przeciwnik : Strona.Gracz) : null;
         GameObject g = Instantiate(prefab, rodzic);
         g.name = prefab.name;
         Jednostka j = g.GetComponent<Jednostka>();
@@ -240,10 +376,24 @@ public class Gra : MonoBehaviour
         j.stanNaNajblizszymPolu = false;
         if (lawka != null)
             j.PostawNa(lawka);
-        Sklep[miejsce] = null;
         SprawdzLaczenia();
         Zmienione();
-        return true;
+    }
+
+    // stan od sędziego (mecz sieciowy)
+    public void UstawZSieci(int zloto, int poziom, int pd, int seria, int zycie, string[] sklep)
+    {
+        Gracz.zloto = zloto;
+        Gracz.poziom = poziom;
+        Gracz.pd = pd;
+        Gracz.seria = seria;
+        Gracz.zycie = zycie;
+        for (int i = 0; i < Gracz.sklep.Length; i++)
+        {
+            string n = sklep != null && i < sklep.Length ? sklep[i] : "";
+            Gracz.sklep[i] = string.IsNullOrEmpty(n) ? null : pula.Find(x => x != null && x.name == n);
+        }
+        Zmienione();
     }
 
     // sprzedaż (upuszczenie bohatera poza planszą): koszt × kopie (-1 za gwiazdki droższych), kopie wracają do puli
@@ -257,8 +407,13 @@ public class Gra : MonoBehaviour
         int gw = jb != null ? jb.Gwiazdki : 1;
         int kopie = gw == 1 ? 1 : gw == 2 ? 3 : 9;
         int koszt = Koszt(j.gameObject);
-        Zloto += koszt * kopie - (gw > 1 && koszt > 1 ? 1 : 0);
-        Zwroc(j.name, kopie);
+        if (Siec)
+            SiecMeczu.Instancja.ProsbaSprzedaj(j.name, gw);   // złoto i pula u sędziego
+        else
+        {
+            Zloto += koszt * kopie - (gw > 1 && koszt > 1 ? 1 : 0);
+            Zwroc(j.name, kopie);
+        }
         // przedmioty wracają do ekwipunku
         if (jb != null)
             foreach (Przedmiot s in jb.ZabierzPrzedmioty())
@@ -347,6 +502,25 @@ public class Gra : MonoBehaviour
 
     // ---------- przedmioty ----------
 
+    // mecz sieciowy: etap i rundę prowadzi sędzia (SiecMeczu)
+    public void UstawRunde(int etap, int runda)
+    {
+        Etap = etap;
+        Runda = runda;
+        Zmienione();
+    }
+
+    public void DodajZloto(int ile)
+    {
+        if (Siec)
+        {
+            SiecMeczu.Instancja.ProsbaZloto(ile);   // złoto liczy sędzia
+            return;
+        }
+        Zloto += ile;
+        Zmienione();
+    }
+
     public bool DodajPrzedmiot(Przedmiot s)
     {
         if (Ekwipunek.Count >= Przedmioty.MaksWEkwipunku)
@@ -384,23 +558,109 @@ public class Gra : MonoBehaviour
 
     public bool KupPD()
     {
-        if (!Planowanie || Zloto < kosztPD || PDDoNastepnego == 0)
+        if (PodgladPlanszy.Aktywny || KoniecGry)
             return false;
-        Zloto -= kosztPD;
-        DodajPD(ilePD);
+        // PD, odświeżanie i kupno działają też w trakcie walki (jak w TFT)
+        if (Siec)
+        {
+            if (Zloto >= kosztPD && PDDoNastepnego > 0)
+                SiecMeczu.Instancja.ProsbaPD();
+            return true;
+        }
+        return KupPD(Gracz);
+    }
+
+    public bool KupPD(StanGracza g)
+    {
+        if (g.zloto < kosztPD || g.PDDoNastepnego == 0)
+            return false;
+        g.zloto -= kosztPD;
+        DodajPD(g, ilePD);
         return true;
     }
 
-    void DodajPD(int ile)
+    void DodajPD(StanGracza g, int ile)
     {
-        PD += ile;
-        while (PDDoNastepnego > 0 && PD >= PDDoNastepnego)
+        g.pd += ile;
+        while (g.PDDoNastepnego > 0 && g.pd >= g.PDDoNastepnego)
         {
-            PD -= PDDoNastepnego;
-            Poziom++;
+            g.pd -= g.PDDoNastepnego;
+            g.poziom++;
+            if (g == Gracz)
+                Lektor.Efekt("Efekt_PoziomWyzej");
         }
-        if (PDDoNastepnego == 0)
-            PD = 0;
+        if (g.PDDoNastepnego == 0)
+            g.pd = 0;
+        Zmienione();
+    }
+
+    // przed walką (mecz): wolne miejsca na planszy (do limitu poziomu) zajmują bohaterowie z ławki, po kolei od
+    // pierwszego miejsca ławki, na najbliższe środka pola przedniego rzędu (jak w TFT). Zwraca ilu dostawiono.
+    public int DopelnijDruzyne()
+    {
+        Plansza p = Plansza.Instancja;
+        if (!Mecz || p == null || KoniecGry || PodgladPlanszy.Aktywny)
+            return 0;
+        int brak = Poziom - NaPlanszy();
+        int dostawionych = 0;
+        foreach (Pole lp in p.lawkaGracza)
+        {
+            if (brak <= 0)
+                break;
+            Jednostka j = lp.Jednostka;
+            JednostkaBojowa jb = j != null ? j.GetComponent<JednostkaBojowa>() : null;
+            if (jb == null || j.druzyna != Strona.Gracz || jb.przywolany || jb.celTreningowy)
+                continue;
+            Pole cel = WolnePoleGracza(p);
+            if (cel == null)
+                break;
+            j.PostawNa(cel);
+            brak--;
+            dostawionych++;
+        }
+        if (dostawionych > 0)
+            Zmienione();
+        return dostawionych;
+    }
+
+    // wolne pole po stronie gracza: najpierw rząd najbliżej środka planszy, w nim kolumny od środka
+    static Pole WolnePoleGracza(Plansza p)
+    {
+        Pole najlepsze = null;
+        int najlepszyWynik = int.MaxValue;
+        float srodekWierszy = (p.Wiersze - 1) * 0.5f, srodekKolumn = (p.Kolumny - 1) * 0.5f;
+        foreach (Pole pole in p.PolaPlanszy())
+        {
+            if (pole.NaLawce || pole.Strona != Strona.Gracz || !pole.Wolne)
+                continue;
+            int wynik = Mathf.RoundToInt(Mathf.Abs(pole.Wiersz - srodekWierszy) * 100f) + Mathf.RoundToInt(Mathf.Abs(pole.Kolumna - srodekKolumn) * 2f);
+            if (wynik < najlepszyWynik)
+            {
+                najlepszyWynik = wynik;
+                najlepsze = pole;
+            }
+        }
+        return najlepsze;
+    }
+
+    // usuwaczka: mój bohater (nie robot, nie pionek) z przedmiotami; w walce tylko z ławki; w ekwipunku musi być miejsce
+    public bool MoznaZdjacPrzedmioty(JednostkaBojowa jb)
+    {
+        if (jb == null || jb.Druzyna != Strona.Gracz || jb.przywolany || jb.celTreningowy || jb.przedmioty.Count == 0 || PodgladPlanszy.Aktywny)
+            return false;
+        Pole p = jb.Jednostka != null ? jb.Jednostka.Pole : null;
+        bool walka = Walka.Instancja != null && Walka.Instancja.TrwaWalka;
+        if (walka && (p == null || !p.NaLawce))
+            return false;
+        return Ekwipunek.Count + jb.przedmioty.Count <= Przedmioty.MaksWEkwipunku;
+    }
+
+    public void ZdejmijPrzedmioty(JednostkaBojowa jb)
+    {
+        if (!MoznaZdjacPrzedmioty(jb))
+            return;
+        foreach (Przedmiot p in jb.ZabierzPrzedmioty())
+            DodajPrzedmiot(p);
         Zmienione();
     }
 
@@ -416,31 +676,86 @@ public class Gra : MonoBehaviour
 
     // ---------- po walce ----------
 
+    // obrażenia dla przegranego (jak w TFT): podstawa za etap + żywe jednostki zwycięzcy; w rundzie PvE bez podstawy
+    static readonly int[] PodstawaObrazen = { 0, 2, 5, 8, 10, 12, 15 };
+    public int ObrazeniaPorazki(bool pve, int zywiZwyciezcy)
+    {
+        int podstawa = pve ? 0 : PodstawaObrazen[Mathf.Clamp(Etap - 1, 0, PodstawaObrazen.Length - 1)];
+        return podstawa + zywiZwyciezcy;
+    }
+
+    // wynik rundy dla gracza 0 (przy klawiaturze); rywale dostają odwrotny wynik (w rundzie PvE wygrywają)
     public void PoWalce(bool wygrana)
     {
-        if (KoniecGry)
+        if (KoniecGry || KoniecMeczu)
+            return;
+        bool pve = RundaPvE, szef = RundaSzefa, final = RundaFinalu;
+        int zywi = Walka.Instancja != null ? Walka.Instancja.ZywiZwyciezcy : 0;
+        // Debug i solo na bota (szanse): przegrana zabiera 1 życie; mecz jak w TFT: obrażenia za etap i żywe jednostki
+        int obrazenia = Mecz && !Ustawienia.szanse ? ObrazeniaPorazki(pve, zywi) : 1;
+        // solo na bota: rozgrzewka z pionkami nie zabiera szansy
+        if (Ustawienia.szanse && pve)
+            obrazenia = 0;
+        // mecz sieciowy: obrażenia, dochód, seria i sklep liczy sędzia (SiecMeczu)
+        if (!Siec)
+        {
+            Wynik(Gracz, wygrana, obrazenia, CechyDruzyny.PoziomW(Walka.MojaStrona, Cecha.Prezes), pve);
+            // bot z gotowymi składami nie ma życia ani ekonomii
+            for (int i = 1; i < Gracze.Count; i++)
+                if (!Gracze[i].bot)
+                    Wynik(Gracze[i], pve || !wygrana, obrazenia, pve ? 0 : CechyDruzyny.PoziomW(Strona.Przeciwnik, Cecha.Prezes), pve);
+        }
+        // łup: wygrana runda PvE - składnik, pokonany szef etapu - dwa składniki
+        if (wygrana && (pve || szef) && !SoloNaBota && !Siec)   // solo i multi: łup w kulach (LupPrzeciwnikow)
+            for (int k = 0; k < (szef ? 2 : 1); k++)
+                DodajPrzedmiot(new Przedmiot((Skladnik)Los.Sklep.Range(0, 8)));
+        if (final && wygrana)
+            finalWygrany = true;
+        // finał: przegrany trzeba powtórzyć (póki są szanse), wygrany kończy mecz na 7-3; inaczej następna runda
+        if (!final)
+        {
+            Runda++;
+            if (Runda > RundWEtapie(Etap))
+            {
+                Etap++;
+                Runda = 1;
+            }
+        }
+        if (!Siec)
+            foreach (StanGracza g in Gracze)
+                if (!g.Odpadl && !g.bot)
+                    Losuj(g);
+        Zmienione();
+    }
+
+    // premia za serię (seria > 0 - wygrane, < 0 - przegrane z rzędu): wygrane 2-3: +1, 4: +2, 5+: +3;
+    // przegrane mniej - 3-4: +1, 5+: +2
+    public static int PremiaZaSerie(int seria)
+    {
+        if (seria > 0)
+            return seria >= 5 ? 3 : seria == 4 ? 2 : seria >= 2 ? 1 : 0;
+        int s = -seria;
+        return s >= 5 ? 2 : s >= 3 ? 1 : 0;
+    }
+
+    // pve: runda treningowa - nie zmienia serii (jak w TFT)
+    public void Wynik(StanGracza g, bool wygrana, int obrazenia, int prezes, bool pve = false)
+    {
+        if (g.Odpadl)
             return;
         if (wygrana)
-            Seria = Seria > 0 ? Seria + 1 : 1;
+        {
+            if (!pve)
+                g.seria = g.seria > 0 ? g.seria + 1 : 1;
+        }
         else
         {
-            Seria = Seria < 0 ? Seria - 1 : -1;
-            Zycie--;
+            if (!pve)
+                g.seria = g.seria < 0 ? g.seria - 1 : -1;
+            g.zycie = Mathf.Max(0, g.zycie - obrazenia);
         }
-        // dochód: podstawa + odsetki + premia za serię (2-3: +1, 4: +2, 5+: +3)
-        int s = Mathf.Abs(Seria);
-        int zaSerie = s >= 5 ? 3 : s == 4 ? 2 : s >= 2 ? 1 : 0;
-        // Prezes: +1 / +2 złota (cechy z ostatniej walki)
-        int prezes = CechyDruzyny.PoziomW(Strona.Gracz, Cecha.Prezes);
-        Zloto += dochodZaRunde + Mathf.Min(maksOdsetki, Zloto / 10) + zaSerie + prezes;
-        DodajPD(2);
-        // etap 1 ma 3 rundy, dalsze po 6
-        Runda++;
-        if (Runda > (Etap == 1 ? 3 : 6))
-        {
-            Etap++;
-            Runda = 1;
-        }
-        Losuj();
+        // dochód: podstawa + odsetki + premia za serię + Prezes (+1 / +2)
+        g.zloto += dochodZaRunde + Mathf.Min(maksOdsetki, g.zloto / 10) + PremiaZaSerie(g.seria) + prezes;
+        DodajPD(g, 2);
     }
 }
